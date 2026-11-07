@@ -701,7 +701,7 @@ refresh-tracks-init section.
 #### Manual Verification:
 
 - [ ] In a consuming project with two or more tickets sharing a decision, `/tce:research` lists it as a candidate with its count; the planner asks once; accepting appends one line to CLAUDE.md, declining adds it to the profile list, and the next research run does not propose it — deferred to real-project use by user 2026-11-07
-- [ ] `/tce:refresh` in this repository presents a mined draft list
+- [x] `/tce:refresh` in this repository presents a mined draft list — confirmed by user 2026-11-07 (run through `/tce:init`'s 1.8.0 catch-up, which shares the analysis; rules landed in a68d1a8)
 
 ### Implementation log
 
@@ -737,7 +737,7 @@ tce--v1.8.0 <sha> -m "tce 1.8.0"` form when the bump is not HEAD).
 
 #### Manual Verification:
 
-- [ ] The human creates the tag outside the sandbox; `git tag --list 'tce--v*'` shows `tce--v1.8.0`
+- [x] The human creates the tag outside the sandbox; `git tag --list 'tce--v*'` shows `tce--v1.8.0` — confirmed by user 2026-11-07 (signed tag on 6ae6351)
 
 ### Implementation log
 
@@ -860,9 +860,9 @@ For you to check:
 ## Implementation Closeout
 
 - **Plan-compliance gate**: Suites green (validate x5). Criteria met 41/53; 3 not met as the intent words them (2, 3, 6), retired by the plan's *(yours)* decisions; 9 manual or human items left.
-- **Manual verification**: pending: /tce:refresh mined draft list in this repo (49); signed tag tce--v1.8.0 (10, 53) — decisions retiring criteria 2, 3, 6 confirmed by user 2026-11-07; interactive runs (1, 18, 23, 35, 41, 48) deferred to real-project use by user 2026-11-07
+- **Manual verification**: confirmed by user 2026-11-07 (decisions retiring criteria 2, 3, 6 accepted; interactive runs 1, 18, 23, 35, 41, 48 deferred to real-project use)
 - **Merge reference**: direct: main @ 77c0d43
-- **Ticket**: TP-0048 → Done once the items above are checked
+- **Ticket**: TP-0048 → Done
 
 ### Follow-up 2026-11-07
 
