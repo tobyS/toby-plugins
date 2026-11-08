@@ -1,9 +1,9 @@
 # TP-0034: Implement the tsf plugin v1 per DESIGN.md (epic)
 
-**Status:** In Progress
+**Status:** Done
 **Estimated Complexity:** Large
 **Created:** 2026-08-11
-**Updated:** 2026-09-15
+**Updated:** 2026-09-28
 
 **Epic.** The work is carried by three sub-tickets, implemented in order;
 this ticket holds the whole-plugin outcome and is done when all three are:

@@ -1,9 +1,9 @@
 # TP-0031: Let a project declare its branch model in the tce profile
 
-**Status:** In Progress
+**Status:** Done
 **Estimated Complexity:** Large
 **Created:** 2026-09-03
-**Updated:** 2026-09-05
+**Updated:** 2026-09-28
 
 ## Problem Statement
 
