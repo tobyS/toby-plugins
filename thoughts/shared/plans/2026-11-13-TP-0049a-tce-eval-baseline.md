@@ -410,10 +410,15 @@ full; never shorten it." and the example row shows the whole title.
 `HOME` pointed inside it; run `bash test.sh` and compare its exit status with
 the expected first state (non-zero for cases 1 to 4, zero for `prompt-edit`);
 `git apply` the solution; run `bash test.sh` again and require exit 0 and a
-`test-result.txt` starting with `PASS`. Prints one `ok <case>` or
-`FAIL <case>: <what>` line per step group and a last line
-`selftest: <n>/<m> passed`; exits 1 on any failure. Phases 2 and 3 add
-sections to it.
+`test-result.txt` starting with `PASS`.
+
+Its output is fixed, so every phase's check stays valid when later phases add
+sections: one line per section and subject, `ok <subject>: <section>` or
+`FAIL <subject>: <section>: <what>`, and a last line `selftest: passed` or
+`selftest: <n> failed`; exit 1 when anything failed. This phase's section is
+`scaffold and tests`, one line per case (`ok typo-fix: scaffold and tests`).
+Phase 2 adds the section `regex graders`, phase 3 the three `runner`
+sections.
 
 #### 5. Ignore run output
 
@@ -430,7 +435,9 @@ evals/*/results/
 #### Automated Verification:
 
 - [ ] `bash evals/selftest.sh` exits 0 and its last line is
-      `selftest: 5/5 passed`
+      `selftest: passed`
+- [ ] `bash evals/selftest.sh | grep -c '^ok .*: scaffold and tests$'`
+      prints 5
 - [ ] Each of the five fixture directories holds `README.md`, `.gitignore`
       and `test.sh`: `ls evals/fixtures/*/test.sh | wc -l` prints 5
 - [ ] `git check-ignore -q evals/results/x.json` exits 0
@@ -594,7 +601,8 @@ equal the plain `prompt.md`; at least two graders, at least one
 `\d`, `\b` or `(?`. Prints `check: ok (5 cases, 19 graders per suite)` or one
 `check: FAIL <case>: <what>` line per finding and exits 1.
 
-`load [tce|plain]` — a read-only harness run, usable inside the sandbox:
+`load [tce|plain [<case>]]` — a read-only harness run, usable inside the
+sandbox; with a case name it adds `--case "$case"` and expects that one case:
 
 ```bash
 claude plugin eval . --eval-dir "evals/$suite" --ablation none --scaffold \
@@ -603,12 +611,19 @@ claude plugin eval . --eval-dir "evals/$suite" --ablation none --scaffold \
   --output-dir "evals/results/load/$suite" --json "evals/results/load/$suite.json"
 ```
 
-Then, with `jq` on the JSON: five cases with the expected names; every run's
-`error` is `null`; every case's score is below 1 (no case is solved before
-the run); for `tce`, `.suite.plugins[0].name` is `tce`; for `plain`,
-`.suite.plugins` is empty. Prints `load: <suite> ok (5 cases, plugin
-<name> <version> | no plugin, $<cost>)` or `load: FAIL <suite>: <what>` and
-exits 1. Without an argument it runs `plain`, then `tce`.
+Then, with `jq` on the JSON: the expected case names (all five, or the one
+named); every run's `error` is `null`; every case's score is below 1 (no case
+is solved before the run); for `tce`, `.suite.plugins[0].name` is `tce`; for
+`plain`, `.suite.plugins` is empty. Prints exactly one of
+
+```
+load: tce ok (5 cases, plugin tce 1.8.0, $0.42)
+load: plain ok (5 cases, no plugin, $0.11)
+load: FAIL <suite>: <what>
+```
+
+(`1 case` with a case name; the version and the cost are read from the JSON)
+and exits 1 on `FAIL`. Without an argument it runs `plain`, then `tce`.
 
 #### 4. Self-test: regex graders
 
@@ -617,9 +632,10 @@ exits 1. Without an argument it runs `plain`, then `tce`.
 grader of `evals/tce/<case>/graders/` with `grep -Eq` against its target file
 in the scaffolded project — a missing file counts as failed, `match:
 not_contains` inverts — once before the solution (at least one grader must
-fail) and once after (every regex grader must pass). `llm` graders are listed
-as `skipped (llm)`. The last line becomes `selftest: <n>/<m> passed` over all
-steps.
+fail) and once after (every regex grader must pass). `llm` graders are not
+evaluated. One line per case:
+`ok <case>: regex graders (<k> checked, <l> llm skipped)`, or the `FAIL` line
+naming the grader and the state (`unsolved` or `solved`) it got wrong.
 
 ### Success Criteria:
 
@@ -627,13 +643,17 @@ steps.
 
 - [ ] `evals/run.sh check` exits 0 and prints
       `check: ok (5 cases, 19 graders per suite)`
-- [ ] `bash evals/selftest.sh` exits 0; for every case it reports the regex
-      graders failing before the solution and passing after it
-- [ ] `evals/run.sh load plain` exits 0 and prints `load: plain ok` — run
-      with the Bash tool's maximum timeout, output redirected to a file
-- [ ] `evals/run.sh load tce` exits 0 and prints `load: tce ok` with
-      `plugin tce 1.8.0` — same timeout and redirect; if the call nears the
-      limit, run the harness command per case with `--case <name>` instead
+- [ ] `bash evals/selftest.sh` exits 0 and its last line is
+      `selftest: passed`
+- [ ] `bash evals/selftest.sh | grep -c '^ok .*: regex graders'` prints 5
+- [ ] `evals/run.sh load plain` exits 0 and prints a line starting
+      `load: plain ok (5 cases, no plugin` — run with the Bash tool's maximum
+      timeout, output redirected to a file
+- [ ] `evals/run.sh load tce` exits 0 and prints a line starting
+      `load: tce ok (5 cases, plugin tce 1.8.0` — same timeout and redirect.
+      Should one call not fit the timeout, the same check is the five calls
+      `evals/run.sh load tce <case>`, each exiting 0 with a line starting
+      `load: tce ok (1 case, plugin tce 1.8.0`
 - [ ] `evals/run.sh nosuchmode` exits 64
 - [ ] `git diff --stat HEAD -- plugins/` is empty
 - [ ] `claude plugin validate .` passes
@@ -678,7 +698,8 @@ Steps:
 4. For each requested case (default: all five, in list order), `plain` first,
    then `tce`: skip when `<dir>/<label>/<suite>-<case>.json` exists. Otherwise
    compute `remaining` as the cap minus the sum of `.costUsd` over the
-   label's result files; when it is not positive, print
+   label's result files, formatted with two decimals (`90.00`); when it is
+   not positive, print
    `run: cap reached ($<spent> of $<cap>)` and exit 2. Then:
 
    ```bash
@@ -709,7 +730,7 @@ Steps:
 ```
 fact tce:       score=<s> turns=<t> seconds=<d> cost=<c> error=<e>
 fact plain:     score=<s> turns=<t> seconds=<d> cost=<c> error=<e>
-fact preflight: ok | missing      # the trace holds "foreground: ok" and "timeout: ok"
+fact preflight: ok | missing      # the trace holds work.sh's both-ok detail line (below)
 fact dossier:   written | missing # the trace names a file under thoughts/shared/dossiers/
 fact denied:    <n>               # trace lines with "Operation not permitted" or "Read-only file system"
 fact trace:     <path> | unreadable
@@ -718,8 +739,21 @@ facts: ok | CHECK
 
 `facts: ok` requires `error=null` on both arms, `preflight: ok`,
 `dossier: written` and `denied: 0`; anything else prints `facts: CHECK`. The
-score is shown, not required. The two preflight strings are `work.sh`'s own
-output (`plugins/tce/scripts/work.sh:101-132`).
+score is shown, not required.
+
+`preflight: ok` is one match, not two: `work.sh preflight` prints the detail
+text `foreground dispatch and a <n> ms Bash timeout are set` only when both
+requirements are met (`plugins/tce/scripts/work.sh:115-116`, printed at
+`:123`), so the test is
+
+```bash
+grep -Eq 'foreground dispatch and a [0-9]+ ms Bash timeout are set' "$trace"
+```
+
+The digits keep the script's own source — which holds `${value}` at that
+place and enters the trace when a run reads the file — from matching. The
+`foreground:` and `timeout:` lines are not matched: `work.sh:120-121` pads
+them differently (`foreground: ok`, `timeout:    ok`).
 
 #### 3. `record <label>`
 
@@ -751,17 +785,30 @@ non-null `error` or `–`. Version from `.claudeVersion`, model from
 state from `meta.txt`. The numbers above are placeholders for the shape.
 Prints `recorded: <document path>`.
 
-#### 4. Self-test: dry run and record
+#### 4. Self-test: dry run, facts and record
 
 **File**: `evals/selftest.sh`
-**Changes**: Two more sections, both in a temporary directory through
-`TCE_EVAL_RESULTS_DIR` and `TCE_EVAL_RESULTS_DOC`:
+**Changes**: Three more sections, all in a temporary directory through
+`TCE_EVAL_RESULTS_DIR` and `TCE_EVAL_RESULTS_DOC`, reported as
+`ok runner: dry run`, `ok runner: facts` and `ok runner: record`:
 
-- **dry run** — `TCE_EVAL_DRY=1 evals/run.sh run sample typo-fix` prints two
-  `dry:` lines (plain, then tce) that contain `--model opus`, `--runs 1`,
-  `--max-cost-usd 90` and end in `--allow-tools Bash Write Edit`; with a
-  sample `plain-typo-fix.json` of `costUsd` 2.5 present, only the tce line is
-  printed, with `--max-cost-usd 87.5`; an unknown case exits 64.
+- **dry run** — `TCE_EVAL_DRY=1 evals/run.sh run sample` prints exactly ten
+  `dry:` lines and leaves the results directory empty;
+  `TCE_EVAL_DRY=1 evals/run.sh run sample typo-fix` prints two (plain, then
+  tce) that contain `--model opus`, `--runs 1`, `--max-cost-usd 90.00` and
+  end in `--allow-tools Bash Write Edit`; with a sample
+  `plain-typo-fix.json` of `costUsd` 2.5 present, only the tce line is
+  printed, with `--max-cost-usd 87.50`; an unknown case exits 64.
+- **facts** — the sample trace is made from the real script, so a change to
+  its output breaks this test and not the first paid run: the output of
+  `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 BASH_DEFAULT_TIMEOUT_MS=600000 plugins/tce/scripts/work.sh preflight`
+  plus a line naming `thoughts/shared/dossiers/2026-11-13-x.md`, written as
+  `tce-typo-fix.trace.jsonl` beside two sample result files:
+  `evals/run.sh facts sample` prints `fact preflight: ok`,
+  `fact dossier: written`, `fact denied: 0` and `facts: ok`. With the trace
+  rebuilt from the same command without the two variables, it prints
+  `fact preflight: missing` and `facts: CHECK`; with a line
+  `Operation not permitted` added, `fact denied: 1` and `facts: CHECK`.
 - **record** — ten sample result files in the probed shape (top-level
   `claudeVersion`, `costUsd`; `suite.modelOverride`, `suite.plugins`;
   `cases[0].arms.with[0]` with `score`, `turns`, `costUsd`,
@@ -774,11 +821,10 @@ Prints `recorded: <document path>`.
 
 #### Automated Verification:
 
-- [ ] `bash evals/selftest.sh` exits 0 including the `dry run` and `record`
-      sections
-- [ ] `TCE_EVAL_DRY=1 evals/run.sh run baseline` prints exactly ten `dry:`
-      lines and writes nothing: `evals/results/baseline` does not exist
-      afterwards
+- [ ] `bash evals/selftest.sh` exits 0 and its last line is
+      `selftest: passed`
+- [ ] `bash evals/selftest.sh | grep -c -e '^ok runner: dry run$' -e '^ok runner: facts$' -e '^ok runner: record$'`
+      prints 3
 - [ ] `evals/run.sh run 'bad label'` exits 64
 - [ ] `evals/run.sh check` exits 0
 - [ ] `git diff --stat HEAD -- plugins/` is empty
@@ -804,8 +850,9 @@ commands the human runs.
 #### 1. The results document
 
 **File**: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` (new)
-**Changes**: A heading and three short sections, then the runs, which
-`evals/run.sh record` writes:
+**Changes**: A title and three `##` sections with exactly these headings —
+`## How these numbers are produced`, `## What they do not cover`, `## Runs` —
+then the runs, which `evals/run.sh record` writes below them:
 
 - **How these numbers are produced** — the two suites and what differs
   between them; the five cases, one line each with its model; the settings
@@ -877,15 +924,23 @@ rule; the five modes of `run.sh` with the lines they print; that
 
 #### Automated Verification:
 
-- [ ] `grep -c 'evals/run.sh run' CLAUDE.md` prints at least 1, and the line
-      names `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`
-- [ ] The results document exists with the three headings:
-      `grep -c '^## ' thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`
+- [ ] "Testing changes" names the command:
+      `sed -n '/^## Testing changes/,/^## Releasing/p' CLAUDE.md | grep -cF 'evals/run.sh run'`
+      prints at least 1
+- [ ] "Testing changes" names the results document:
+      `sed -n '/^## Testing changes/,/^## Releasing/p' CLAUDE.md | grep -cF 'thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md'`
+      prints at least 1
+- [ ] The layout names the suite: `grep -c '^evals/ ' CLAUDE.md` prints 1
+- [ ] The results document has its three sections, whatever runs follow them:
+      `grep -c -e '^## How these numbers are produced$' -e '^## What they do not cover$' -e '^## Runs$' thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`
       prints 3
-- [ ] `bash evals/selftest.sh` exits 0
+- [ ] `bash evals/selftest.sh` exits 0 and its last line is
+      `selftest: passed`
 - [ ] `evals/run.sh check` exits 0
-- [ ] `evals/run.sh load` exits 0 (final verification's one harness run)
-- [ ] `git diff --stat <base commit> -- plugins/` is empty
+- [ ] `evals/run.sh load` exits 0 and prints one `load: plain ok` and one
+      `load: tce ok` line
+- [ ] `git diff --stat <base> -- plugins/` is empty, `<base>` being the
+      `**Base commit**` phase 1's implementation log records
 - [ ] `claude plugin validate .` passes
 - [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`,
       `./plugins/tle` and `./plugins/tsf` pass
