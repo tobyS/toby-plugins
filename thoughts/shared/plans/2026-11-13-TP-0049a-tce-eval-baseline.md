@@ -858,7 +858,7 @@ Prints `recorded: <document path>`.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: pending (recorded in the next commit)
+- **Commit**: `3b627fa` feat(TP-0049a): add the eval runner's scored run, facts and record
 - **Did**: `evals/run.sh` modes `run`, `facts`, `record` (settings, resume, cap, `meta.txt`, trace copy, section markers); `evals/selftest.sh` sections `dry run`, `facts`, `record` and `scored run`.
 - **Issues**: first self-test run red: an error text holding a pipe left a run of spaces in its table cell → whitespace and pipes collapse to one space. Within the plan's intent: `fact dossier` needs a file name dated within a day of the run, because `plugins/tce/agents/verifier.md:178` holds a dated example path a plain match would count as written; a fourth self-test section, `scored run`, drives the non-dry path through a stand-in `claude` on PATH (result lines, trace copy, facts, record, resume, a refused call); the cap also counts `.failed.json` results; the label `load` is refused (it is the load mode's folder); `facts` exits 1 on `CHECK` and its block follows a run only when a typo-fix call ran; a failure with harness status 0 exits 1; the total's seconds carry no thousands separator; `load` formats its cost with the shared jq helper.
 - **Verification**: ✅ selftest (passed, the 3 runner lines of the criterion plus `scored run`; also /bin/bash 3.2 and `LC_ALL=C`), ✅ bad label exits 64, ✅ check, ✅ no diff under `plugins/`, ✅ validate marketplace + tce, tmt, tle, tsf, ✅ `load plain typo-fix` ($0.04) after the helper change
