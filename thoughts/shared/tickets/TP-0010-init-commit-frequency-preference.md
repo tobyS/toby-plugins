@@ -1,9 +1,9 @@
 # TP-0010: Offer a commit-frequency preference during /tce:init
 
-**Status:** Open
+**Status:** Rejected
 **Estimated Complexity:** Small
 **Created:** 2026-06-16
-**Updated:** 2026-06-16
+**Updated:** 2026-11-13
 
 ## Problem Statement
 
