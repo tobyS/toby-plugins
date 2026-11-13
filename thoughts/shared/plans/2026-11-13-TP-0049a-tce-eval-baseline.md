@@ -651,28 +651,37 @@ naming the grader and the state (`unsolved` or `solved`) it got wrong.
 
 #### Automated Verification:
 
-- [ ] `evals/run.sh check` exits 0 and prints
+- [x] `evals/run.sh check` exits 0 and prints
       `check: ok (5 cases, 19 graders per suite)`
-- [ ] `bash evals/selftest.sh` exits 0 and its last line is
+- [x] `bash evals/selftest.sh` exits 0 and its last line is
       `selftest: passed`
-- [ ] `bash evals/selftest.sh | grep -c '^ok .*: regex graders'` prints 5
-- [ ] `evals/run.sh load plain` exits 0 and prints a line starting
+- [x] `bash evals/selftest.sh | grep -c '^ok .*: regex graders'` prints 5
+- [x] `evals/run.sh load plain` exits 0 and prints a line starting
       `load: plain ok (5 cases, no plugin` — run with the Bash tool's maximum
       timeout, output redirected to a file
-- [ ] `evals/run.sh load tce` exits 0 and prints a line starting
+- [x] `evals/run.sh load tce` exits 0 and prints a line starting
       `load: tce ok (5 cases, plugin tce 1.8.0` — same timeout and redirect.
       Should one call not fit the timeout, the same check is the five calls
       `evals/run.sh load tce <case>`, each exiting 0 with a line starting
       `load: tce ok (1 case, plugin tce 1.8.0`
-- [ ] `evals/run.sh nosuchmode` exits 64
-- [ ] `git diff --stat HEAD -- plugins/` is empty
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`,
+- [x] `evals/run.sh nosuchmode` exits 64
+- [x] `git diff --stat HEAD -- plugins/` is empty
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`,
       `./plugins/tle` and `./plugins/tsf` pass
 
 #### Manual Verification:
 
 - [ ] None in this phase.
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: `pending`
+- **Did**: `evals/tce/` and `evals/plain/` (five cases each: `prompt.md`, `case.yaml`, `scaffold.sh`, 19 graders per suite), `evals/run.sh` (`check`, `load`, exit 64 otherwise), `evals/selftest.sh` section `regex graders`.
+- **Issues**: the harness refused `target:` on `llm` graders ("Unrecognized key(s) in object: 'target'") → they carry `focus: { source: file, path: … }`, the documented key with the same values; `regex` graders keep `target:`. `load` printed its cost with a decimal comma under a German locale → formatted in jq. Within the plan's intent: rubric D's last point lists the prompt's other instructions (the judge sees only the file after the run); `check` also fails a tce prompt without the plugin line or the command prefix and a case directory missing from the list; a one-case `load` writes `evals/results/load/<suite>-<case>.*`.
+- **Verification**: ✅ check (5 cases, 19 graders), ✅ selftest (passed, 5 `regex graders` lines; also /bin/bash 3.2 and `LC_ALL=C`; mutated copies fail as intended), ✅ load plain (5 cases, $0.21, 30 s), ✅ load tce (5 cases, tce 1.8.0, $0.56, 25 s), ✅ exit 64, ✅ no diff under `plugins/`, ✅ validate marketplace + tce, tmt, tle, tsf
+- **Fix rounds**: 1/3
 
 ---
 
