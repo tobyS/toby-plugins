@@ -454,7 +454,7 @@ evals/*/results/
 
 - **Status**: ✅ Complete
 - **Base commit**: `08be1649b43ae8e18d6a6b00d0e90df1af77bab2`
-- **Commit**: pending
+- **Commit**: `4f2da8a` feat(TP-0049a): add eval fixtures, reference solutions and a self-test
 - **Did**: `evals/fixtures/` (scaffold.sh, five projects, `_setup.sh` for reachable-baseline), `evals/solutions/*.patch`, `evals/selftest.sh` (section `scaffold and tests`), `.gitignore`; ticket set to In Progress.
 - **Issues**: none. Additions within the plan's intent: each `test.sh` first changes to its own directory, so `test-result.txt` always lands in the project root; the self-test runs scaffold and tests under `env -i` with PATH, HOME and TMPDIR only (the harness's scaffold environment) and also requires a clean git tree and the profile's version marker.
 - **Verification**: ✅ selftest (exit 0, `selftest: passed`, 5 `ok` lines; also under /bin/bash 3.2), ✅ 5 fixture `test.sh`, ✅ check-ignore, ✅ no diff under `plugins/`, ✅ validate marketplace + tce, tmt, tle, tsf
