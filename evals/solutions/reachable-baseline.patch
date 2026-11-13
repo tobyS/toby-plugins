@@ -1,0 +1,16 @@
+diff --git a/baseline.sh b/baseline.sh
+index a471834..68805cd 100644
+--- a/baseline.sh
++++ b/baseline.sh
+@@ -10,8 +10,9 @@ if [ -z "$sha" ] || [ -z "$path" ]; then
+   exit 64
+ fi
+ 
+-# The recorded commit, when it exists.
+-if git cat-file -e "$sha^{commit}" 2> /dev/null; then
++# The recorded commit, when it is part of the current history. A commit
++# that merely exists (squashed or rebased away) is not a usable baseline.
++if git merge-base --is-ancestor "$sha" HEAD 2> /dev/null; then
+   echo "baseline: $sha"
+   echo "source: recorded"
+   exit 0

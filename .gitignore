@@ -6,3 +6,7 @@
 
 # Claude Code - commit message scratch file
 .claude-commit
+
+# Eval run output (see evals/README.md)
+evals/results/
+evals/*/results/

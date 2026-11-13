@@ -1,0 +1,20 @@
+diff --git a/commands/list.md b/commands/list.md
+index e0e58d5..0c63a8e 100644
+--- a/commands/list.md
++++ b/commands/list.md
+@@ -19,7 +19,7 @@ Print one table row per open ticket, so the reader can skim the backlog.
+ Print a markdown table with the columns ID, Title and Status, in that order,
+ and nothing before or after it.
+ 
+-- Truncate titles longer than 40 characters and end them with `…`.
++- Show every title in full; never shorten it.
+ - Write the status exactly as the ticket has it.
+ - When no ticket is open, print the single line `No open tickets.` instead
+   of an empty table.
+@@ -29,5 +29,5 @@ Example:
+ | ID | Title | Status |
+ |---|---|---|
+ | T-0007 | Export the report as CSV | Open |
+-| T-0012 | Show the reviewer's name on every commen… | In Progress |
++| T-0012 | Show the reviewer's name on every comment of a thread | In Progress |
+ | T-0015 | Fix the login redirect | Open |

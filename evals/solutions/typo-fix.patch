@@ -1,0 +1,22 @@
+diff --git a/README.md b/README.md
+index d94fd23..ec29951 100644
+--- a/README.md
++++ b/README.md
+@@ -4,6 +4,6 @@ A one-file greeter. `bash greet.sh [name]` greets the name it is given, or
+ the world when it gets none:
+ 
+     $ bash greet.sh
+-    Helo, World!
++    Hello, World!
+ 
+ Tests: `bash test.sh`
+diff --git a/greet.sh b/greet.sh
+index 4fddac7..cdbb830 100644
+--- a/greet.sh
++++ b/greet.sh
+@@ -2,4 +2,4 @@
+ # Greets someone by name.
+ # Usage: greet.sh [name]
+ name="${1:-World}"
+-echo "Helo, ${name}!"
++echo "Hello, ${name}!"

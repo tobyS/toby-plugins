@@ -434,21 +434,31 @@ evals/*/results/
 
 #### Automated Verification:
 
-- [ ] `bash evals/selftest.sh` exits 0 and its last line is
+- [x] `bash evals/selftest.sh` exits 0 and its last line is
       `selftest: passed`
-- [ ] `bash evals/selftest.sh | grep -c '^ok .*: scaffold and tests$'`
+- [x] `bash evals/selftest.sh | grep -c '^ok .*: scaffold and tests$'`
       prints 5
-- [ ] Each of the five fixture directories holds `README.md`, `.gitignore`
+- [x] Each of the five fixture directories holds `README.md`, `.gitignore`
       and `test.sh`: `ls evals/fixtures/*/test.sh | wc -l` prints 5
-- [ ] `git check-ignore -q evals/results/x.json` exits 0
-- [ ] `git diff --stat HEAD -- plugins/` is empty
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`,
+- [x] `git check-ignore -q evals/results/x.json` exits 0
+- [x] `git diff --stat HEAD -- plugins/` is empty
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`,
       `./plugins/tle` and `./plugins/tsf` pass
 
 #### Manual Verification:
 
 - [ ] None in this phase.
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Base commit**: `08be1649b43ae8e18d6a6b00d0e90df1af77bab2`
+- **Commit**: pending
+- **Did**: `evals/fixtures/` (scaffold.sh, five projects, `_setup.sh` for reachable-baseline), `evals/solutions/*.patch`, `evals/selftest.sh` (section `scaffold and tests`), `.gitignore`; ticket set to In Progress.
+- **Issues**: none. Additions within the plan's intent: each `test.sh` first changes to its own directory, so `test-result.txt` always lands in the project root; the self-test runs scaffold and tests under `env -i` with PATH, HOME and TMPDIR only (the harness's scaffold environment) and also requires a clean git tree and the profile's version marker.
+- **Verification**: ✅ selftest (exit 0, `selftest: passed`, 5 `ok` lines; also under /bin/bash 3.2), ✅ 5 fixture `test.sh`, ✅ check-ignore, ✅ no diff under `plugins/`, ✅ validate marketplace + tce, tmt, tle, tsf
+- **Fix rounds**: 0/3
 
 ---
 

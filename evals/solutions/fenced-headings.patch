@@ -1,0 +1,16 @@
+diff --git a/progress.sh b/progress.sh
+index 32232b6..980be41 100644
+--- a/progress.sh
++++ b/progress.sh
+@@ -7,4 +7,10 @@ if [ ! -f "$plan" ]; then
+   echo "progress: no such file: $plan" >&2
+   exit 2
+ fi
+-echo "phases: $(grep -c -E '^## Phase [0-9]+:' "$plan")"
++# Headings inside fenced code blocks (``` or ~~~) are quoted, not phases.
++count="$(awk '
++  /^(```|~~~)/ { fenced = !fenced; next }
++  !fenced && /^## Phase [0-9]+:/ { n++ }
++  END { print n + 0 }
++' "$plan")"
++echo "phases: $count"

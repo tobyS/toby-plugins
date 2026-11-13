@@ -1,6 +1,6 @@
 # TP-0049a: tce — an eval suite and its baseline against a plain prompt
 
-**Status:** Open
+**Status:** In Progress
 **Estimated Complexity:** Medium
 **Created:** 2026-11-13
 **Updated:** 2026-11-13

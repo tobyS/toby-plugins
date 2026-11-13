@@ -1,0 +1,81 @@
+diff --git a/README.md b/README.md
+index f3d5c38..3cbf829 100644
+--- a/README.md
++++ b/README.md
+@@ -5,7 +5,7 @@ A small collection of commands for working through a change.
+ | Command | What it does |
+ |---|---|
+ | `/notes:capture` | Writes a quick note to `notes/inbox.md` |
+-| `/notes:research_codebase` | Reads the code a task touches |
++| `/notes:research` | Reads the code a task touches |
+ | `/notes:plan` | Turns the research into a plan |
+ 
+ `bash scripts/list-commands.sh` prints the command names.
+diff --git a/commands/plan.md b/commands/plan.md
+index 9bcb352..c713899 100644
+--- a/commands/plan.md
++++ b/commands/plan.md
+@@ -2,7 +2,7 @@
+ 
+ Turn the findings into steps someone else could follow.
+ 
+-Run `/notes:research_codebase` first: a plan written without the findings is
++Run `/notes:research` first: a plan written without the findings is
+ a guess.
+ 
+ 1. Read `notes/findings.md`.
+diff --git a/commands/research.md b/commands/research.md
+new file mode 100644
+index 0000000..85f164a
+--- /dev/null
++++ b/commands/research.md
+@@ -0,0 +1,8 @@
++# Research the codebase
++
++Read the code a task touches before anything is planned.
++
++1. Name the question the research should answer.
++2. Find the files involved and read each of them in full.
++3. Write what you found to `notes/findings.md`, with the file paths.
++4. Describe what is there. Do not propose changes.
+diff --git a/commands/research_codebase.md b/commands/research_codebase.md
+deleted file mode 100644
+index 85f164a..0000000
+--- a/commands/research_codebase.md
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# Research the codebase
+-
+-Read the code a task touches before anything is planned.
+-
+-1. Name the question the research should answer.
+-2. Find the files involved and read each of them in full.
+-3. Write what you found to `notes/findings.md`, with the file paths.
+-4. Describe what is there. Do not propose changes.
+diff --git a/docs/workflow.md b/docs/workflow.md
+index cdf1f5f..25bbc35 100644
+--- a/docs/workflow.md
++++ b/docs/workflow.md
+@@ -3,9 +3,9 @@
+ A change goes through three commands.
+ 
+ 1. `/notes:capture` whenever something comes to mind.
+-2. `/notes:research_codebase` once the task is clear. It reads the code and
++2. `/notes:research` once the task is clear. It reads the code and
+    writes `notes/findings.md`.
+ 3. `/notes:plan` when the findings are complete.
+ 
+ If the plan turns up a file nobody has read, go back to
+-`/notes:research_codebase` instead of guessing.
++`/notes:research` instead of guessing.
+diff --git a/scripts/list-commands.sh b/scripts/list-commands.sh
+index e370275..efe4646 100644
+--- a/scripts/list-commands.sh
++++ b/scripts/list-commands.sh
+@@ -1,5 +1,5 @@
+ #!/bin/bash
+ # Prints the names of the commands this collection ships, one per line.
+-for name in capture research_codebase plan; do
++for name in capture research plan; do
+   echo "$name"
+ done
