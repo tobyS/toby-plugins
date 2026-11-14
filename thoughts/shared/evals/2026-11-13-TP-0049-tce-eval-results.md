@@ -1,0 +1,65 @@
+# tce eval results: tce against a plain prompt (TP-0049)
+
+One document for the three runs of the TP-0049 epic: the baseline on tce
+1.8.0 (TP-0049a) and the runs after TP-0049b and after TP-0049c, so they can
+be read side by side. The suite itself is described in `evals/README.md`.
+
+## How these numbers are produced
+
+- **Two suites, the same five tasks.** `evals/tce/` loads `plugins/tce` and
+  starts each task through `/tce:quickfix <task>`; `evals/plain/` loads no
+  plugin and gives the task text alone. Nothing else differs: the graders,
+  the `case.yaml` and the scaffold are byte-identical copies
+  (`evals/run.sh check` compares them), so both arms start from the same
+  project — tce's `.claude/tce/` files and `thoughts/` folders included — and
+  are scored by the same graders.
+- **The cases**, each a throwaway git project built by a scaffold script and
+  written for the suite:
+  - `typo-fix` — a one-word fix in a script and its README (model: the
+    `greet.sh` scratch project of TP-0045c).
+  - `fenced-headings` — a heading count that must skip fenced code blocks
+    (model: TP-0033).
+  - `reachable-baseline` — accept a recorded commit only when it is an
+    ancestor of `HEAD` (model: TP-0030).
+  - `rename-command` — a rename across files with one place that keeps the
+    old name (model: TP-0005).
+  - `prompt-edit` — a one-sentence change to a markdown prompt and its
+    example (model: the full-ticket-titles quickfix of 2026-11-08).
+- **Settings**: model `opus` in both arms, 1 run per case, a cap of $90 per
+  label, the grants `Bash`, `Write` and `Edit`, no network grant, and each
+  case's caps at the harness maximum of 200 turns and 3,600 s. The judge of
+  the `llm` graders is the harness default (haiku).
+- **The no-human line.** Every case of both suites appends this to the
+  system prompt: "No human is available in this session: nobody will answer
+  a question, approve a plan or confirm a check. Wherever a question for a
+  human comes up, your own or one a subagent returns, choose the option you
+  judge best, state the choice, and carry the task through to the end."
+- **The command**: `evals/run.sh run <label>`, in a terminal outside the nono
+  sandbox. It makes one `claude plugin eval` call per case and suite and,
+  once the label's ten results exist, writes the label's section below.
+- **Scores** are the fraction of a case's graders that passed (3 to 5 per
+  case, 19 per suite: 15 `regex` graders over files the run left behind and
+  4 `llm` graders over one file each). Cost, seconds and turns are means over
+  the case's runs; an error cell holds the first error of the arm or `–`.
+
+## What they do not cover
+
+- One run per case cannot separate a small difference from chance; no noise
+  estimate exists.
+- `turns` counts main-session turns only, so a tce run's subagent turns are
+  not in it.
+- `costUsd` is a list-price estimate, not plan usage, and whether it includes
+  subagent usage is unverified.
+- The no-human line was not seen to reach subagents (one observation, Claude
+  Code 2.1.323, 2026-11-13), so a tce subagent may still return a question.
+- Whether a tce run ended on a question is not in the table, only in the
+  local traces under `evals/results/<label>/` (ignored by git).
+- The `llm` graders are judged by haiku, and a judge's verdict can differ
+  between runs.
+- Only the unattended `/tce:quickfix` lane is measured; `/tce:work` with its
+  plan approval is not.
+
+## Runs
+
+Sections below are written by `evals/run.sh record`; TP-0049b and TP-0049c
+add `after-TP-0049b` and `after-TP-0049c`.

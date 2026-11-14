@@ -92,6 +92,8 @@ plugins/tsf/                    # the tsf plugin (Toby Software Factory)
     ├── tsf/                    # config.md skeleton + scripts/ (contract-script skeletons)
     └── github/                 # tsf-comment-pickup.yml (a workflow) and
                                 #   tsf-ci-fast-path.yml (a steps FRAGMENT, not a workflow)
+evals/                          # tce's eval suite (not shipped): the tce/ and plain/ suites,
+                                #   fixtures/, solutions/, run.sh, selftest.sh — "Testing changes"
 ```
 
 To add another plugin: create `plugins/<name>/` (with its own `.claude-plugin/plugin.json`)
@@ -1521,6 +1523,20 @@ example sets agree in substance.
   Still attempt everything the shell can settle, but at a run's closing check
   list such items as "deferred to real-project use", and don't block a
   ticket's done transition on them once he has said so.
+- **tce eval suite:** `evals/` holds five tasks in two suites — `evals/tce/`
+  starts each through `/tce:quickfix`, `evals/plain/` gives the same task as
+  a plain prompt with no plugin loaded; graders, `case.yaml` and the scaffold
+  wrapper are copies that `evals/run.sh check` compares. `bash
+  evals/selftest.sh` and `evals/run.sh check` call no model and run anywhere;
+  `evals/run.sh load` runs both suites read-only (capped at $5 per suite,
+  works inside the nono sandbox). The scored run is **Toby's, outside the
+  sandbox** — nono refuses every eval run that grants Bash, and a tce run
+  outlives an agent's 10-minute shell call: `evals/run.sh run <label>` (opus,
+  one run per case, $90 cap per label; a re-run skips results that exist)
+  writes the label's table into
+  `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`. Raw results
+  and traces stay in `evals/results/` (ignored). Hand the command over with
+  its label; never gate anything on the score.
 - **tsf scripts:** the REST scripts take every value as an argument, so they run
   directly against a **scratch GitHub repository**; for logic that must not touch
   GitHub, put a fake `gh` first on `PATH` that answers with a status line,

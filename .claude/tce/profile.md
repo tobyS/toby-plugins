@@ -51,6 +51,7 @@ read this to know where to look.
 | Design documents | `plugins/tsf/DESIGN.md` |
 | Consumer-facing docs | `README.md` (catalog), `plugins/*/README.md` |
 | Repository instructions | `CLAUDE.md` |
+| Eval suite for tce (cases, fixtures, runner) | `evals/` |
 
 Monorepo with four plugins: `tce` (context-engineering workflow), `tmt`
 (Toby Markdown Tickets), `tle` (Toby Loop Engineering — an autonomous

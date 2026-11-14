@@ -952,25 +952,25 @@ rule; the five modes of `run.sh` with the lines they print; that
 
 #### Automated Verification:
 
-- [ ] "Testing changes" names the command:
+- [x] "Testing changes" names the command:
       `sed -n '/^## Testing changes/,/^## Releasing/p' CLAUDE.md | grep -cF 'evals/run.sh run'`
       prints at least 1
-- [ ] "Testing changes" names the results document:
+- [x] "Testing changes" names the results document:
       `sed -n '/^## Testing changes/,/^## Releasing/p' CLAUDE.md | grep -cF 'thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md'`
       prints at least 1
-- [ ] The layout names the suite: `grep -c '^evals/ ' CLAUDE.md` prints 1
-- [ ] The results document has its three sections, whatever runs follow them:
+- [x] The layout names the suite: `grep -c '^evals/ ' CLAUDE.md` prints 1
+- [x] The results document has its three sections, whatever runs follow them:
       `grep -c -e '^## How these numbers are produced$' -e '^## What they do not cover$' -e '^## Runs$' thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`
       prints 3
-- [ ] `bash evals/selftest.sh` exits 0 and its last line is
+- [x] `bash evals/selftest.sh` exits 0 and its last line is
       `selftest: passed`
-- [ ] `evals/run.sh check` exits 0
-- [ ] `evals/run.sh load` exits 0 and prints one `load: plain ok` and one
+- [x] `evals/run.sh check` exits 0
+- [x] `evals/run.sh load` exits 0 and prints one `load: plain ok` and one
       `load: tce ok` line
-- [ ] `git diff --stat <base> -- plugins/` is empty, `<base>` being the
+- [x] `git diff --stat <base> -- plugins/` is empty, `<base>` being the
       `**Base commit**` phase 1's implementation log records
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`,
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`,
       `./plugins/tle` and `./plugins/tsf` pass
 
 #### Manual Verification:
@@ -993,6 +993,15 @@ agent's shell call.
       empty cell. Exit 2 means the $90 cap stopped it: reply with the last
       lines. Then commit the document:
       `cd /Users/toby/code/work/toby-plugins && git add thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md && git commit -m "docs(TP-0049a): record the tce eval baseline"`
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: `pending` docs(TP-0049a): add the eval results document and document the suite
+- **Did**: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` (three sections, no run yet), `evals/README.md`, `CLAUDE.md` (Layout line, "Testing changes" bullet), one code-map row in `.claude/tce/profile.md`.
+- **Issues**: none. The two scored runs are handed over as the phase's Manual items (outside the nono sandbox); the results document holds no `baseline` section until the second one ran.
+- **Verification**: ✅ the 4 document greps (1, 1, 1, 3), ✅ selftest (passed, 14 `ok` lines), ✅ check (5 cases, 19 graders), ✅ load (plain $0.34, tce 1.8.0 $0.50), ✅ no diff under `plugins/` since `08be164`, ✅ validate marketplace + tce, tmt, tle, tsf
+- **Fix rounds**: 0/3
 
 ---
 
