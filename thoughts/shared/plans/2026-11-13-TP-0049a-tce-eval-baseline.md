@@ -997,7 +997,7 @@ agent's shell call.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: `pending` docs(TP-0049a): add the eval results document and document the suite
+- **Commit**: `33bc562` docs(TP-0049a): add the eval results document and document the suite
 - **Did**: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` (three sections, no run yet), `evals/README.md`, `CLAUDE.md` (Layout line, "Testing changes" bullet), one code-map row in `.claude/tce/profile.md`.
 - **Issues**: none. The two scored runs are handed over as the phase's Manual items (outside the nono sandbox); the results document holds no `baseline` section until the second one ran.
 - **Verification**: ✅ the 4 document greps (1, 1, 1, 3), ✅ selftest (passed, 14 `ok` lines), ✅ check (5 cases, 19 graders), ✅ load (plain $0.34, tce 1.8.0 $0.50), ✅ no diff under `plugins/` since `08be164`, ✅ validate marketplace + tce, tmt, tle, tsf
