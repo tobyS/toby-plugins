@@ -1058,3 +1058,94 @@ the fixture's profile marker follows a later version bump.
   `plugins/tce/scripts/work.sh:47, 101-132`
 - Fixture shape used so far:
   `thoughts/shared/plans/2026-10-27-TP-0045e-defects-from-stage-2-run.md:105-121`
+
+## Verification
+
+Baseline: `08be1649b43ae8e18d6a6b00d0e90df1af77bab2` (recorded) · suites: ✅ `claude plugin validate .`, ✅ validate tce, ✅ validate tmt, ✅ validate tle, ✅ validate tsf, ✅ `bash evals/selftest.sh`, ✅ `evals/run.sh check`, ✅ `evals/run.sh load`
+
+Run on 2026-11-14 with Claude Code 2.1.325, inside the nono sandbox, at
+`f5c95f7`. Gate (plan-compliance-checker, criteria and diff only): 19 met,
+0 not met, 23 cannot verify from diff, 2 manual. Of the 23, 21 were settled
+by running them; 2 and the 2 manual items are for you. Command output is
+kept locally under `.git/tce/verify-TP-0049a/`.
+
+Intent criteria:
+
+- 1. At least 4 cases, each with a task prompt, a fixture and two or more graders, one deterministic — met — ran `evals/run.sh check`: `check: ok (5 cases, 19 graders per suite)`; a file count per case gave 3 to 5 graders with 2 to 5 of `type: regex`, a `prompt.md` and a fixture directory each (`evals/run.sh:245`)
+- 2. Every case yields a tce score and a plain-prompt score from the same graders — met — ran `evals/run.sh load plain` and `load tce`: both result files hold a score for each of the five cases under identical grader names (`evals/results/load/plain.json`, `tce.json`); `diff -r evals/tce evals/plain` differs in the `prompt.md` files only. These are the read-only load run's scores, not the baseline's.
+- 3. One case run end to end by the agent, or, if the sandbox prevents a run, the exact command handed over with the reason — met, by its second clause — ran the plain `typo-fix` command of the scored run (sonnet, $1 cap, `--allow-tools Bash Write Edit`): refused with 0 turns and $0, "a PATH directory could not be examined for keychain credential helpers (EPERM) … a Bash-granting evaluation cannot run in this environment"; repeated with only the readable `PATH` folders: refused again, "a credentials file in this environment … could not be followed (EPERM)". `nono why` names `~/.config/zsh/.iterm2` and `~/go/bin` (`path_not_granted`) and `~/.aws`, `~/.config/gcloud`, `~/.kube` (`filesystem_deny`). The command and the reason are handed over at this plan's lines 978-985 and below.
+- 4. The baseline run of the whole suite is recorded — for you to check — the results document has its three sections and no `run:baseline` section yet (`grep -c 'run:baseline'` prints 0); it is written by the second command below.
+- 5. Every case finishes inside the per-run limits, and its turn and time caps are set explicitly — for you to check — the caps are set: all ten `prompt.md` files carry `max_turns: 200` and `timeout_seconds: 3600` (`evals/tce/typo-fix/prompt.md:4-5`, `evals/plain/typo-fix/prompt.md:3-4`). Finishing inside them shows only in the scored run: no `result:` line with a non-null `error`.
+- 6. No fixture contains code from a private project — met — `evals/fixtures/typo-fix/greet.sh:1-5`, `evals/fixtures/fenced-headings/progress.sh:1-10`, `evals/fixtures/reachable-baseline/baseline.sh:1-28` and `_setup.sh:10-31` are toy sources written for the suite; the one copied file is tce's own template (`evals/fixtures/scaffold.sh:23`)
+- 7. Nothing under `plugins/tce/commands`, `agents`, `references` or `scripts` changed — met — ran `git diff --stat 08be164 -- plugins/tce/commands plugins/tce/agents plugins/tce/references plugins/tce/scripts`: empty
+- 8. `claude plugin validate ./plugins/tce` and `claude plugin validate .` pass — met — ran both: exit 0, "✔ Validation passed"
+- 9. `CLAUDE.md`'s "Testing changes" names the command and where results are recorded — met — `CLAUDE.md:1534` (`evals/run.sh run <label>`) and `CLAUDE.md:1537` (the results document), inside the section at `CLAUDE.md:1502-1553`
+
+Phase 1:
+
+- 10. `bash evals/selftest.sh` exits 0, last line `selftest: passed` — met — ran it: exit 0, 14 `ok` lines, last line `selftest: passed`
+- 11. selftest prints 5 `scaffold and tests` lines — met — `grep -c` on that run's output: 5
+- 12. Five fixture directories with `README.md`, `.gitignore`, `test.sh` — met — ran the `ls … | wc -l` for each of the three names: 5, 5, 5
+- 13. `git check-ignore -q evals/results/x.json` exits 0 — met — ran it: exit 0 (`.gitignore:11`)
+- 14. `git diff --stat HEAD -- plugins/` is empty — met — ran it: empty
+- 15. `claude plugin validate .` passes — met — ran it: exit 0
+- 16. validate tce, tmt, tle and tsf pass — met — ran the four: exit 0 each
+
+Phase 2:
+
+- 17. `evals/run.sh check` exits 0 and prints `check: ok (5 cases, 19 graders per suite)` — met — ran it: exit 0, exactly that line
+- 18. selftest exits 0, last line `selftest: passed` — met — as 10
+- 19. selftest prints 5 `regex graders` lines — met — `grep -c` on the run's output: 5
+- 20. `evals/run.sh load plain` exits 0 with `load: plain ok (5 cases, no plugin` — met — ran it: exit 0, `load: plain ok (5 cases, no plugin, $0.25)`
+- 21. `evals/run.sh load tce` exits 0 with `load: tce ok (5 cases, plugin tce 1.8.0` — met — ran it in one call: exit 0, `load: tce ok (5 cases, plugin tce 1.8.0, $0.53)`
+- 22. `evals/run.sh nosuchmode` exits 64 — met — ran it: exit 64, usage printed (`evals/run.sh:114`)
+- 23. `git diff --stat HEAD -- plugins/` is empty — met — as 14
+- 24. `claude plugin validate .` passes — met — as 15
+- 25. validate tce, tmt, tle and tsf pass — met — as 16
+
+Phase 3:
+
+- 26. selftest exits 0, last line `selftest: passed` — met — as 10
+- 27. selftest prints the three `ok runner:` lines (dry run, facts, record) — met — `grep -c` on the run's output: 3
+- 28. `evals/run.sh run 'bad label'` exits 64 — met — ran it: exit 64, usage printed
+- 29. `evals/run.sh check` exits 0 — met — as 17
+- 30. `git diff --stat HEAD -- plugins/` is empty — met — as 14
+- 31. `claude plugin validate .` passes — met — as 15
+- 32. validate tce, tmt, tle and tsf pass — met — as 16
+
+Phase 4:
+
+- 33. "Testing changes" names the command (count at least 1) — met — ran the `sed … | grep -cF`: 1 (`CLAUDE.md:1534`)
+- 34. "Testing changes" names the results document (count at least 1) — met — ran it: 1 (`CLAUDE.md:1537`)
+- 35. `grep -c '^evals/ ' CLAUDE.md` prints 1 — met — ran it: 1 (`CLAUDE.md:95`)
+- 36. The results document has its three sections (count 3) — met — ran the `grep -c`: 3 (`thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md:7`, `:45`, `:62`)
+- 37. selftest exits 0, last line `selftest: passed` — met — as 10
+- 38. `evals/run.sh check` exits 0 — met — as 17
+- 39. `evals/run.sh load` exits 0 with one `load: plain ok` and one `load: tce ok` line — met — ran it: exit 0, `load: plain ok (5 cases, no plugin, $0.23)` and `load: tce ok (5 cases, plugin tce 1.8.0, $0.59)`
+- 40. `git diff --stat <base> -- plugins/` is empty — met — ran it against `08be164`, the `**Base commit**` at this plan's line 456: empty
+- 41. `claude plugin validate .` passes — met — as 15
+- 42. validate tce, tmt, tle and tsf pass — met — as 16
+- 43. First run, one case: `evals/run.sh run baseline typo-fix` (MANUAL) — for you to check — the sandbox refuses the run (see 3). What the shell could show: `TCE_EVAL_DRY=1 evals/run.sh run baseline typo-fix` prints the two harness calls (plain, then tce; `--model opus --runs 1 --max-cost-usd 90.00 … --allow-tools Bash Write Edit`), and the self-test's `ok runner: scored run` drives the non-dry path through a stand-in `claude`.
+- 44. The baseline: `evals/run.sh run baseline`, then commit the document (MANUAL) — for you to check — the dry run prints ten harness calls; nothing under `evals/results/baseline/` exists yet.
+
+For you to check:
+- 43. Run the first case in a terminal outside the nono sandbox — run
+  `cd /Users/toby/code/work/toby-plugins && evals/run.sh run baseline typo-fix`;
+  pass looks like two `result:` lines and a facts block ending in
+  `facts: ok`. `facts: CHECK` or a harness refusal is a fail: reply with the
+  printed block. It needs you because nono refuses every eval run that grants
+  the shell (the two refusals under 3, on unreadable `PATH` folders and on
+  the credential folders the profile denies on purpose), the plan decided
+  against changing the profile, and a tce run outlives an agent's 10-minute
+  shell call.
+- 4, 5, 44. Run the baseline, then commit the results document — run
+  `cd /Users/toby/code/work/toby-plugins && evals/run.sh run baseline`;
+  pass looks like exit 0, eight more `result:` lines, none with a non-null
+  `error` (that is criterion 5), and
+  `recorded: thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`;
+  the document then has a `## baseline` section with five rows and no empty
+  cell (criterion 4). Exit 2 means the $90 cap stopped it: reply with the
+  last lines. Then
+  `cd /Users/toby/code/work/toby-plugins && git add thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md && git commit -m "docs(TP-0049a): record the tce eval baseline"`.
+  Same reason as above; it also spends up to $90 on opus, which is yours to
+  start.
