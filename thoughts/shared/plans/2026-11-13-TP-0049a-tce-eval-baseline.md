@@ -1149,3 +1149,10 @@ For you to check:
   `cd /Users/toby/code/work/toby-plugins && git add thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md && git commit -m "docs(TP-0049a): record the tce eval baseline"`.
   Same reason as above; it also spends up to $90 on opus, which is yours to
   start.
+
+## Implementation Closeout
+
+- **Plan-compliance gate**: Suites green (5 validates, selftest, check, load). Gate: 19 met, 0 not met, 23 cannot verify, 2 manual; 21 of the 23 proven by running. Criteria met 40/44.
+- **Manual verification**: pending: 43 — the first scored run, `evals/run.sh run baseline typo-fix`, outside the nono sandbox; 4, 5, 44 — the baseline run, `evals/run.sh run baseline`, then the commit of the results document
+- **Merge reference**: direct: main @ 586ba53
+- **Ticket**: TP-0049a → Done once the items above are checked
