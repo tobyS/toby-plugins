@@ -281,6 +281,8 @@ cat > "$runner/bin/claude" << 'STUB'
 # STUB_MODE: ok (default) | refused (an error, 0 turns, exit 1) |
 # quiet-refusal (the same, exit 0).
 printf '%s\n' "$*" >> "$STUB_DIR/calls"
+# Which `git` a harness call finds first, and whether it runs.
+{ command -v git; git --version 2>&1 | head -n 1; } > "$STUB_DIR/git"
 suite="" name="" json=""
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -647,6 +649,14 @@ runner_scored() {
     echo "the harness call does not see the two variables of tce's preflight"
     return 1
   fi
+  if [ "$(sed -n 1p "$runner/git")" != "$results/.git-shim/git" ]; then
+    echo "the harness call does not find run.sh's git wrapper first: $(sed -n 1p "$runner/git")"
+    return 1
+  fi
+  case "$(sed -n 2p "$runner/git")" in
+    'git version '*) ;;
+    *) echo "run.sh's git wrapper does not run git: $(sed -n 2p "$runner/git")"; return 1 ;;
+  esac
   if ! has_line "$out" 'fact dossier:   written' || ! has_line "$out" 'facts: ok'; then
     echo "a one-case run does not end in facts: ok: $(last_line "$out")"
     return 1

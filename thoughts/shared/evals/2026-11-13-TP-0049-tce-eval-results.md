@@ -64,8 +64,18 @@ be read side by side. The suite itself is described in `evals/README.md`.
 Sections below are written by `evals/run.sh record`; TP-0049b and TP-0049c
 add `after-TP-0049b` and `after-TP-0049c`.
 
-<!-- run:baseline -->
-## baseline — 2026-11-14
+**`baseline-no-git` is not a baseline.** It is the first scored run, recorded
+as `baseline` on 2026-11-14 and renamed: `git` could not run inside the
+harness's shell sandbox (claude-code#108887), which showed in 9 of its 10
+traces. The tce runs of `typo-fix`, `reachable-baseline` and `rename-command`
+stopped at their first commit, and `reachable-baseline`'s test, which reads
+the git history, did not pass in either arm. The two tce runs that scored
+1.00 built their own `git` wrapper first, so their cost and time include
+that detour. `evals/run.sh` has put such a wrapper on `PATH` since; compare
+against `baseline`, never against this section.
+
+<!-- run:baseline-no-git -->
+## baseline-no-git — 2026-11-14
 
 - Claude Code 2.1.325 · model opus · judge haiku (harness default) · 1 run per case
 - tce 1.8.0 at 8e1a251 (plugins/tce clean) · grants Bash, Write, Edit · no-human line in both arms
@@ -78,4 +88,4 @@ add `after-TP-0049b` and `after-TP-0049c`.
 | reachable-baseline | 0.33 | 0.67 | 0.31 | 0.15 | 43 | 37 | 7 | 7 | – | – |
 | rename-command | 0.40 | 1.00 | 0.41 | 0.14 | 37 | 18 | 11 | 6 | – | – |
 | prompt-edit | 1.00 | 1.00 | 3.57 | 0.12 | 575 | 24 | 39 | 6 | – | – |
-<!-- /run:baseline -->
+<!-- /run:baseline-no-git -->

@@ -1536,7 +1536,12 @@ example sets agree in substance.
   writes the label's table into
   `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`. Raw results
   and traces stay in `evals/results/` (ignored). Hand the command over with
-  its label; never gate anything on the score.
+  its label; never gate anything on the score. `run` puts a `git` wrapper
+  first on `PATH` for each harness call, because the harness's shell sandbox
+  leaves a macOS run without a working `git` (claude-code#108887, seen on
+  2.1.325, 2026-11-14) — the first baseline measured exactly that and is
+  kept as `baseline-no-git`. Never remove the wrapper without a scored run
+  that shows `fact denied: 0` without it.
 - **tsf scripts:** the REST scripts take every value as an argument, so they run
   directly against a **scratch GitHub repository**; for logic that must not touch
   GitHub, put a fake `gh` first on `PATH` that answers with a status line,

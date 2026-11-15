@@ -64,3 +64,11 @@ result on their own. Settings (`TCE_EVAL_MODEL`, `TCE_EVAL_RUNS`,
 `TCE_EVAL_CAP_USD`, `TCE_EVAL_DRY`, …) and exit codes are in `run.sh`'s
 header. `run` passes `--keep-temp`, which leaves each run's read-only, sealed
 directory under `/private/tmp/e-*` until it is removed by hand.
+
+`run` puts a `git` wrapper first on `PATH` for every harness call
+(`evals/results/.git-shim/git`, written on each run). On macOS the harness's
+shell sandbox otherwise leaves a run without a working `git`
+([claude-code#108887](https://github.com/anthropics/claude-code/issues/108887),
+seen on 2.1.325): a tce run then stops at its first commit, and a task whose
+test reads the history cannot pass. A `fact denied:` above 0 after a
+`typo-fix` run is the sign that the wrapper did not take.

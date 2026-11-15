@@ -58,6 +58,15 @@
 #   state of plugins/tce at the label's first use), each call's log and
 #   report, and the first run's trace as <suite>-<case>.trace.jsonl.
 #
+#   Every harness call gets <results>/.git-shim first on PATH: a two-line
+#   wrapper named `git` that runs the real binary by its full path. Without
+#   it, `git` cannot be found inside a run on macOS — the harness's shell
+#   sandbox denies git's credential helpers after resolving their symlinks,
+#   which denies the git binary itself, and /usr/bin/git (an xcrun shim)
+#   cannot write its cache there. Running the binary by full path still
+#   works. Seen on Claude Code 2.1.325, 2026-11-14, in 9 of 10 runs; open as
+#   https://github.com/anthropics/claude-code/issues/108887.
+#
 #   Settings, from the environment:
 #     TCE_EVAL_MODEL        model of both arms (opus)
 #     TCE_EVAL_RUNS         runs per case, 1 to 50 (1)
@@ -398,6 +407,25 @@ write_meta() { # write_meta <label dir> — the label's first use
   } > "$1/meta.txt"
 }
 
+# Writes the `git` wrapper the harness calls find first on PATH (see the
+# header) and sets git_shim_dir to its directory, as an absolute path. The
+# real binary is the `git` in git's own exec path: a path the harness's
+# sandbox lets a run execute.
+git_shim_dir=""
+write_git_shim() {
+  local real dir
+  real="$(git --exec-path 2> /dev/null)/git"
+  if [ ! -x "$real" ]; then real="$(command -v git)" || return 1; fi
+  case "$results_dir" in
+    /*) dir="$results_dir/.git-shim" ;;
+    *) dir="$PWD/$results_dir/.git-shim" ;;
+  esac
+  mkdir -p "$dir" || return 1
+  printf '#!/bin/sh\nexec '\''%s'\'' "$@"\n' "${real//\'/\'\\\'\'}" > "$dir/git" || return 1
+  chmod +x "$dir/git" || return 1
+  git_shim_dir="$dir"
+}
+
 # One harness call. Returns 0 after a result (or a dry line), otherwise the
 # status the whole run exits with.
 run_one() { # run_one <label> <suite> <case> <remaining>
@@ -420,7 +448,7 @@ run_one() { # run_one <label> <suite> <case> <remaining>
   fi
 
   echo "run: $label $suite $c started (harness output: $log)"
-  "${cmd[@]}" > "$log" 2>&1
+  PATH="$git_shim_dir:$PATH" "${cmd[@]}" > "$log" 2>&1
   status=$?
 
   if [ "$status" -ne 0 ]; then
@@ -476,7 +504,12 @@ run_scored() { # run_scored <label> [<case>...]
 
   if [ -z "$dry" ]; then
     need run claude || return 1
+    need run git || return 1
     mkdir -p "$out" || return 1
+    if ! write_git_shim; then
+      echo "run: FAIL $label: cannot write the git wrapper below $results_dir/.git-shim"
+      return 1
+    fi
     if [ ! -f "$out/meta.txt" ]; then write_meta "$out"; fi
   fi
 
