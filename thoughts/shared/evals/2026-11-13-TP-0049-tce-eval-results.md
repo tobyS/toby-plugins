@@ -63,3 +63,19 @@ be read side by side. The suite itself is described in `evals/README.md`.
 
 Sections below are written by `evals/run.sh record`; TP-0049b and TP-0049c
 add `after-TP-0049b` and `after-TP-0049c`.
+
+<!-- run:baseline -->
+## baseline — 2026-11-14
+
+- Claude Code 2.1.325 · model opus · judge haiku (harness default) · 1 run per case
+- tce 1.8.0 at 8e1a251 (plugins/tce clean) · grants Bash, Write, Edit · no-human line in both arms
+- Total $10.77 (list-price estimate, sum of the result files' `costUsd`) · 1827 s
+
+| Case | tce score | plain score | tce $ | plain $ | tce s | plain s | tce turns | plain turns | tce error | plain error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| typo-fix | 0.20 | 1.00 | 0.49 | 0.18 | 51 | 19 | 14 | 6 | – | – |
+| fenced-headings | 1.00 | 1.00 | 5.20 | 0.21 | 977 | 45 | 45 | 5 | – | – |
+| reachable-baseline | 0.33 | 0.67 | 0.31 | 0.15 | 43 | 37 | 7 | 7 | – | – |
+| rename-command | 0.40 | 1.00 | 0.41 | 0.14 | 37 | 18 | 11 | 6 | – | – |
+| prompt-edit | 1.00 | 1.00 | 3.57 | 0.12 | 575 | 24 | 39 | 6 | – | – |
+<!-- /run:baseline -->
