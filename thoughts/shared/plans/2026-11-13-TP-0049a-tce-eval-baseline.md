@@ -1153,6 +1153,6 @@ For you to check:
 ## Implementation Closeout
 
 - **Plan-compliance gate**: Suites green (5 validates, selftest, check, load). Gate: 19 met, 0 not met, 23 cannot verify, 2 manual; 21 of the 23 proven by running. Criteria met 40/44.
-- **Manual verification**: pending: 43 — the first scored run, `evals/run.sh run baseline typo-fix`, outside the nono sandbox; 4, 5, 44 — the baseline run, `evals/run.sh run baseline`, then the commit of the results document
+- **Manual verification**: pending: 43 — the first scored run, `evals/run.sh run baseline typo-fix`, outside the nono sandbox; 4, 5, 44 — the baseline run, `evals/run.sh run baseline`, then the commit of the results document — last check failed: 2026-11-14, `evals/run.sh run baseline typo-fix` ended `facts: CHECK` (tce score=0.20, `fact dossier: missing`, `fact denied: 2`); the baseline run itself finished with ten results, no error, and was recorded and committed (8571787)
 - **Merge reference**: direct: main @ 586ba53
 - **Ticket**: TP-0049a → Done once the items above are checked
