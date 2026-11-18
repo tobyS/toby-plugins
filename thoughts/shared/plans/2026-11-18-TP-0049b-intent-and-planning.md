@@ -309,6 +309,7 @@ the greps below, run from the repository root.
 - [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
 - [ ] `grep -n '^design:' plugins/tce/references/intent-document-template.md` prints at least one line
 - [ ] `grep -c 'check:' plugins/tce/references/intent-document-template.md` prints 2 or more
+- [ ] `grep -n 'check: human' plugins/tce/commands/intent.md plugins/tce/references/intent-document-template.md` prints a line for each file (how a human-only criterion is written)
 - [ ] `grep -nE 'Compressed discussion|Full discussion|Do not proceed until|override the size' plugins/tce/commands/intent.md` prints nothing
 - [ ] `grep -n 'tce:codebase-locator' plugins/tce/commands/intent.md` prints at least one line
 - [ ] `grep -nE '^## (CRITICAL|What NOT to Do|REMEMBER|Important Guidelines)' plugins/tce/commands/intent.md plugins/tce/commands/design_explore.md` prints nothing
@@ -323,6 +324,7 @@ the greps below, run from the repository root.
 Observed by the verifier; none of these needs a human.
 
 - [ ] Reading `intent.md`: one interview about what the input means, a criterion asked about only on doubt, no phase that gates on the human confirming criteria, the size signals stated, code reading and one locator allowed, and what stays with research named
+- [ ] Reading `intent.md` and `intent-document-template.md` together: the template's criteria carry how each is checked, and `intent.md` says how a human-only criterion is handled — reworded into something observable where possible, otherwise written with `check: human` so the intent summary lists it as an exception
 - [ ] Reading `intent.md` "Sufficiency test" against `templates/tce/tickets.md` "What tce needs from a ticket": the three criteria and their examples still agree
 - [ ] Reading the phase commit's diff against `step-loop.md` and `overview.md`: every rule whose span the phase changed is updated in that commit
 - [ ] In a scratch project (see Testing Strategy), the first turn of a headless `/tce:intent` run on a one-line description contains no question about the size
