@@ -171,9 +171,15 @@ fully; if its `ticket:` line is not `none`, refuse and stop: "<path> is
 3. If the ticket has a parent (per `tickets.md`'s "Parent / epic tickets"), run
    `ticket.sh` for the parent too; its ticket, research and plan paths become
    the `parent:` field. Ticketless: `parent: none`.
-4. A ticket that involves a non-trivial UX change gets no design exploration
-   inside this flow: the planner asks whether to stop for
-   `/tce:design_explore`.
+4. **Design exploration** is decided in the intent, not inside this flow.
+   `grep -n '^design:' <the intent's path>` and take the first match, the
+   frontmatter record. `pending` → stop, before any dispatch: "Design
+   exploration is pending for <ID> — run `/tce:design_explore <ID>`, then
+   `/tce:intent <ID>` to record the decision, then `<command> <argument>`
+   again." (ticketless: the intent's path in place of `<ID>` in both
+   commands). Any other value, or no such line — an intent written before
+   the record existed — → continue: the planner follows the record, and asks
+   only when there is none.
 
 ## Step 4 — Position
 
@@ -214,8 +220,8 @@ drift line for the final summary: "Research found tce config looks stale
    (recommended first), and end the turn. When the reply arrives, map it onto
    each question and file the answer under that question's `Header:` label. If
    the human chose to stop for design exploration, stop: "Run
-   `/tce:design_explore <ID>` (ticketless: describe the UX question to
-   `/tce:design_explore`), then `<command> <argument>` again." Otherwise
+   `/tce:design_explore <ID>` (ticketless: the intent's path in place of
+   `<ID>`), then `<command> <argument>` again." Otherwise
    resume the planner with `mode: write` and the answers verbatim, each under
    its question's `Header:` label (`answers: none` when there were none). A
    `needs decision` from `write` is another round of the same. If the

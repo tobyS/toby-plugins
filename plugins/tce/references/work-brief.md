@@ -105,11 +105,16 @@ profile is not one, and neither is the only option the code leaves open.
 What the human reads instead of the artifact. It is composed by the
 `presenter` from the touchpoint's items in the profile's `## Presentation`
 section (`Plan shows` for `brief` and `delta`, `Intent shows`, `Dossier
-shows`), in that list's order, after two fixed lines:
+shows`), in that list's order, after its fixed lines:
 
 1. **The takeaway line**, with counts — never cut.
 2. **The path** — `Plan:`, `Intent:` or `Dossier:` followed by the artifact's
    path — never cut, and the `path` item is satisfied by it.
+3. **The size line**, on `kind: intent` only — `Size: <size> — <reason, one
+   line>`, from the intent's `size:` field and the size reason that opens its
+   `## Notes` (the size alone when the intent gives no reason) — never cut,
+   whatever `Intent shows` lists. `/tce:intent` decides the size without
+   asking, so this line is where the human sees it and can correct it.
 
 Then one block per item:
 
@@ -137,8 +142,10 @@ Then one block per item:
 - **concerns** (dossier) — `## Concerns`, one bullet each, or `None.`
 - **exceptions** — `## Exceptions`: what deviates from the project's CLAUDE.md,
   the profile's `## Conventions` or recorded practice, or what the reader
-  would not expect from the ticket or intent. Routine work never goes here.
-  None → the single line `Exceptions: none.`
+  would not expect from the ticket or intent. For an intent, also every
+  criterion only a human can check (`check: human`), with what they will be
+  asked to look at: it is a check that comes back to them. Routine work never
+  goes here. None → the single line `Exceptions: none.`
 - **sample** — `## Likely push-backs`: the three statements a careful
   reviewer would most likely push back on — an inconsistency, a claim without
   evidence, a choice against the reader's likely expectation — numbered, one
@@ -186,8 +193,8 @@ Risk: [one line]
 ```
 
 The Full skeletons for `kind: intent` and `kind: dossier` follow the same
-pattern with their items: takeaway, path, then the blocks in the order
-section 8 lists them. A Compact or Custom presentation is the same skeleton
+pattern with their items: takeaway, path (for an intent, then the size line),
+then the blocks in the order section 8 lists them. A Compact or Custom presentation is the same skeleton
 with only the blocks its `shows` line names.
 
 # Budget and overflow
@@ -199,8 +206,8 @@ The budget is a **target, not a hard cap**: a presentation up to a quarter
 over it (rounded up — 5 lines at 20, 15 at 60) is within budget. Use that
 room to keep a block whole rather than cut it mid-way; trim only beyond it.
 
-- Never cut: the takeaway, the path, every decision made on the human's
-  behalf, the exceptions and the sample.
+- Never cut: the takeaway, the path, an intent's size line, every decision
+  made on the human's behalf, the exceptions and the sample.
 - When the rest does not fit within that room, drop whole lines from the end of the longest
   remaining block first, and repeat. A block reduced to its heading is
   dropped entirely.

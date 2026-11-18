@@ -1,6 +1,6 @@
 ---
 description: Explore visual design solutions as mockups in the app's design language, iterate, and document the chosen direction. Optional, before implementing non-trivial UX changes.
-argument-hint: "[UI challenge to explore]"
+argument-hint: "[ticket-id | intent path] [UI challenge to explore]"
 disable-model-invocation: true
 ---
 
@@ -15,16 +15,16 @@ atomic patterns live in `${CLAUDE_PROJECT_DIR}/.claude/tce/design-system.md`
 (referenced throughout this command). If that file does not exist, tell the user to
 run `/tce:init` to create it from the template, then continue. `[PREFIX]-XXXX` in
 examples is a canonical ticket ID as defined in `.claude/tce/tickets.md` (e.g.
-`MYAPP-0042`, `GH-123`).
+`MYAPP-0042`, `GH-123`). `<ID>` is the ID an exploration is started with: the
+canonical ticket ID, or the slug of a ticketless intent (Phase 1).
 
-## CRITICAL RULES
+## Ground rules
 
-- This command creates **visual mockups only** - no production code, no backend integration
-- All mockups must faithfully reproduce the application's **current** design language
-- The live codebase is the source of truth — not the reference file alone
-- Mockups are standalone HTML files opened in the default browser via `open`
-- Always get user confirmation before moving between phases
-- Never skip the discussion phase — always propose approaches before building mockups
+- This command produces **visual mockups only** — no production code and no backend integration: a mockup settles the design before anything is built
+- Mockups reproduce the application's **current** design language, taken from the live codebase — the reference file alone can be stale
+- Mockups are standalone HTML files, opened in the default browser with `open`
+- Get the user's confirmation before moving from one phase to the next: each phase builds on a choice of theirs
+- Propose approaches and discuss them before building mockups — a mockup built before the approach is agreed is usually thrown away
 
 ## Your Role
 
@@ -42,8 +42,25 @@ Expert in UI/UX design and frontend development with deep knowledge of Tailwind 
 
 When invoked:
 
-1. **If a topic was provided as argument**: Take it as input and begin analysis
-2. **If no argument provided**, respond with:
+1. **If the argument starts with a ticket reference** (as
+   `.claude/tce/tickets.md` defines it — normalize it to the canonical ID)
+   **or with a path into `thoughts/shared/intents/`**: resolve `<ID>` and read
+   the intent.
+   - A ticket reference → `<ID>` is the canonical ticket ID; its intent is
+     `thoughts/shared/intents/*-<ID>-*.md` or `*-<ID>.md` (Glob).
+   - An intent path → read its `ticket:` frontmatter line: a ticket ID is the
+     `<ID>`; `none` means a ticketless intent, and `<ID>` is the intent's slug
+     — its filename without the leading `YYYY-MM-DD-` and the `.md`.
+
+   Read the intent fully, even if it appeared earlier in this conversation:
+   its Scope (In and Out) is the agreed boundary of what you design. Without
+   an intent for the ticket, read the ticket instead, with the mechanism in
+   `tickets.md`. Whatever follows the reference in the argument is the
+   challenge; with nothing following, take the challenge from the intent and
+   say in one line what you took it to be.
+2. **If the argument is a topic only**: take it as input and begin analysis.
+   There is no `<ID>`, and nothing below that depends on one applies.
+3. **If no argument provided**, respond with:
 
 ```
 I'm ready to explore frontend design solutions.
@@ -155,8 +172,13 @@ For each selected design approach, create a standalone HTML mockup.
 2. Read your project's Tailwind config for current color palettes — construct the Tailwind CDN config block from these values (see design-system.md for instructions)
 3. Use the component research from Phase 1c for structural patterns (layout, headers, panels, grids)
 4. Get the current date: `date +%Y-%m-%d`
-5. Create the mockup directory: `thoughts/shared/mockups/<YYYY-MM-DD>-<slug>/`
-   - `<slug>` is a short kebab-case description of the challenge
+5. Create the mockup directory:
+   - with an `<ID>`: `thoughts/shared/mockups/<YYYY-MM-DD>-<ID>-<slug>/`
+   - topic only: `thoughts/shared/mockups/<YYYY-MM-DD>-<slug>/`
+
+   `<slug>` is a short kebab-case description of the challenge. The `<ID>` in
+   the folder name is how `/tce:intent` finds the decision afterwards, so it
+   is written exactly as resolved in Phase 1.
 6. Generate one HTML file per approach: `<approach-slug>.html`
 7. If multiple mockups exist, create an `index.html` linking all variants with descriptions
 8. Open the mockup(s) in the browser using `open`
@@ -195,9 +217,9 @@ For each selected design approach, create a standalone HTML mockup.
 </html>
 ```
 
-**IMPORTANT: No meta information in mockups:**
+**No meta information in mockups.**
 
-Mockup HTML files must be **self-contained designs without any meta elements**. Do NOT add:
+Mockup HTML files are **self-contained designs without any meta elements**, so the user judges the design and not the scaffolding around it. That leaves out:
 
 - Identification banners, headers, or labels indicating it's a mockup
 - Navigation links between variants
@@ -209,18 +231,16 @@ The `index.html` file serves as the overview linking to all variants — the moc
 
 **Scope check — before designing interactive elements:**
 
-If the mockup is for a ticket, re-read the ticket's **"Out of Scope"** section. Do not design interactions or UI elements that are explicitly excluded (e.g., drag-and-drop when it's out of scope).
+If the exploration was started with an `<ID>`, re-read the intent's **Out** list (without an intent, the ticket's out-of-scope section). Interactions and UI elements it excludes stay out of the mockup (e.g., drag-and-drop when it's out of scope): a mockup that shows them reopens a scope the human already closed.
 
-**CRITICAL: Desktop/Mobile layout in mockups — NO responsive breakpoint classes for page structure:**
+**Desktop and mobile layout: explicit CSS for the page structure, not responsive breakpoint classes.**
 
-Mockups are standalone HTML files opened at arbitrary browser widths. Tailwind responsive classes like `hidden lg:block` or `lg:hidden` depend on actual viewport width and WILL break if the browser window is too narrow.
+Mockups are standalone HTML files opened at arbitrary browser widths. Tailwind responsive classes like `hidden lg:block` or `lg:hidden` depend on the actual viewport width, so a page structure built on them breaks when the browser window is too narrow.
 
-**Rules:**
-
-- **Desktop scenes**: Use explicit CSS (e.g., `grid-template-columns: 25% 1fr`) to always show the sidebar. Do NOT use `hidden lg:block` on the sidebar or `lg:hidden` on mobile tabs.
-- **Mobile scenes**: Constrain to a fixed-width container (e.g., `max-width: 390px`) and always show mobile tabs. Do NOT use `sm:hidden` to hide the sidebar — just omit it.
+- **Desktop scenes**: Use explicit CSS (e.g., `grid-template-columns: 25% 1fr`) so the sidebar always shows, in place of `hidden lg:block` on the sidebar or `lg:hidden` on mobile tabs.
+- **Mobile scenes**: Constrain to a fixed-width container (e.g., `max-width: 390px`) and always show mobile tabs. Omit the sidebar from the scene instead of hiding it with `sm:hidden`.
 - **Within-component responsive classes are fine** — e.g., `sm:hidden` / `hidden sm:inline-flex` for status dot vs badge is OK because these are small elements that degrade gracefully.
-- The rule only applies to **page-level structural layout** (sidebar vs tabs, grid columns).
+- This applies to **page-level structural layout** only (sidebar vs tabs, grid columns).
 
 **Example CSS for desktop scenes:**
 
@@ -244,7 +264,7 @@ Mockups are standalone HTML files opened at arbitrary browser widths. Tailwind r
 1. If multiple mockups exist, open `index.html`; otherwise open the single mockup file
 2. Always use the `open` command to open mockups:
    ```bash
-   open /absolute/path/to/thoughts/shared/mockups/<YYYY-MM-DD>-<slug>/index.html
+   open /absolute/path/to/<the mockup directory>/index.html
    ```
 3. Print the command to the user so they can re-open it later:
    > Opened in your default browser. To reopen:
@@ -293,14 +313,14 @@ When the user chooses a final design:
 
 1. Gather metadata: `date +%Y-%m-%d`, `git branch --show-current`, `git rev-parse --short HEAD`
 
-2. Create a summary at: `thoughts/shared/mockups/<YYYY-MM-DD>-<slug>/DECISION.md`
+2. Create a summary in the mockup directory (Phase 3, step 5): `<the mockup directory>/DECISION.md`
 
 ```markdown
 ---
 date: [YYYY-MM-DD]
 challenge: "[Brief challenge description]"
 chosen-design: "[Name of chosen approach]"
-ticket: "[PREFIX]-XXXX (if applicable, otherwise omit)"
+ticket: "[the <ID> — the canonical ticket ID, or the ticketless intent's slug; omit the line for a topic-only exploration]"
 status: decided
 ---
 
@@ -344,8 +364,9 @@ status: decided
 - [Changes made during iteration]
 ```
 
-3. Tell the user where the documents were saved
-4. If there's an active ticket with an intent, suggest re-running `/tce:intent <ID>` to record the design decision there — never in the ticket
+3. Commit the whole mockup directory — the mockup HTML, `index.html` and `DECISION.md` — with the `/tce:commit` command, as one docs-only commit in the project's commit convention (e.g. for Conventional Commits, `docs([PREFIX]-XXXX): record the design decision for <challenge>`, with no ticket scope without a ticket). The decision points at its mockup file, so they are committed together; left uncommitted, the folder is missing on every other checkout, and `/tce:intent` records only a committed decision.
+4. Tell the user where the documents were saved
+5. With an `<ID>`: the decision is recorded in the intent — by `/tce:intent`, which is the intent's only writer — and not in the ticket. If `/tce:intent` asked for this exploration earlier in this session, it continues from here and records the path. Otherwise suggest `/tce:intent <ID>` (ticketless: the intent's path), answered with **update**.
 
 ## Guidelines
 

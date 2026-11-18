@@ -39,6 +39,8 @@ slug (work-loop.md, Entry).
   `**Manual verification**` and `**Merge reference**` lines;
   `\*\*Base commit\*\*`; `Final fix rounds`.
 - In the research document, `grep -n` for its `git_commit:` line.
+- In the intent, `grep -n` for its `design:` frontmatter line — `pending`
+  stops the run at work-loop.md Step 3, before any dispatch.
 
 Reading these lines is how the orchestrator reads the documents — never their
 body.

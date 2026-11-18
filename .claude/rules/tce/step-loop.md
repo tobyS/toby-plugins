@@ -73,9 +73,11 @@ pre-computed.
 
 An **intent** (`thoughts/shared/intents/`) is the agent-facing agreement on what a
 ticket — or ticketless input — means in this codebase: scope, observable outcome,
-anchors, acceptance criteria, decisions (each with its rejected alternative), open
-questions. `/tce:intent` authors it with the human; the ticket is read and never
-modified. Ticket intents are named `YYYY-MM-DD-[PREFIX]-XXXX-<slug>.md`, ticketless
+anchors, acceptance criteria (each with its `check:`), decisions (each with its
+rejected alternative), open questions, and in its frontmatter the size the agent
+decided and the design-exploration record (`design:`). `/tce:intent` authors it
+with the human; the ticket is read and never modified. Ticket intents are named
+`YYYY-MM-DD-[PREFIX]-XXXX-<slug>.md`, ticketless
 ones `YYYY-MM-DD-<slug>.md` (TP-0045c: every step command and `/tce:work` take
 one by path; see the ticketless naming span below). There is at most one intent
 per ticket — a re-run updates it. `/tce:intent --autonomous "<description>"`
@@ -102,10 +104,41 @@ no `work.sh preflight` — the presenter is read-only and dispatches nothing, so
 background run only delays its one result. `--autonomous` stays one line and
 dispatches nothing.
 
+Since TP-0049b the dialogue is **one interview** for every size — no tracks, no
+phase that gates on the human confirming something. It asks about scope and
+outcome, and about a criterion only on doubt; the agent writes the criteria,
+each with how it is checked (`check: human — …` for what only a human can
+judge, which the presenter lists as an exception), and **decides the size**
+from stated signals without asking — the presenter shows it as a fixed
+`Size:` line of the intent summary (`work-brief.md`). For scope and size it
+may read code around the anchors and dispatch one `tce:codebase-locator`;
+`--autonomous` keeps Grep and Glob only and writes `size: Small`. Nothing
+reads `size:` yet; TP-0049c acts on it.
+
+The **design-exploration decision** (TP-0045h, absorbed by TP-0049b) is a step
+of `/tce:intent` after the sufficiency test — not a fourth criterion, so the
+two-copies rule below is untouched — and its outcome is the intent's `design:`
+frontmatter line: a `DECISION.md` path, `plan directly — <reason>`, or
+`pending`. `work-loop.md` Step 3 greps the line and stops on `pending` before
+any dispatch (the signal is listed in `work-dispatch.md`); `planner.md`
+follows the record and keeps its own question only for intents without one;
+`--autonomous` returns `insufficient: design — …` for a non-trivial UX change.
+`/tce:intent` is the line's only writer: `commands/design_explore.md` takes a
+ticket ID or intent path, names its folder
+`thoughts/shared/mockups/<YYYY-MM-DD>-<ID>-<slug>/` and commits it through
+`/tce:commit`, and `/tce:intent` finds the committed `DECISION.md` by that
+folder name. `ticket.sh` matches file basenames, so it does not list the
+decision; the record carries the path.
+
 **RULE: When you change the intent's sections, frontmatter or naming, update
 `plugins/tce/references/intent-document-template.md`, `commands/intent.md`,
 `scripts/stage.sh` (if naming or location) and `commands/list.md` in the same
-commit.**
+commit. When you change the `design:` line's values or the mockup folder's
+name, update `intent.md`, the template, `references/work-loop.md` (Step 3),
+`references/work-dispatch.md` (signals), `agents/planner.md` and
+`commands/design_explore.md` together; when you change the criteria line's
+`check:` form or the size line, update `references/work-brief.md` and
+`agents/presenter.md` with them.**
 
 ## tce: the step commands are orchestrators (TP-0045b, TP-0045c)
 

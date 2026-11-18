@@ -48,7 +48,9 @@ The general rule and the flag's side effects are in the root `CLAUDE.md`
   Skill-invokes `tce:intent --autonomous` (so `intent` must stay unflagged;
   interactive sessions and `/tce:discuss` hand off to it too); every workflow
   command prose-invokes `/tce:commit` ("use the `/tce:commit` command" resolves
-  to a Skill-tool call at runtime); and the step agents invoke `tce:commit`
+  to a Skill-tool call at runtime) — since TP-0049b `/tce:design_explore` too,
+  for its mockup folder; that is an outbound edge to an unflagged target, so
+  `design_explore` keeps its own flag — and the step agents invoke `tce:commit`
   through the Skill tool, so `commit` must stay unflagged for them too. Since
   TP-0045c no command Skill-invokes `research`, `plan`, `implement` or `ticket`
   any more (quickfix runs the loop itself and no longer creates tickets); they

@@ -51,10 +51,13 @@ through tce — and the trail it leaves behind:
 2. **`/tce:intent`** — you and tce agree scope, anchors into the code,
    acceptance criteria and decisions in
    `thoughts/shared/intents/YYYY-MM-DD-[PREFIX]-XXXX-document-tagging.md`; the
-   ticket stays untouched. tce asks in short prose rounds (two lines of
-   understanding, then numbered questions, what it assumes is out first),
-   writes the intent, and the `presenter` shows you its summary — no draft to
-   read through.
+   ticket stays untouched. tce interviews you in short prose rounds about
+   what the ticket means (two lines of understanding, then numbered
+   questions, what it assumes is out first). It writes the acceptance
+   criteria itself, each with how it will be checked, decides the size, and
+   — for a non-trivial UX change — asks whether to explore the design first.
+   Then the `presenter` shows you the intent's summary, size included — no
+   draft to read through.
 3. **`/tce:research`** — subagents fan out across your codebase and the web, and the
    findings (existing patterns, constraints, the right library) land in
    `thoughts/shared/research/YYYY-MM-DD-[PREFIX]-XXXX-document-tagging.md`.
@@ -215,7 +218,7 @@ ticket → intent → research → plan → implement chain; the rest support an
 | Command           | Purpose                                                                       |
 | ----------------- | ----------------------------------------------------------------------------- |
 | `/tce:ticket`     | Create a ticket in your ticket system from your own text (any backend)        |
-| `/tce:intent`     | Agree with tce what the ticket means here (scope, anchors, criteria, decisions); never edits the ticket |
+| `/tce:intent`     | Agree with tce what the ticket means here, in an interview about scope and outcome; tce writes checkable criteria, decides the size and records the design-exploration decision; never edits the ticket |
 | `/tce:research`   | Research the codebase, find patterns & libraries                              |
 | `/tce:plan`       | Resolve questions, write the plan, approve it from a short brief              |
 | `/tce:implement`  | Implement every phase, verify, run the compliance gate, write the dossier     |
@@ -235,7 +238,7 @@ named with the slug in place of the ticket ID).
 | Command          | Purpose                                                                            |
 | ---------------- | --------------------------------------------------------------------------------- |
 | `/tce:work`      | Take a ticket (or intent path) with an intent to a delivered change: each step in a fresh agent, questions only while planning ([details](#running-the-step-commands)) |
-| `/tce:quickfix`  | Small fix from a description: writes a ticketless intent itself, then runs the same agents without plan approval to a verified change and a dossier; no ticket; branches and delivers as the profile says. Stops and says so when the fix turns out larger (more than two phases, or a UX change) |
+| `/tce:quickfix`  | Small fix from a description: writes a ticketless intent itself, then runs the same agents without plan approval to a verified change and a dossier; no ticket; branches and delivers as the profile says. Refuses a description that is a non-trivial UX change (design exploration is decided in an intent you agree with `/tce:intent`), and stops and says so when the fix turns out larger than two phases |
 
 **Helpers** — supporting commands you reach for as needed:
 
@@ -245,7 +248,7 @@ named with the slug in place of the ticket ID).
 | `/tce:list`           | List tickets with their tce stage (research / plan / implementation) |
 | `/tce:review`         | Review an implementation (ticket-based or custom scope)            |
 | `/tce:commit`         | Commit with pre-commit checks and the profile's commit convention  |
-| `/tce:design_explore` | _(Optional)_ Explore and select a visual design for non-trivial UX |
+| `/tce:design_explore` | _(Optional)_ Explore and select a visual design for non-trivial UX; takes a ticket ID or intent path, names its mockup folder with it and commits the folder. `/tce:intent` decides whether a ticket needs it |
 
 **Maintenance** — project setup & keeping config in sync:
 
@@ -282,9 +285,13 @@ command. Every one of them takes a ticket ID or an intent path.
   **Pull request** delivery it pushes and opens the pull request itself.
 
 1. **It needs an intent.** Agree one with `/tce:intent <ID>` first; without it,
-   `/tce:work` refuses and says so. A ticket with a non-trivial UX change is
-   asked about design exploration during planning — run `/tce:design_explore`
-   before `/tce:work` if you want one.
+   `/tce:work` refuses and says so. Design exploration is decided there too:
+   for a non-trivial UX change `/tce:intent` asks whether to explore first
+   and records the answer in the intent. While that record says `pending`,
+   every step command stops before it starts anything and names
+   `/tce:design_explore <ID>`; once `/tce:intent` has recorded the chosen
+   design, the plan follows it. Only an intent written before tce recorded
+   this is still asked during planning.
 2. **Research** runs in the `researcher` agent and is committed. No checkpoint.
 3. **Planning** is where you are asked. The `planner` returns its understanding
    and its open questions *before* writing anything; they are asked in prose,

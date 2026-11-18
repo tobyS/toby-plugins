@@ -75,8 +75,12 @@ On `kind: intent` the artifact is the intent itself; read it once.
    and the three likely push-backs by reading, not by position — the
    push-backs are the statements a careful reviewer would most likely
    contest: an inconsistency, a claim without evidence, a choice that cuts
-   against the reader's likely expectation. On a re-run with `findings:`,
-   fix exactly the failing lines and keep the rest.
+   against the reader's likely expectation. On `kind: intent`, write the
+   size line after the path — the intent's `size:` and the reason that opens
+   its `## Notes` — and list every criterion whose check is `human` among the
+   exceptions: the human did not choose the size, and those checks come back
+   to them. On a re-run with `findings:`, fix exactly the failing lines and
+   keep the rest.
 5. **Check before returning.** Every decision the artifact marks as made on
    the human's behalf appears; nothing appears that the artifact does not
    contain; each line names its subject; the non-empty lines fit the budget as

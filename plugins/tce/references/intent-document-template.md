@@ -9,10 +9,13 @@ ID as a delimited segment — a ticketless intent by its slug), the step agents
 (researcher, planner, plan-challenger, implementer, verifier) and /tce:review
 read it right after the ticket, and the step commands take a ticketless
 intent by path (work-loop.md's Entry reads its `ticket:` line). The frontmatter
-fields `ticket` and `last_updated` are read downstream. When you change the
-sections, the frontmatter or the naming, the CLAUDE.md intent rule applies
-(update commands/intent.md, scripts/stage.sh and commands/list.md in the same
-commit).
+fields `ticket`, `design` and `last_updated` are read downstream: work-loop.md
+Step 3 greps the `design:` line and stops on `pending`, the planner follows
+it, and /tce:design_explore names its mockup folder so that /tce:intent can
+fill it in. The verifier copies the acceptance criteria as written, each with
+its `check:`. When you change the sections, the frontmatter or the naming, the
+CLAUDE.md intent rule applies (update commands/intent.md, scripts/stage.sh and
+commands/list.md in the same commit).
 
 Contents:
 1. The intent document template (YAML frontmatter + all body sections)
@@ -34,6 +37,7 @@ ticket: [PREFIX]-XXXX        # or: none
 ticket_ref: <path or URL per tickets.md>   # or: none
 source: <thoughts/ document path the intent was drafted from>   # omit if none
 size: Small | Medium | Large | Extra Large
+design: <path to DECISION.md> | plan directly — <reason> | pending
 status: agreed | open-questions
 last_updated: YYYY-MM-DD
 last_updated_note: "<what changed>"   # only after an update
@@ -66,7 +70,8 @@ on where the input came from>" when there is no ticket.]
 
 ## Acceptance criteria
 
-- [ ] [specific, testable criterion]
+- [ ] [specific, observable criterion] — check: [how the agent checks it]
+- [ ] [criterion only a human can judge] — check: human — [what to look at]
 
 ## Decisions
 
@@ -82,13 +87,32 @@ on where the input came from>" when there is no ticket.]
 
 ## Notes
 
-[Size reasoning, sources, anything agreed that fits nowhere above.]
+[Size <size>: <the reason, one line naming the signals that decided it>.
+Then sources and anything agreed that fits nowhere above.]
 ```
 
 ## Rules
 
 - `status: open-questions` if and only if `## Open questions` is not "None.";
   otherwise `status: agreed`.
+- **Every acceptance criterion names its check** after ` — check: `. A check
+  is something an agent can do and observe: a command, a script, the browser,
+  reading the diff or a file. The verifier works from these lines as written,
+  so a criterion without a check leaves it guessing how to prove the
+  criterion.
+- **A criterion only a human can check** — a subjective or visual judgment, a
+  system no agent can reach — is first reworded into something observable.
+  Only when no observable form captures it is it written with
+  `check: human — <what to look at>`; the intent summary lists every such
+  criterion as an exception, so the human sees what will come back to them.
+- **`size:` is decided by the agent**, never asked, and `## Notes` opens with
+  its reason; the intent summary shows both.
+- **`design:` records the design-exploration decision** in one of three
+  values, on one line, so the step loop can grep it: the path of the
+  `DECISION.md` the plan follows; `plan directly — <reason>` (`not a UX
+  change` included); or `pending` — an exploration comes first, and every
+  step command stops until `/tce:intent` has replaced the value with the
+  path. Only `/tce:intent` writes this line.
 - The Decisions line shape is fixed — `- **<decision>** — over <rejected
   alternative>: <why>`. Every decision names the alternative it rejected; the
   orchestrating `/tce:work`'s plan `## Decisions` section mirrors this shape.

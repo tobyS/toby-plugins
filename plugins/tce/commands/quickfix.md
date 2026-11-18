@@ -94,8 +94,11 @@ so it resumes exactly where this run stopped.
 
 ## Rules
 
-1. **Small means at most two phases and no new UX flow** — the not-small stop
-   enforces it; never trim a plan to fit.
+1. **Small means at most two phases and no design question.** Design
+   exploration is decided in the intent: the intent step refuses a
+   description that is a non-trivial UX change (`insufficient: design — …`),
+   and the not-small stop catches a plan of more than two phases. A plan is
+   never trimmed to fit — a larger fix is a ticket's work.
 2. **Never skip verification.** The verifier, the bounded fix loop and the
    plan-compliance gate run exactly as in every other lane.
 3. **Branch and deliver only as the profile says** — the branch convention

@@ -305,19 +305,19 @@ No unit test applies: the repository has no runner for prompt files (profile:
 Typecheck none, Lint none). The phase's tests are the validate commands and
 the greps below, run from the repository root.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] `grep -n '^design:' plugins/tce/references/intent-document-template.md` prints at least one line
-- [ ] `grep -c 'check:' plugins/tce/references/intent-document-template.md` prints 2 or more
-- [ ] `grep -n 'check: human' plugins/tce/commands/intent.md plugins/tce/references/intent-document-template.md` prints a line for each file (how a human-only criterion is written)
-- [ ] `grep -nE 'Compressed discussion|Full discussion|Do not proceed until|override the size' plugins/tce/commands/intent.md` prints nothing
-- [ ] `grep -n 'tce:codebase-locator' plugins/tce/commands/intent.md` prints at least one line
-- [ ] `grep -nE '^## (CRITICAL|What NOT to Do|REMEMBER|Important Guidelines)' plugins/tce/commands/intent.md plugins/tce/commands/design_explore.md` prints nothing
-- [ ] `grep -n 'mockups/<YYYY-MM-DD>-<ID>-<slug>' plugins/tce/commands/design_explore.md` and `grep -n '/tce:commit' plugins/tce/commands/design_explore.md` each print at least one line
-- [ ] `grep -n 'design:' plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md plugins/tce/agents/planner.md` prints a line for each file
-- [ ] `grep -n 'insufficient: design' plugins/tce/commands/intent.md` prints at least one line
-- [ ] `git diff --stat c9949b4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/templates/tce/tickets.md plugins/tce/.claude-plugin .claude-plugin` prints nothing
-- [ ] `wc -m .claude/rules/tce/step-loop.md .claude/rules/tce/overview.md` shows both below 40000
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] `grep -n '^design:' plugins/tce/references/intent-document-template.md` prints at least one line
+- [x] `grep -c 'check:' plugins/tce/references/intent-document-template.md` prints 2 or more
+- [x] `grep -n 'check: human' plugins/tce/commands/intent.md plugins/tce/references/intent-document-template.md` prints a line for each file (how a human-only criterion is written)
+- [x] `grep -nE 'Compressed discussion|Full discussion|Do not proceed until|override the size' plugins/tce/commands/intent.md` prints nothing
+- [x] `grep -n 'tce:codebase-locator' plugins/tce/commands/intent.md` prints at least one line
+- [x] `grep -nE '^## (CRITICAL|What NOT to Do|REMEMBER|Important Guidelines)' plugins/tce/commands/intent.md plugins/tce/commands/design_explore.md` prints nothing
+- [x] `grep -n 'mockups/<YYYY-MM-DD>-<ID>-<slug>' plugins/tce/commands/design_explore.md` and `grep -n '/tce:commit' plugins/tce/commands/design_explore.md` each print at least one line
+- [x] `grep -n 'design:' plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md plugins/tce/agents/planner.md` prints a line for each file
+- [x] `grep -n 'insufficient: design' plugins/tce/commands/intent.md` prints at least one line
+- [x] `git diff --stat c9949b4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/templates/tce/tickets.md plugins/tce/.claude-plugin .claude-plugin` prints nothing
+- [x] `wc -m .claude/rules/tce/step-loop.md .claude/rules/tce/overview.md` shows both below 40000
 
 #### Manual Verification:
 
@@ -328,6 +328,16 @@ Observed by the verifier; none of these needs a human.
 - [ ] Reading `intent.md` "Sufficiency test" against `templates/tce/tickets.md` "What tce needs from a ticket": the three criteria and their examples still agree
 - [ ] Reading the phase commit's diff against `step-loop.md` and `overview.md`: every rule whose span the phase changed is updated in that commit
 - [ ] In a scratch project (see Testing Strategy), the first turn of a headless `/tce:intent` run on a one-line description contains no question about the size
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Base commit**: `50948e7d17dbf63b6a88f265c6cc87ceb14a5059`
+- **Commit**: pending
+- **Did**: `intent.md` rewritten as one interview (criteria with checks, decided size, Reading code, Design exploration, autonomous `insufficient: design`); template gains `design:` and `check:`; `design_explore.md` takes an ID, names the folder with it and commits; loop Step 3, dispatch signals and planner follow the record; intent summary gets the `Size:` line; quickfix rule 1, README, `step-loop.md` and `overview.md` updated. No tests added (no runner for prompt files).
+- **Issues**: Step 6's design-stop message also changed ("ticketless: the intent's path"), since `/tce:design_explore` now takes one → kept to that one phrase; the plan lists Step 3 only.
+- **Verification**: ✅ validate (marketplace + 4 plugins), ✅ 11 greps, ✅ untouched-contracts diff, ✅ rules files below 40000
+- **Fix rounds**: 0/3
 
 ---
 

@@ -107,17 +107,28 @@ its design-options pick, as data. Write nothing to disk.
    research states them (`work-brief.md`'s practices item). Never more than
    one such item, never when the research says `None.` or has no such
    section. Accepted candidates bind the plan like any other answer.
-3. **Design exploration check.** If the ticket involves a non-trivial UX change
-   — new UI patterns, a significantly altered user flow, a layout redesign;
-   not bug fixes, text changes, style tweaks, a field on an existing form, or
-   simple CRUD screens following established patterns — look for a design
-   decision: `grep -rl "[PREFIX]-XXXX" thoughts/shared/mockups/*/DECISION.md`
-   (with `ticket: none`, grep for the slug instead of the ticket ID).
-   If one exists, read it; the plan follows it. If none exists, the first
-   question is whether to stop for design exploration, with the options
-   **Stop and run /tce:design_explore** (recommended) and **Plan directly**
-   (the plan then notes that no formal design exploration was done). If the
-   human picks Stop, the orchestrator ends the run; you are not resumed.
+3. **Design exploration check.** `/tce:intent` decides design exploration with
+   the human and records it in the intent's `design:` frontmatter line. Read
+   that line first:
+   - **a path** → read that `DECISION.md`; the plan follows it. There is no
+     question.
+   - **`plan directly — <reason>`** → plan directly. There is no question.
+   - **no line** (an intent written before the record existed) → apply the
+     check yourself. If the ticket involves a non-trivial UX change — new UI
+     patterns, a significantly altered user flow, a layout redesign; not bug
+     fixes, text changes, style tweaks, a field on an existing form, or
+     simple CRUD screens following established patterns — look for a design
+     decision:
+     `grep -rl "[PREFIX]-XXXX" thoughts/shared/mockups/*/DECISION.md` (with
+     `ticket: none`, grep for the slug instead of the ticket ID). If one
+     exists, read it; the plan follows it. If none exists, the first question
+     is whether to stop for design exploration, with the options **Stop and
+     run /tce:design_explore** (recommended) and **Plan directly** (the plan
+     then notes that no formal design exploration was done). If the human
+     picks Stop, the orchestrator ends the run; you are not resumed.
+
+   A `pending` record does not reach you: the loop stops on it before any
+   dispatch.
 4. Read `<references>/work-brief.md` **now — in full**, and write the return:
    `Understood:` and `Approach:` (with the rejected alternative), then the
    questions in its question layout — one decision per item, recommended
