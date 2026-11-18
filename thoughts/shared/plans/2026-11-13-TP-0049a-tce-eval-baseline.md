@@ -980,12 +980,12 @@ eval run that grants Bash (unreadable `PATH` directories, then the denied
 credential folders), and a tce run outlives the 10-minute limit of an
 agent's shell call.
 
-- [ ] First run, one case:
+- [x] First run, one case:
       `cd /Users/toby/code/work/toby-plugins && evals/run.sh run baseline typo-fix`
       — pass: two `result:` lines and a facts block ending in `facts: ok`.
       `facts: CHECK`, or a harness refusal, is a fail: reply with the printed
-      block.
-- [ ] The baseline:
+      block. — confirmed by user 2026-11-18
+- [x] The baseline:
       `cd /Users/toby/code/work/toby-plugins && evals/run.sh run baseline`
       — pass: exit 0, eight more `result:` lines, none with a non-null
       `error`, and `recorded: thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`;
@@ -993,6 +993,7 @@ agent's shell call.
       empty cell. Exit 2 means the $90 cap stopped it: reply with the last
       lines. Then commit the document:
       `cd /Users/toby/code/work/toby-plugins && git add thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md && git commit -m "docs(TP-0049a): record the tce eval baseline"`
+      — confirmed by user 2026-11-18
 
 ### Implementation log
 
@@ -1153,6 +1154,6 @@ For you to check:
 ## Implementation Closeout
 
 - **Plan-compliance gate**: Suites green (5 validates, selftest, check, load). Gate: 19 met, 0 not met, 23 cannot verify, 2 manual; 21 of the 23 proven by running. Criteria met 40/44.
-- **Manual verification**: pending: 43 — the first scored run, `evals/run.sh run baseline typo-fix`, outside the nono sandbox; 4, 5, 44 — the baseline run, `evals/run.sh run baseline`, then the commit of the results document — last check failed: 2026-11-14, `evals/run.sh run baseline typo-fix` ended `facts: CHECK` (tce score=0.20, `fact dossier: missing`, `fact denied: 2`); the baseline run itself finished with ten results, no error, and was recorded and committed (8571787)
+- **Manual verification**: confirmed by user 2026-11-18 — both scored runs passed after the git wrapper fix (ab69be2), baseline committed as 48075d4; the first attempt on 2026-11-14 ended `facts: CHECK` because git could not run in the harness sandbox and is kept as `baseline-no-git`
 - **Merge reference**: direct: main @ 586ba53
-- **Ticket**: TP-0049a → Done once the items above are checked
+- **Ticket**: TP-0049a → Done

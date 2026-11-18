@@ -1,9 +1,9 @@
 # TP-0049a: tce — an eval suite and its baseline against a plain prompt
 
-**Status:** In Progress
+**Status:** Done
 **Estimated Complexity:** Medium
 **Created:** 2026-11-13
-**Updated:** 2026-11-13
+**Updated:** 2026-11-18
 
 Sub-ticket of TP-0049 (the epic). First in order: nothing in tce's behaviour
 changes before this is done.
