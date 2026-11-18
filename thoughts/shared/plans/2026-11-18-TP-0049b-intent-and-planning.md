@@ -973,3 +973,10 @@ Criteria: ticket — none (no acceptance-criteria section); intent 1-18; plan Ph
 For you to check:
 - 17, 79. Run the scored eval re-run — run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049b`; pass looks like a table between the `run:after-TP-0049b` markers in `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`, beside the baseline, with a line of explanation for any case that scores below the baseline. It needs you because the sandbox refuses eval runs that grant Bash and the run outlives a ten-minute shell call; the score gates nothing.
 - 80. Deferred to real-project use — in a project whose profile says `Plan stop: questions only`, run `/tce:work <ticket>` from research on, and `/tce:intent <ticket>` interactively; pass looks like a run that reaches the first implementer without a stop when the plan has no questions, with the brief visible before the build starts, and an interview that asks about scope and outcome, never about the size, and ends in a summary with a `Size:` line. It needs you because it is an interactive run answered across turns, which this repository's testing rule leaves to real projects.
+
+## Implementation Closeout
+
+- **Plan-compliance gate**: suites green; 45 met, 0 not met, 13 cannot verify from diff, 22 manual — all 13 and 19 of the manual ones proven by commands and seven headless scratch runs; criteria met 77/80
+- **Manual verification**: pending: 17/79 the scored eval re-run (`evals/run.sh run after-TP-0049b`, outside the sandbox); 80 deferred to real-project use (a `/tce:work` run from research on under Compact, an interactive `/tce:intent` dialogue)
+- **Merge reference**: direct: main @ 766c226
+- **Ticket**: TP-0049b → Done once the items above are checked
