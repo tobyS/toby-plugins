@@ -323,11 +323,11 @@ the greps below, run from the repository root.
 
 Observed by the verifier; none of these needs a human.
 
-- [ ] Reading `intent.md`: one interview about what the input means, a criterion asked about only on doubt, no phase that gates on the human confirming criteria, the size signals stated, code reading and one locator allowed, and what stays with research named
-- [ ] Reading `intent.md` and `intent-document-template.md` together: the template's criteria carry how each is checked, and `intent.md` says how a human-only criterion is handled — reworded into something observable where possible, otherwise written with `check: human` so the intent summary lists it as an exception
-- [ ] Reading `intent.md` "Sufficiency test" against `templates/tce/tickets.md` "What tce needs from a ticket": the three criteria and their examples still agree
-- [ ] Reading the phase commit's diff against `step-loop.md` and `overview.md`: every rule whose span the phase changed is updated in that commit
-- [ ] In a scratch project (see Testing Strategy), the first turn of a headless `/tce:intent` run on a one-line description contains no question about the size
+- [x] Reading `intent.md`: one interview about what the input means, a criterion asked about only on doubt, no phase that gates on the human confirming criteria, the size signals stated, code reading and one locator allowed, and what stays with research named — verified by agent, see ## Verification
+- [x] Reading `intent.md` and `intent-document-template.md` together: the template's criteria carry how each is checked, and `intent.md` says how a human-only criterion is handled — reworded into something observable where possible, otherwise written with `check: human` so the intent summary lists it as an exception — verified by agent, see ## Verification
+- [x] Reading `intent.md` "Sufficiency test" against `templates/tce/tickets.md` "What tce needs from a ticket": the three criteria and their examples still agree — verified by agent, see ## Verification
+- [x] Reading the phase commit's diff against `step-loop.md` and `overview.md`: every rule whose span the phase changed is updated in that commit — verified by agent, see ## Verification
+- [x] In a scratch project (see Testing Strategy), the first turn of a headless `/tce:intent` run on a one-line description contains no question about the size — verified by agent, see ## Verification
 
 ### Implementation log
 
@@ -568,11 +568,11 @@ validate commands and greps, run from the repository root.
 
 Observed by the verifier; none of these needs a human.
 
-- [ ] Reading `planner.md`: it states when a question is warranted and no longer says to ask whenever in doubt; it requires neither code blocks nor line numbers
-- [ ] Reading `plan-document-template.md`: each phase names what changes, what is refactored on the way and the precedent; the second kind of criterion is what the verifier observes
-- [ ] Reading the phase commit's diff against `step-loop.md` and `project-config.md`: every rule whose span the phase changed is updated in that commit
-- [ ] Scratch run B (Testing Strategy): a seeded plan with one open question — the run ends its turn after one brief that contains the question; resumed with the answer, the planner runs in `mode: answer` and no presenter is dispatched again
-- [ ] Scratch run C (Testing Strategy): no `## Presentation` section and a seeded plan without questions — the run ends its turn on "Approve the plan?" and dispatches no implementer
+- [x] Reading `planner.md`: it states when a question is warranted and no longer says to ask whenever in doubt; it requires neither code blocks nor line numbers — verified by agent, see ## Verification
+- [x] Reading `plan-document-template.md`: each phase names what changes, what is refactored on the way and the precedent; the second kind of criterion is what the verifier observes — verified by agent, see ## Verification
+- [x] Reading the phase commit's diff against `step-loop.md` and `project-config.md`: every rule whose span the phase changed is updated in that commit — verified by agent, see ## Verification
+- [x] Scratch run B (Testing Strategy): a seeded plan with one open question — the run ends its turn after one brief that contains the question; resumed with the answer, the planner runs in `mode: answer` and no presenter is dispatched again — verified by agent, see ## Verification
+- [x] Scratch run C (Testing Strategy): no `## Presentation` section and a seeded plan without questions — the run ends its turn on "Approve the plan?" and dispatches no implementer — verified by agent, see ## Verification
 
 ### Implementation log
 
@@ -704,10 +704,10 @@ validate commands and the greps, run from the repository root.
 
 Observed by the verifier; none of these needs a human.
 
-- [ ] The AskUserQuestion guidelines block in `init.md` and `refresh.md` is byte-identical to commit `c9949b4`'s (extract heading through last bullet from both versions and diff)
-- [ ] Reading the phase commit's diff against `project-config.md` and `tce-tmt.md`: the template, init's dialog, fill and Idempotency list, refresh, the README, `work-brief.md`'s Full values and `presenter.md` changed in that one commit
-- [ ] Scratch run A (Testing Strategy): Compact with `questions only` and a seeded plan without questions — the run dispatches the presenter and then the implementer in the same turn, with no approval question
-- [ ] Scratch run C repeated with a Full section in the profile: the run ends its turn on "Approve the plan?"
+- [x] The AskUserQuestion guidelines block in `init.md` and `refresh.md` is byte-identical to commit `c9949b4`'s (extract heading through last bullet from both versions and diff) — verified by agent, see ## Verification
+- [x] Reading the phase commit's diff against `project-config.md` and `tce-tmt.md`: the template, init's dialog, fill and Idempotency list, refresh, the README, `work-brief.md`'s Full values and `presenter.md` changed in that one commit — verified by agent, see ## Verification
+- [x] Scratch run A (Testing Strategy): Compact with `questions only` and a seeded plan without questions — the run dispatches the presenter and then the implementer in the same turn, with no approval question — verified by agent, see ## Verification
+- [x] Scratch run C repeated with a Full section in the profile: the run ends its turn on "Approve the plan?" — verified by agent, see ## Verification
 
 ### Implementation log
 
@@ -779,8 +779,8 @@ from the repository root.
 
 #### Manual Verification:
 
-- [ ] Observed by the verifier: a headless dispatch of `tce:codebase-locator` (Testing Strategy) on "where do the tce step agents live" returns its output format with file paths and no recommendation
-- [ ] Observed by the verifier: reading the phase commit's diff against `step-loop.md` — the rule sentence changed in the same commit as the agents
+- [x] Observed by the verifier: a headless dispatch of `tce:codebase-locator` (Testing Strategy) on "where do the tce step agents live" returns its output format with file paths and no recommendation — verified by agent, see ## Verification
+- [x] Observed by the verifier: reading the phase commit's diff against `step-loop.md` — the rule sentence changed in the same commit as the agents — verified by agent, see ## Verification
 - [ ] For the human (the intent's criterion, and the repository's rule that the scored run is the human's, outside the sandbox): run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049b`. Pass: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` holds a table between the `run:after-TP-0049b` markers beside the baseline, and a case that scores lower than the baseline has a line explaining it. The score gates nothing
 - [ ] Deferred to real-project use: a `/tce:work` run from research on under Compact, and an interactive `/tce:intent` dialogue with the new interview
 
@@ -882,3 +882,94 @@ a few sentences and are checked with `wc -m` in the phases that touch them.
 - Related research: `thoughts/shared/research/2026-11-18-TP-0049b-tce-intent-and-planning.md`
 - Source discussion: `thoughts/shared/discussions/2026-11-13-tce-review-against-anthropic-practice.md`
 - Similar implementation: `thoughts/shared/plans/2026-11-07-TP-0048-show-the-human-only-what-needs-the-human.md` (the last change to the brief contract and the profile section's lifecycle)
+
+## Verification
+
+Baseline: `50948e7d17dbf63b6a88f265c6cc87ceb14a5059` (recorded) · suites: ✅ claude plugin validate (marketplace, tce, tmt, tle, tsf), ✅ evals/selftest.sh, ✅ evals/run.sh check
+
+Criteria: ticket — none (no acceptance-criteria section); intent 1-18; plan Phase 1 19-36, Phase 2 37-54, Phase 3 55-67, Phase 4 68-80. The scratch runs were headless `claude -p` runs (Claude Code 2.1.327) with `--plugin-dir plugins/tce --setting-sources project`, in projects built by `evals/fixtures/scaffold.sh typo-fix` and seeded with a ticketless intent, research and a one-phase plan (position row 8); the init event of each run shows tce loaded from the working tree (`tce@inline`).
+
+- 1. `intent.md` describes one interview; a criterion asked about only on doubt; no phase gating on confirmed criteria — met — `plugins/tce/commands/intent.md:276-314` ("no stage the human has to confirm"), `:353-358`
+- 2. The template's criteria carry their check; `intent.md` says how a human-only criterion is handled — met — `plugins/tce/references/intent-document-template.md:73-74`, `:98-107`; `plugins/tce/commands/intent.md:359-365`
+- 3. `/tce:intent` records the size without asking and states its signals — met — `plugins/tce/commands/intent.md:369-388`; ran `/tce:intent Fix the typo in the greeting` headless in a scratch project: the first turn asked three scope questions and none about the size
+- 4. `intent.md` allows code reading and one locator dispatch, and names what stays with research — met — `plugins/tce/commands/intent.md:213-228`
+- 5. The design outcome is recorded in the intent and followed by the planner; `/tce:design_explore` names its folder with the ID and commits `DECISION.md` — met — `plugins/tce/commands/intent.md:242-274`, `plugins/tce/agents/planner.md:118-139`, `plugins/tce/commands/design_explore.md:176`, `:367`
+- 6. `planner.md` no longer says to ask whenever in doubt; it states when a question is warranted — met — `plugins/tce/agents/planner.md:90-108`; ran `grep -n -i 'in doubt'` on it: nothing
+- 7. Under Compact a plan without questions reaches the first implementer dispatch with no turn ending at the plan (MANUAL) — met — ran scratch run A twice (Compact, `Plan stop: questions only`, plan without questions): `tce:presenter` → `tce:plan-challenger` `mode: brief` → `tce:implementer` in one turn, no approval question. Seen besides: in both runs the orchestrator had not printed the brief when it dispatched the implementer (the runs were ended at that dispatch)
+- 8. A plan with a question stops once, the question is in the brief, no second brief after the answer (MANUAL) — met — ran scratch run B: the first turn ended after one brief with the question "README — Should the misspelled sample output in `README.md` be corrected too?" (options a/b) and the closing line; `claude -p --resume <session> "1. a)"` dispatched `tce:planner` with `mode: answer`, then `tce:plan-challenger` `mode: plan`, then `tce:implementer` — no presenter, no brief text; the plan's questions section was gone and the answer a `*(yours)*` line
+- 9. Without a `## Presentation` section, and under Full, the run stops once for approval (MANUAL) — met — ran scratch run C without the section and again with a Full section: each turn ended on "Approve the plan? Reply **approve** …", no implementer dispatched
+- 10. Template and `planner.md` require neither code blocks nor line numbers; a phase names changes, refactoring, precedent — met — `plugins/tce/references/plan-document-template.md:66-70`, `:113-117`; `plugins/tce/agents/planner.md:174-178`
+- 11. `stage.sh` reports the same record for a new-template and an old-template plan; `stage.sh` and `list.md` unchanged — met — ran `stage.sh FAKE-0001` on both fixtures: identical records (`progress: ?/2`, `source:   unknown`), `diff` empty; `git diff --stat <baseline> -- plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
+- 12. The template's second kind of criterion is what the verifier observes — met — `plugins/tce/references/plan-document-template.md:147-158`
+- 13. Compact's plan line shows phases, questions, decisions made for the human, exceptions, sample; the sample is "up to three, or none" — met — `plugins/tce/templates/tce/profile.md:168`, `:170`; `plugins/tce/references/work-brief.md:156-162`; the briefs of runs A to C carried two push-backs each
+- 14. The plan-stop sub-field is in the profile template, init's fill and Idempotency list, refresh and the README — met — `plugins/tce/templates/tce/profile.md:156`, `:165`; `plugins/tce/commands/init.md:520`, `:820`; `plugins/tce/commands/refresh.md:38`; `plugins/tce/README.md:482`
+- 15. The touched files, the researcher and its sub-agents carry no `## CRITICAL`, `## What NOT to Do` or `## REMEMBER` section — met — ran the grep over the 30 files changed since the baseline: nothing
+- 16. Every rule whose span the ticket changes is updated in the same commit — met — `git show --stat` per phase commit: `9a8a6fd` carries `step-loop.md` and `overview.md`, `f7e74f4` `step-loop.md` and `project-config.md`, `7994c4c` `project-config.md` and `step-loop.md`, `d1e1cf8` `step-loop.md`, each with the files of the span it changed; the AskUserQuestion block's eight copies hash identically
+- 17. The eval suite has been re-run and recorded beside the baseline (MANUAL) — for you to check — `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` has no `run:after-TP-0049b` section yet
+- 18. Both validate commands pass and no version changed — met — ran both: "Validation passed", exit 0; `git diff <baseline>` on the two manifests is empty (`1.8.0` in both)
+- 19. `claude plugin validate .` passes — met — ran it: exit 0
+- 20. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 21. `grep -n '^design:'` on the intent template — met — ran it: `:40`
+- 22. `grep -c 'check:'` on the intent template is 2 or more — met — ran it: `5`
+- 23. `grep -n 'check: human'` prints a line per file — met — ran it: `intent.md:363`, `:440`; `intent-document-template.md:74`, `:106`
+- 24. No `Compressed discussion`, `Full discussion`, `Do not proceed until`, `override the size` in `intent.md` — met — ran the grep: nothing
+- 25. `tce:codebase-locator` in `intent.md` — met — ran it: `:217`, `:218`
+- 26. No envelope or `Important Guidelines` heading in `intent.md` and `design_explore.md` — met — ran the grep: nothing
+- 27. The folder pattern and `/tce:commit` in `design_explore.md` — met — ran both greps: `:176`, `:367`
+- 28. `design:` in `work-loop.md`, `work-dispatch.md`, `planner.md` — met — ran it: `work-loop.md:185`, `work-dispatch.md:50`, `planner.md:119`
+- 29. `insufficient: design` in `intent.md` — met — ran it: `:530`
+- 30. Scripts, `list.md`, the tickets template and both manifests unchanged since `c9949b4` — met — ran the `git diff --stat`: nothing
+- 31. `step-loop.md` and `overview.md` below 40000 characters — met — ran `wc -m`: 23180 and 6472
+- 32. Reading `intent.md`: one interview, criterion on doubt, no gating phase, size signals, code reading and one locator, what stays with research (MANUAL) — met — read the file at head: `plugins/tce/commands/intent.md:276-314`, `:353-358`, `:369-388`, `:213-228`; the headless intent run (3) behaved accordingly
+- 33. Reading `intent.md` and the template together: checks per criterion, the human-only criterion (MANUAL) — met — read both: `intent-document-template.md:73-74`, `:98-107`; `intent.md:341-365` (reworded first, else `check: human`, listed as an exception)
+- 34. `intent.md`'s sufficiency test against `tickets.md`'s "What tce needs from a ticket" (MANUAL) — met — diffed the section between baseline and head: the three criteria and the not-required list are unchanged (`intent.md:200-206`), only the lead-in and the anchor-confirmation sentence changed; the tickets template is unchanged (`plugins/tce/templates/tce/tickets.md:92-101`)
+- 35. Phase 1's commit against `step-loop.md` and `overview.md` (MANUAL) — met — `git show --stat 9a8a6fd`: both rules files with `intent.md`, the template, `design_explore.md`, `work-loop.md`, `work-dispatch.md`, `planner.md`, `work-brief.md`, `presenter.md`; the added rule text names the interview, the `design:` line, the size line and the `design_explore` → `/tce:commit` edge
+- 36. The first turn of a headless `/tce:intent` run contains no size question (MANUAL) — met — ran it (see 3): three scope questions, no size question, `permission_denials: []`
+- 37. `claude plugin validate .` passes — met — ran it: exit 0
+- 38. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 39. The `stage.sh` fixture comparison — met — ran it on two fixtures of my own (old template with code blocks, an in-fence phase heading and Testing Strategy; new template with a questions section and no code), two phases, no log: `diff` empty, both `progress: ?/2` and `source:   unknown`
+- 40. Scripts, `list.md`, implementer, verifier, compliance checker, dossier template and manifests unchanged since `c9949b4` — met — ran the `git diff --stat`: nothing
+- 41. No `plan-questions` or `mode: questions` in `plugins/tce` and `.claude/rules` — met — ran the grep: nothing
+- 42. No envelope heading in planner, presenter, challenger, the references and the four lanes — met — ran the grep: nothing
+- 43. No `in doubt`, `line numbers and code changes`, `do not re-read source` in `planner.md` — met — ran the grep: nothing
+- 44. No `Specific code to add/modify`, `Current State Analysis`, `Testing Strategy`, `requires human testing` in the plan template — met — ran the grep: nothing
+- 45. `Refactored on the way` and `Precedent` in the plan template — met — ran it: `:69`, `:70`, `:107`, `:110`
+- 46. `Questions for you` in the six files — met — ran it: a line for each (`plan-document-template.md:51`, `work-loop.md:250`, `work-dispatch.md:45`, `work-brief.md:50`, `planner.md:191`, `implement.md:45`)
+- 47. `mode: answer` in `planner.md`, `work-loop.md`, `work-dispatch.md` — met — ran it: `planner.md:205`, `work-loop.md:279`, `work-dispatch.md:110`
+- 48. No `Practices` in `planner.md`; `practices` in `work-brief.md` and `presenter.md` — met — ran both: nothing; `work-brief.md:163`, `presenter.md:114`
+- 49. `step-loop.md` and `project-config.md` below 40000 characters — met — ran `wc -m`: 23180 and 15834
+- 50. Reading `planner.md`: when a question is warranted, no ask-when-in-doubt, no code blocks or line numbers required (MANUAL) — met — read the file at head: `plugins/tce/agents/planner.md:90-108`, `:174-178`; in run B the answer went in through `mode: answer`
+- 51. Reading the plan template: changes, refactoring, precedent; the second kind is what the verifier observes (MANUAL) — met — read the file at head: `plugins/tce/references/plan-document-template.md:66-70`, `:99-117`, `:147-158`
+- 52. Phase 2's commit against `step-loop.md` and `project-config.md` (MANUAL) — met — `git show --stat f7e74f4`: both rules files with the loop, return-shape, brief-layout and standing-rules span files it changed (`work-loop.md`, `work-dispatch.md`, `work-brief.md`, `agent-returns.md`, the plan template, planner, presenter, challenger, researcher, four lanes, profile template, README); a grep of the span files it left alone (research template, `refresh.md`, `init.md`) finds no sentence about the planner asking
+- 53. Scratch run B (MANUAL) — met — see 8
+- 54. Scratch run C: no section, plan without questions (MANUAL) — met — ran it: `tce:presenter` and the brief check, then the turn ended on "Approve the plan?"; no implementer dispatch in the stream
+- 55. `claude plugin validate .` passes — met — ran it: exit 0
+- 56. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 57. `Plan stop` counted in the five lifecycle files — met — ran it: 4, 3, 1, 3, 3
+- 58. `Plan stop` in `work-loop.md`, `work-dispatch.md`, `project-config.md`, this repository's profile — met — ran it: a line for each (`work-loop.md:257`, `work-dispatch.md:52`, `project-config.md:114`, `.claude/tce/profile.md:147`)
+- 59. Compact's `Plan shows` line in the template and this repository's profile — met — ran it: `templates/tce/profile.md:168`, `.claude/tce/profile.md:150`
+- 60. No "three likely push-backs" or "three statements" without "up to three" — met — ran the grep pair: nothing
+- 61. `work-brief.md`'s Full values equal the template's Full bullet — met — ran the `diff`: empty, eight sub-fields on each side
+- 62. The profile's 1.8.0 marker stays; manifests, scripts and `list.md` unchanged — met — ran both: `<!-- tce-config-version: 1.8.0 -->`; the `git diff --stat` prints nothing
+- 63. `project-config.md` below 40000 characters — met — ran `wc -m`: 15834
+- 64. The AskUserQuestion block in `init.md` and `refresh.md` is byte-identical to `c9949b4`'s (MANUAL) — met — extracted the block from both versions of both files and ran `cmp`: identical (20 lines each)
+- 65. Phase 3's commit against `project-config.md` and `tce-tmt.md` (MANUAL) — met — `git show --stat 7994c4c`: the profile template, `init.md` (dialog `:414-446`, fill `:520`, Idempotency `:820`), `refresh.md`, README, `work-brief.md`, `presenter.md` and `project-config.md` in the one commit
+- 66. Scratch run A (MANUAL) — met — see 7
+- 67. Scratch run C with a Full section (MANUAL) — met — ran it: the turn ended on "Approve the plan?"; no implementer dispatch
+- 68. `claude plugin validate .` passes — met — ran it: exit 0
+- 69. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 70. No envelope heading in the researcher and its six sub-agents — met — ran the grep: nothing
+- 71. No envelope heading in any file changed under `plugins/tce` — met — ran it over the 26 changed files: nothing
+- 72. `DO NOT` count is 0 in the researcher and the three codebase agents — met — ran it: 0, 0, 0, 0
+- 73. No agent's name, tools or model changed — met — ran the diff grep: nothing
+- 74. TP-0045h's status is Done — met — ran the grep: `thoughts/shared/tickets/TP-0045h-design-exploration-in-intent.md:3`
+- 75. `bash evals/selftest.sh` and `evals/run.sh check` exit 0 — met — ran both: "selftest: passed", "check: ok (5 cases, 19 graders per suite)"
+- 76. Manifests, scripts, `list.md`, implementer, verifier, compliance checker, tmt, tle, tsf and `evals` unchanged — met — ran the `git diff --stat`: nothing
+- 77. A headless `tce:codebase-locator` dispatch returns file paths in its format and no recommendation (MANUAL) — met — ran `claude -p "Use the tce:codebase-locator agent: where do the tce step agents live?"` from the repository root: the agent's return lists the 13 agent files and the commands, references and rules that name them, grouped by role with paths; a grep of the return for recommend, should, suggest, consider, improve prints nothing
+- 78. Phase 4's commit against `step-loop.md` (MANUAL) — met — `git show --stat d1e1cf8`: `step-loop.md` with the seven agent files; the sentence is at `.claude/rules/tce/step-loop.md:27-30`
+- 79. The scored eval re-run, by the human (MANUAL) — for you to check — see 17
+- 80. Deferred to real-project use: `/tce:work` from research on under Compact, an interactive `/tce:intent` dialogue (MANUAL) — for you to check — the shell-settled parts are 3, 7, 8 and 9; the full run and the dialogue are not
+
+For you to check:
+- 17, 79. Run the scored eval re-run — run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049b`; pass looks like a table between the `run:after-TP-0049b` markers in `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`, beside the baseline, with a line of explanation for any case that scores below the baseline. It needs you because the sandbox refuses eval runs that grant Bash and the run outlives a ten-minute shell call; the score gates nothing.
+- 80. Deferred to real-project use — in a project whose profile says `Plan stop: questions only`, run `/tce:work <ticket>` from research on, and `/tce:intent <ticket>` interactively; pass looks like a run that reaches the first implementer without a stop when the plan has no questions, with the brief visible before the build starts, and an interview that asks about scope and outcome, never about the size, and ends in a summary with a `Size:` line. It needs you because it is an interactive run answered across turns, which this repository's testing rule leaves to real projects.
