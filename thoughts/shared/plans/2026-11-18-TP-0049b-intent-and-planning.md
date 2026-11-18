@@ -712,7 +712,7 @@ Observed by the verifier; none of these needs a human.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: `pending` feat(TP-0049b): add the plan-stop switch and the new presets
+- **Commit**: `7994c4c` feat(TP-0049b): add the plan-stop switch and the new presets
 - **Did**: `Plan stop` sub-field, new plan lines and "up to three, or none" sample in the profile template; `work-brief.md` (sample block, Full skeleton in Full's order, Full's values) and `presenter.md` (Compact example with phases and two push-backs); loop Step 6 points 5 and 6 read the switch; dispatch signal; init dialog, Guided, fill and Idempotency bullet; refresh, README, `project-config.md`; this repository's profile. No tests added (no runner for prompt files).
 - **Issues**: Three files beyond the plan's list, so the commit stays consistent → `plan.md`'s lane (prints the next command right after the brief under `questions only`), `work.md`'s intro, `step-loop.md`'s one-stop paragraph. Full's line puts `questions` after understanding and approach → the Full skeleton and the presenter's placement rule follow the list's order.
 - **Verification**: ✅ validate (marketplace + 4 plugins), ✅ 5 greps, ✅ Full's-values diff, ✅ version marker and untouched-contracts diff, ✅ `project-config.md` below 40000
