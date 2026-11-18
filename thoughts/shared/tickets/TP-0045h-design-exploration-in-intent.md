@@ -1,9 +1,9 @@
 # TP-0045h: decide design exploration in the intent, not in the planner
 
-**Status:** Open
+**Status:** Done
 **Estimated Complexity:** Medium
 **Created:** 2026-10-30
-**Updated:** 2026-10-30
+**Updated:** 2026-11-18
 
 Sub-ticket of TP-0045 (the epic), moved out of TP-0045d. Not part of the epic's
 done check, which names a to d.

@@ -767,15 +767,15 @@ No unit test applies (no runner for prompt files); the phase's tests are the
 validate commands, the greps and the eval suite's two model-free checks, run
 from the repository root.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] `grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/researcher.md plugins/tce/agents/codebase-locator.md plugins/tce/agents/codebase-analyzer.md plugins/tce/agents/codebase-pattern-finder.md plugins/tce/agents/thoughts-locator.md plugins/tce/agents/thoughts-analyzer.md plugins/tce/agents/web-search-researcher.md` prints nothing
-- [ ] `git diff --name-only c9949b4 -- plugins/tce | xargs grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)'` prints nothing
-- [ ] `grep -c 'DO NOT' plugins/tce/agents/researcher.md plugins/tce/agents/codebase-locator.md plugins/tce/agents/codebase-analyzer.md plugins/tce/agents/codebase-pattern-finder.md` prints 0 for each file
-- [ ] `git diff c9949b4 -- plugins/tce/agents | grep -E '^[+-](name|tools|disallowedTools|model):'` prints nothing (no agent's name, tools or model changed)
-- [ ] `grep -n '^\*\*Status:\*\* Done' thoughts/shared/tickets/TP-0045h-design-exploration-in-intent.md` prints one line
-- [ ] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
-- [ ] `git diff --stat c9949b4 -- plugins/tce/.claude-plugin .claude-plugin plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md plugins/tce/agents/plan-compliance-checker.md plugins/tmt plugins/tle plugins/tsf evals` prints nothing
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] `grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/researcher.md plugins/tce/agents/codebase-locator.md plugins/tce/agents/codebase-analyzer.md plugins/tce/agents/codebase-pattern-finder.md plugins/tce/agents/thoughts-locator.md plugins/tce/agents/thoughts-analyzer.md plugins/tce/agents/web-search-researcher.md` prints nothing
+- [x] `git diff --name-only c9949b4 -- plugins/tce | xargs grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)'` prints nothing
+- [x] `grep -c 'DO NOT' plugins/tce/agents/researcher.md plugins/tce/agents/codebase-locator.md plugins/tce/agents/codebase-analyzer.md plugins/tce/agents/codebase-pattern-finder.md` prints 0 for each file
+- [x] `git diff c9949b4 -- plugins/tce/agents | grep -E '^[+-](name|tools|disallowedTools|model):'` prints nothing (no agent's name, tools or model changed)
+- [x] `grep -n '^\*\*Status:\*\* Done' thoughts/shared/tickets/TP-0045h-design-exploration-in-intent.md` prints one line
+- [x] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
+- [x] `git diff --stat c9949b4 -- plugins/tce/.claude-plugin .claude-plugin plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md plugins/tce/agents/plan-compliance-checker.md plugins/tmt plugins/tle plugins/tsf evals` prints nothing
 
 #### Manual Verification:
 
@@ -783,6 +783,15 @@ from the repository root.
 - [ ] Observed by the verifier: reading the phase commit's diff against `step-loop.md` — the rule sentence changed in the same commit as the agents
 - [ ] For the human (the intent's criterion, and the repository's rule that the scored run is the human's, outside the sandbox): run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049b`. Pass: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` holds a table between the `run:after-TP-0049b` markers beside the baseline, and a case that scores lower than the baseline has a line explaining it. The score gates nothing
 - [ ] Deferred to real-project use: a `/tce:work` run from research on under Compact, and an interactive `/tce:intent` dialogue with the new interview
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: pending
+- **Did**: `researcher.md` and the three codebase agents lose the envelope for a "What the job covers" section (role, reason, scope; the defect and config-drift cases kept); `thoughts-locator.md`, `thoughts-analyzer.md` and `web-search-researcher.md` reworded with reasons; `step-loop.md`'s gate sentence; TP-0045h set to Done. No tests added (no runner for prompt files).
+- **Issues**: Three sentences inside process sections changed too, so no `DO NOT` or bare prohibition is left → the analyzer's Step 3, the researcher's web-research and config-drift steps; payloads, output formats and examples are untouched.
+- **Verification**: ✅ validate (marketplace + 4 plugins), ✅ 3 envelope and `DO NOT` greps, ✅ frontmatter diff, ✅ TP-0045h status, ✅ `evals/selftest.sh` and `evals/run.sh check`, ✅ untouched-contracts diff
+- **Fix rounds**: 0/3
 
 ---
 

@@ -24,10 +24,10 @@ the point: a checker that can rationalize gaps away is worthless). It returns on
 verdict per criterion (met / not met / cannot verify from diff / needs human
 verification); any "not met" **blocks** the done flip and loops back into the fix
 flow, and Manual items are reported as needing human verification, never silently
-passed. Like the codebase agents it is **criteria-coverage-only by hard prompt
-constraint** (the three-part `## CRITICAL:` / `## What NOT to Do` / `## REMEMBER:`
-envelope, re-pointed from "documentarian" to "compliance checker") — no
-quality/style/security commentary, no suggestions.
+passed. It is **criteria-coverage-only by hard prompt constraint** — it keeps
+the three-part `## CRITICAL:` / `## What NOT to Do` / `## REMEMBER:` envelope,
+which the researcher and the codebase agents carried until TP-0049b rewrote
+them in plain style — no quality/style/security commentary, no suggestions.
 
 The gate spans three files that must move together:
 
