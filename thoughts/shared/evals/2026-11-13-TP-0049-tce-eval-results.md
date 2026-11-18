@@ -89,3 +89,19 @@ against `baseline`, never against this section.
 | rename-command | 0.40 | 1.00 | 0.41 | 0.14 | 37 | 18 | 11 | 6 | – | – |
 | prompt-edit | 1.00 | 1.00 | 3.57 | 0.12 | 575 | 24 | 39 | 6 | – | – |
 <!-- /run:baseline-no-git -->
+
+<!-- run:baseline -->
+## baseline — 2026-11-15
+
+- Claude Code 2.1.325 · model opus · judge haiku (harness default) · 1 run per case
+- tce 1.8.0 at ab69be2 (plugins/tce clean) · grants Bash, Write, Edit · no-human line in both arms
+- Total $20.53 (list-price estimate, sum of the result files' `costUsd`) · 3301 s
+
+| Case | tce score | plain score | tce $ | plain $ | tce s | plain s | tce turns | plain turns | tce error | plain error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| typo-fix | 1.00 | 1.00 | 3.38 | 0.17 | 462 | 17 | 34 | 5 | – | – |
+| fenced-headings | 1.00 | 1.00 | 4.78 | 0.13 | 817 | 32 | 35 | 4 | – | – |
+| reachable-baseline | 1.00 | 1.00 | 4.36 | 0.12 | 721 | 24 | 37 | 5 | – | – |
+| rename-command | 1.00 | 1.00 | 3.88 | 0.12 | 608 | 14 | 27 | 4 | – | – |
+| prompt-edit | 1.00 | 0.67 | 3.48 | 0.11 | 586 | 20 | 30 | 3 | – | – |
+<!-- /run:baseline -->
