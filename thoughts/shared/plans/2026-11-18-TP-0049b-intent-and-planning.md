@@ -787,7 +787,7 @@ from the repository root.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: pending
+- **Commit**: `d1e1cf8` feat(TP-0049b): write the research agents in plain style
 - **Did**: `researcher.md` and the three codebase agents lose the envelope for a "What the job covers" section (role, reason, scope; the defect and config-drift cases kept); `thoughts-locator.md`, `thoughts-analyzer.md` and `web-search-researcher.md` reworded with reasons; `step-loop.md`'s gate sentence; TP-0045h set to Done. No tests added (no runner for prompt files).
 - **Issues**: Three sentences inside process sections changed too, so no `DO NOT` or bare prohibition is left → the analyzer's Step 3, the researcher's web-research and config-drift steps; payloads, output formats and examples are untouched.
 - **Verification**: ✅ validate (marketplace + 4 plugins), ✅ 3 envelope and `DO NOT` greps, ✅ frontmatter diff, ✅ TP-0045h status, ✅ `evals/selftest.sh` and `evals/run.sh check`, ✅ untouched-contracts diff
