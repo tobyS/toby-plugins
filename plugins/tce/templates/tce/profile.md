@@ -172,8 +172,8 @@ this section governs what is shown and roughly how many lines it takes
 
 Practices tce proposed as standing rules and you declined, one line each, so
 they are not proposed again. The `researcher` reads it before it lists
-practice candidates; the step loop (when you answer its `Practices`
-question) and `/tce:refresh` (its standing-rule catch-up) write it. Accepted
+practice candidates; the step loop (when you answer the practices list at
+the end of a run) and `/tce:refresh` (its standing-rule catch-up) write it. Accepted
 rules go into the project's `CLAUDE.md` under `## Standing rules` instead.
 Edit it by hand to let a rule be proposed again.
 

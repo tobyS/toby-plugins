@@ -10,14 +10,17 @@ lane, and the agents carry each step's working. Changes to this file are
 command-contract changes under the CLAUDE.md rule "tce: the step commands are
 orchestrators" (the loop span: this file, work-dispatch.md, work-brief.md and
 the five commands' lanes). Every question it asks is a prose question (see
-"Asking in prose").
+"Asking in prose"). The run stops at most once at the plan (Step 6): the
+plan's open questions travel in the presenter's brief, and the practice
+candidates are listed at the end of the run ("Standing rules").
 
 Contents:
 1. Asking in prose
 2. Invariants
 3. Entry (ticket ID or intent path)
 4. Steps 0–12
-5. Lanes
+5. Standing rules
+6. Lanes
 -->
 
 # The step loop
@@ -33,13 +36,16 @@ canonical ticket ID as `tickets.md` defines it.
 Every question this loop asks is a prose message that ends your turn:
 
 - Context first: the one or two lines the human needs to answer without
-  opening a document (for the planner's questions, its `Understood:` and
-  `Approach:` lines, copied line by line with their labels).
+  opening a document.
 - Then the questions, numbered `1.`, `2.`, … — one decision each, its
   options lettered `a)`, `b)`, … in the order returned, the recommended one
   marked "(recommended)".
 - Close with one line: "Reply with the numbers and letters, or in your own
   words."
+
+A plan's open questions are already in this shape when they reach you: the
+presenter's brief carries them with their context (Step 6). Print the brief
+as returned and add only the closing line Step 6 gives.
 
 Then end the turn. The human's reply arrives in a later turn and continues
 the run from the step that asked; nothing about the ask is kept but what is
@@ -61,12 +67,14 @@ on disk and the planner's agent ID.
 3. **You never edit code, the research or the plan's body.** Your only writes
    are the plan's `## Implementation Closeout`, the ticks on Manual items the
    human confirmed (Step 12), the ticket's done transition, the delivery, and
-   the standing rules the human accepted or declined (Step 6, "Standing
-   rules") — one line each in the project's `CLAUDE.md` or the profile.
-4. **Only `needs decision` and `blocked` reach the human**, plus the planning
-   questions, the presenter's returns (the plan brief, a delta, the dossier
-   summary) and the closing confirmation of items left for them.
-   `done with concerns` never stops the run.
+   the standing rules the human accepted or declined at the run's closing
+   ("Standing rules") — one line each in the project's `CLAUDE.md` or the
+   profile.
+4. **Only `needs decision` and `blocked` reach the human**, plus the
+   presenter's returns (the plan brief with the plan's open questions, a
+   delta, the dossier summary with its practices list) and the closing
+   confirmation of items left for them. `done with concerns` never stops the
+   run.
 5. **Ask in prose and end the turn.** The scripts the loop calls are in the
    project's allowlist (`/tce:init`), so a reply in a later turn runs without
    prompts; without those entries a later turn prompts once per script.
@@ -178,8 +186,8 @@ fully; if its `ticket:` line is not `none`, refuse and stop: "<path> is
    `/tce:intent <ID>` to record the decision, then `<command> <argument>`
    again." (ticketless: the intent's path in place of `<ID>` in both
    commands). Any other value, or no such line — an intent written before
-   the record existed — → continue: the planner follows the record, and asks
-   only when there is none.
+   the record existed — → continue: the planner follows the record, and puts
+   the design question into the plan only when there is none.
 
 ## Step 4 — Position
 
@@ -211,22 +219,17 @@ Dispatch `tce:researcher`. When its summary names config drift, keep its
 drift line for the final summary: "Research found tce config looks stale
 (<what drifted>) — consider `/tce:refresh`."
 
-## Step 6 — Planning (the only place you ask)
+## Step 6 — Planning (the one plan stop)
+
+The planner decides what it can and writes a draft plan; what only the human
+can settle is a section of that plan, `## Questions for you`, which the brief
+shows. So the run stops here once: for the answers when the plan has
+questions, otherwise for approval.
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/references/work-brief.md` **now — in full**.
-2. Dispatch `tce:planner` with `mode: questions`. If it returns questions,
-   ask them as "Asking in prose" says: its `Understood:` and `Approach:` lines
-   first, then every question with its options exactly as returned
-   (recommended first), and end the turn. When the reply arrives, map it onto
-   each question and file the answer under that question's `Header:` label. If
-   the human chose to stop for design exploration, stop: "Run
-   `/tce:design_explore <ID>` (ticketless: the intent's path in place of
-   `<ID>`), then `<command> <argument>` again." Otherwise
-   resume the planner with `mode: write` and the answers verbatim, each under
-   its question's `Header:` label (`answers: none` when there were none). A
-   `needs decision` from `write` is another round of the same. If the
-   questions carried a `Practices` item, record the reply first, as
-   "Standing rules" below says.
+2. **Draft.** Dispatch `tce:planner` with `mode: write`, then run Step 4's
+   artifact check on the plan it names. It returns no questions of its own:
+   they are in the plan.
 3. **Challenge the plan.** Dispatch `tce:plan-challenger` with `mode: plan`.
    On `needs decision`, resume the planner with `mode: challenge-fix` and the
    failing lines, run Step 4's artifact check on the plan it names, then
@@ -241,47 +244,49 @@ drift line for the final summary: "Research found tce config looks stale
    "Challenger notes:", the plan check's human items and the last brief
    check's remaining fail and human lines (leave the heading out when there
    are none).
-5. **Approve.** Ask, as the last lines of your message, and end the turn:
+5. **The plan stop.** Run `grep -n '^## Questions for you' <the plan's path>`.
+   - **Found** — the plan has open questions, and the brief you just printed
+     shows them. Close your message with this line, and end the turn:
 
-   "Approve the plan? Reply **approve** to start implementation — it runs to
-   the dossier without further questions unless something blocks — **stop**
-   to keep the plan committed and come back later with
-   `<command> <argument>`, or write your push-back."
+     "Reply with the numbers and letters, or in your own words. **approve**
+     takes every recommended option; **stop** keeps the draft committed —
+     come back with `<command> <argument>`."
+   - **Not found** — ask, as the last lines of your message, and end the
+     turn:
 
-   **approve** → continue with Step 7. **stop** → stop. Any other reply is a
-   push-back: resume the planner with `mode: revise` and the text verbatim,
-   run Step 4's artifact check on the plan it names, challenge it as in
-   point 3, then present as in point 4 but with `kind: delta` and the
-   planner's change lines as `changes:`, print, and ask again. A
-   `needs decision` from `revise` is a question round as in point 2.
+     "Approve the plan? Reply **approve** to start implementation — it runs
+     to the dossier without further questions unless something blocks —
+     **stop** to keep the plan committed and come back later with
+     `<command> <argument>`, or write your push-back."
+6. **The reply.**
+   - **stop** → stop. The plan's design-exploration question answered with
+     its stop option is a stop too — and so is a bare **approve** while that
+     option is the recommended one: "Run `/tce:design_explore <ID>`
+     (ticketless: the intent's path in place of `<ID>`), then
+     `<command> <argument>` again."
+   - **Answers, or approve with nothing else** → without open questions,
+     continue with Step 7. With open questions, map the reply onto each
+     question and file the answer under the label that leads that question
+     in the brief (its `Header:`); resume the planner with `mode: answer` and
+     the answers verbatim, each under its label — `answers: recommended` for
+     a bare **approve**. Run Step 4's artifact check on the plan it names
+     and grep again. A section that is still there comes with a
+     `needs decision` return carrying a question the answers opened: ask it
+     as "Asking in prose" says, end the turn, and take the reply as this
+     point again. Once the section is gone, challenge the plan as in
+     point 3, then continue with Step 7. No presenter runs after the
+     answers: what they changed is on record in the plan's `## Decisions`.
+   - **A reply that also pushes back in free text** — anything beyond
+     answers, **approve** or **stop** — → resume the planner with
+     `mode: revise`, the text verbatim as `push-back:` and any answers as
+     `answers:`. Run Step 4's artifact check on the plan it names, challenge
+     it as in point 3, then present as in point 4 but with `kind: delta` and
+     the planner's change lines as `changes:`, print, and run the plan stop
+     (point 5) again. A `needs decision` from `revise` is asked like one
+     from `answer`.
 
 When this step is reached from the position table with a plan already
 written (row 8), start at point 4.
-
-### Standing rules
-
-A standing rule is a project practice the human has accepted once, so no
-later run proposes or asks it again. You write them; the agents never do.
-
-- **From the `Practices` item.** Each candidate whose number the human
-  accepted becomes one line at the end of the project's `CLAUDE.md`, under a
-  `## Standing rules` heading (append the heading at the end of the file when
-  it is absent): `- <the proposed rule, as the research states it>`. Each
-  candidate the reply does not accept becomes one line under
-  `## Declined standing rules` in `profile.md` (insert the section after
-  `## Presentation`, or at the end of the file, when it is absent; drop the
-  template's placeholder line `None yet.` if present): `- <the rule>`. The
-  researcher omits both lists from later candidates. Touch nothing else in
-  either file. Commit both with `/tce:commit` as one docs-only commit before
-  resuming the planner.
-- **From an "always".** When any reply in this loop says the human always
-  wants something ("always <X>", "from now on <X>"), add one line to your
-  next question message — the approval, a question round, or Step 12's
-  check: "Record "<X>" as a standing rule for this project? Reply **yes** or
-  **no** with your other answers." With no question left in the run, it is
-  the last line of Step 11's summary. **yes** → the `CLAUDE.md` write above;
-  **no** → the declined line; no answer → nothing is written. Offer each
-  "always" once.
 
 ## Step 7 — Implement
 
@@ -363,9 +368,11 @@ Pull request delivery, `git push` again), and re-derive the position.
    Ticketless: skip — there is no ticket.
 3. Commit the plan and the ticket (ticketless: the plan) with the
    `/tce:commit` command; under Pull request delivery, `git push` again.
-4. Print the summary: dispatch `tce:presenter` with `kind: dossier` and the
-   dossier as `artifact:`, and print its return before the block exactly as
-   returned; under Pull request, add the pull request's URL. Add the
+4. Print the summary: dispatch `tce:presenter` with `kind: dossier`, the
+   dossier as `artifact:` and the research document as `research:`, and print
+   its return before the block exactly as returned — a practices list closes
+   it when the research has candidates that are not yet recorded ("Standing
+   rules" below); under Pull request, add the pull request's URL. Add the
    config-drift line if Step 5 kept one. If items are pending, continue with
    Step 12.
 
@@ -392,6 +399,37 @@ plan, mark the ticket done and commit — **not yet** — nothing changes; re-ru
   text, one line>`, commit, and stop with a `needs decision` that names it.
   Fixing it is the human's call — a new ticket, or a fix — and a re-run asks
   this question again.
+
+## Standing rules
+
+A standing rule is a project practice the human has accepted once, so no
+later run proposes or asks it again. You write them; the agents never do.
+They are recorded at the run's closing, never before the plan: a list of
+practices is no reason to stop a run that could go on to the build.
+
+- **From the practices list.** When the dossier summary of Step 11 closed
+  with a practices block, the human may reply with the numbers they accept —
+  together with Step 12's answer, or in a later message of this session —
+  or with **none**. Each candidate whose number the human accepted becomes
+  one line at the end of the project's `CLAUDE.md`, under a
+  `## Standing rules` heading (append the heading at the end of the file when
+  it is absent): `- <the proposed rule, as the block states it>`. Each
+  candidate the reply does not accept becomes one line under
+  `## Declined standing rules` in `profile.md` (insert the section after
+  `## Presentation`, or at the end of the file, when it is absent; drop the
+  template's placeholder line `None yet.` if present): `- <the rule>`. The
+  researcher omits both lists from later candidates. Touch nothing else in
+  either file. Commit both with `/tce:commit` as one docs-only commit.
+  Without a reply to the list nothing is written — an unanswered list is
+  neither accepted nor declined, and a later run's research lists the
+  candidates again.
+- **From an "always".** When any reply in this loop says the human always
+  wants something ("always <X>", "from now on <X>"), add one line to your
+  next question message — the plan stop or Step 12's check: "Record "<X>" as
+  a standing rule for this project? Reply **yes** or **no** with your other
+  answers." With no question left in the run, it is the last line of
+  Step 11's summary. **yes** → the `CLAUDE.md` write above; **no** → the
+  declined line; no answer → nothing is written. Offer each "always" once.
 
 ## Lanes
 

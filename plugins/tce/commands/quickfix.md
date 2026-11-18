@@ -1,5 +1,5 @@
 ---
-description: Run a small fix from your description to a verified change — an autonomously written ticketless intent, then research, plan, implementation, verification and the dossier in fresh agents, without plan approval. No ticket. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
+description: Run a small fix from your description to a verified change — an autonomously written ticketless intent, then research, plan, implementation, verification and the dossier in fresh agents, without plan approval; it stops at the plan only for open questions. No ticket. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
 argument-hint: "[small fix, described]"
 disable-model-invocation: true
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/stage.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/baseline.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/work.sh:*), Bash(git rev-parse:*), Bash(git log:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/branch.sh:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*)
@@ -67,18 +67,21 @@ Run `work-loop.md` from its Entry with `<command>` = `/tce:quickfix` and the
 intent path as `<argument>`, in this lane:
 
 - **Start rows:** all (a fresh intent always starts at row 10).
-- **Steps:** 5 — research; 6 **without the approval question**: ask the
-  planner's questions only when it returns some, run the challenger rounds,
-  the presenter and the brief check, print the presentation and the
-  challenger notes — then go straight on; 7 — implement; 8 — verify,
+- **Steps:** 5 — research; 6 **without the approval stop**: the planner's
+  draft, the challenger rounds, the presenter and the brief check; print the
+  presentation and the challenger notes; then, when the plan has a
+  `## Questions for you` section, stop for the answers and fold them in as
+  Step 6 says — otherwise go straight on: this lane never stops for
+  approval; 7 — implement; 8 — verify,
   with the bounded fix loop and the gate; 9 — dossier; 10 — delivery; 11 —
   closeout and summary; 12 — items for you to check.
 - **Otherwise:** none.
 
-**Not-small stop.** Stop — before asking anything further — when the
-planner's questions include the design-exploration question, or when, after
-the plan is written, the total `<m>` of `stage.sh`'s `progress:` line
-(`<n>/<m>` or `?/<m>`) is above 2 — checked before the challenger runs:
+**Not-small stop.** Stop — right after the draft is written, before the
+challenger runs and before anything is asked — when the planner's return
+names the design-exploration question among the plan's questions (its
+summary says `design exploration`), or when the total `<m>` of `stage.sh`'s
+`progress:` line (`<n>/<m>` or `?/<m>`) is above 2:
 
 ```
 This is larger than a quickfix (<the design-exploration question | N phases>).
@@ -104,6 +107,7 @@ so it resumes exactly where this run stopped.
 3. **Branch and deliver only as the profile says** — the branch convention
    and delivery apply exactly as for a ticket; under Current branch and
    Direct the work stays where the session is.
-4. **Ask only on a genuine decision** — a planner question (including one
-   that comes up while the plan is written), a `needs decision` or `blocked`
-   stop, or the closing items for you to check. Never guess one away.
+4. **Ask only on a genuine decision** — a plan's open question (including one
+   that an answer opens), a `needs decision` or `blocked` stop, or the
+   closing items for you to check. The planner has already decided what it
+   could; what is left is the human's, so it is never guessed away.

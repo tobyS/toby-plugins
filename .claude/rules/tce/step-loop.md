@@ -155,8 +155,29 @@ returns and the ticket (or, ticketless, the intent). Each step is described
 which position rows it starts from, which steps it runs, what it prints
 otherwise — and reads `work-loop.md` at point of use. **No command re-describes
 a step inline**; a step change is an agent edit, a loop change is a
-`work-loop.md` edit. The mechanism rests on platform facts that are not visible
-in any one file:
+`work-loop.md` edit.
+
+Since TP-0049b **the run stops at most once at the plan** (Step 6). The
+planner has no question round: it decides routine points itself
+(`*(decided for you)*`) and asks only where readings lead to materially
+different work, the choice is costly to reverse or only the human has the
+input. It writes a committed **draft** first (`mode: write`); what it asks is
+the plan's `## Questions for you` section, in `work-brief.md`'s question
+layout, and exists only while questions are open. The presenter copies the
+questions into the brief, the loop greps the plan for that heading
+(`work-dispatch.md`'s signals) and stops for the answers when it is there and
+for approval when it is not; the reply resumes the planner with
+`mode: answer`, which folds the answers in as `*(yours)*` decisions and
+removes the section, and the build starts **without a second presentation**
+(a free-text push-back still gets `mode: revise` and a delta). The state is
+on disk, so a new session asks again: a draft is position row 8 like any
+unstarted plan — `stage.sh` ignores the section — and `/tce:implement`, which
+treats row 8 as approved, runs Step 6 from point 4 first when the grep finds
+it. `/tce:quickfix` stops at the plan for questions only. The practice
+candidates left the planner with the round: the presenter lists them at the
+end of the run (`project-config.md`, "Standing rules").
+
+The mechanism rests on platform facts that are not visible in any one file:
 
 - **Foreground is required, and checked — for every step command.** In an
   interactive session subagents
@@ -172,9 +193,9 @@ in any one file:
   There is no inline fallback: it would be the
   second step description TP-0045c removed.
 - **Prose questions, kept by the allowlist (TP-0048).** A command's
-  `allowed-tools` grant lasts one turn. Every question and the plan approval
-  are asked in prose and end the turn, so the reply arrives in a later turn
-  without that grant. The loop's five shipped scripts (`ticket.sh`,
+  `allowed-tools` grant lasts one turn. The plan stop — the brief's
+  questions, or the approval — and every other question are asked in prose
+  and end the turn, so the reply arrives in a later turn without that grant. The loop's five shipped scripts (`ticket.sh`,
   `stage.sh`, `branch.sh`, `baseline.sh`, `work.sh`) are therefore in the
   allowlist `/tce:init` offers — `Bash(<home>/.claude/plugins/cache/*/tce/*/scripts/<x>.sh *)`
   for a marketplace install (the version directory sits after `tce`, so the
@@ -222,19 +243,25 @@ Five same-commit spans:
 - **Loop** — the step sequence, the position table, the stop rendering and the
   lane format: `references/work-loop.md`, `references/work-dispatch.md`,
   `references/work-brief.md`, `agents/plan-challenger.md` and
-  `agents/presenter.md` (Step 6's plan check → presenter → brief check order
-  and its one-round bound) and the lanes in `commands/work.md`,
+  `agents/presenter.md` (Step 6's draft → plan check → presenter → brief
+  check → plan stop order, its one-round bound, and no presenter after the
+  answers) and the lanes in `commands/work.md`,
   `research.md`, `plan.md`, `implement.md` and `quickfix.md` (a renumbered
-  position row changes every lane's start rows).
+  position row changes every lane's start rows; `implement.md`'s row 8 and
+  `quickfix.md`'s Step 6 name the questions grep).
 - **Return shape** — the `tce-return` block, its status vocabulary, fields and
-  retry note: `references/agent-returns.md`, the six agents' `## Return`
-  sections (each a filled-in copy, the TP-0039 lesson), `references/work-loop.md`
-  and `references/work-dispatch.md` (whose payloads mirror the agents' "What you
-  receive").
+  retry note, and the planner's modes (`write`, `answer`, `revise`,
+  `challenge-fix`) with their fields: `references/agent-returns.md`, the six
+  agents' `## Return` sections (each a filled-in copy, the TP-0039 lesson),
+  `references/work-loop.md` and `references/work-dispatch.md` (whose payloads
+  mirror the agents' "What you receive").
 - **Brief and question layout** — `references/work-brief.md`,
-  `agents/planner.md` (questions and change lines), `agents/presenter.md`,
-  `agents/plan-challenger.md` (`mode: brief` checks the layout) and
-  `references/work-loop.md` (Step 6). `work-brief.md`'s Full values mirror the profile template's
+  `agents/planner.md` (the plan's questions section and change lines),
+  `references/plan-document-template.md` (the `## Questions for you` heading
+  and its item layout), `agents/presenter.md` (the brief's questions block),
+  `agents/plan-challenger.md` (`mode: brief` checks the layout, the questions
+  included), `references/work-loop.md` (Step 6, which greps the heading) and
+  `references/work-dispatch.md` (the signal). `work-brief.md`'s Full values mirror the profile template's
   `## Presentation` Full bullet.
 - **Fix-loop counter** — `- **Fix rounds**: n/3` per phase and
   `- **Final fix rounds**: n/3` on the last phase, bound 3:
@@ -280,7 +307,8 @@ intent), never the research's or the plan's body, by `work-loop.md`'s invariant 
 so the re-read is implemented once, in the agents. A ticketless payload
 (`ticket: none`) skips the ticket and starts the chain at the intent. This is distinct from — and must
 **not** weaken — the separate "do **not** re-read **source files** the research already
-covers" guidance in `planner.md`/`implementer.md`: that concerns the underlying code, this
+covers" guidance in `implementer.md` (the planner lost it in TP-0049b: the research is its
+starting context and it reads code where the plan needs it): that concerns the underlying code, this
 concerns the workflow documents. The motivation mirrors the "Core design rule" in the root `CLAUDE.md` —
 commands load the context that matters from files at runtime, never from fading
 conversation state.

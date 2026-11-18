@@ -151,7 +151,7 @@ You never talk to the human: see "Dialog sites become data" below.
      project's `CLAUDE.md` and the profile's `## Conventions` and
      `## Declined standing rules` (if present) and omit every candidate they
      already state. A candidate is a record, not a recommendation about the
-     code — the planner asks the human about it.
+     code — the human is asked about it at the end of the run.
 
 5. **Check the tce config for drift (high-confidence only):** compare your live
    findings against `profile:` and the backend adapter in `tickets:`. Note drift

@@ -1,5 +1,5 @@
 ---
-description: Orchestrate a ticket with an intent, or a ticketless intent, from research to a verified, delivered change — one fresh agent per step, questions only during planning. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
+description: Orchestrate a ticket with an intent, or a ticketless intent, from research to a verified, delivered change — one fresh agent per step, one stop at the plan. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
 argument-hint: "[ticket-id | intent path]"
 disable-model-invocation: true
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/stage.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/branch.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/baseline.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/work.sh:*), Bash(git rev-parse:*), Bash(git log:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*)
@@ -10,8 +10,8 @@ allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PL
 Take a ticket that has an intent — or a ticketless intent — from research to a
 verified, delivered change. You are the **orchestrator**: each step runs in a
 fresh agent, the documents they write are the run's state, and the human is
-asked only during planning — and, at the end, to confirm what the run could not
-check itself.
+asked once at the plan — for its open questions, or for approval — and, at
+the end, to confirm what the run could not check itself.
 
 ## Project context
 
@@ -36,6 +36,6 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/work-loop.md` **now — in full** —
 and run it as `<command>` = `/tce:work`, in this lane:
 
 - **Start rows:** all.
-- **Steps:** 5–12 — research, planning with approval, implement, verify,
+- **Steps:** 5–12 — research, planning with its one stop, implement, verify,
   dossier, delivery, closeout, items for you to check.
 - **Otherwise:** none.

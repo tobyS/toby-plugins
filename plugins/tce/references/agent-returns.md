@@ -27,9 +27,9 @@ Every return carries exactly one of four statuses:
 - **`done with concerns`** — the step finished, but something the human should
   know about remains. The concerns travel to the dossier; they do **not**
   interrupt the run.
-- **`needs decision`** — the step needs the human: the planner's questions, the
-  challenger's or verifier's failures, or an exhausted fix loop (with the
-  evidence of the last round).
+- **`needs decision`** — the step needs the human: a question that an answer
+  or a push-back opened for the planner, the challenger's or verifier's
+  failures, or an exhausted fix loop (with the evidence of the last round).
 - **`blocked`** — a situation the agent can neither resolve nor defer: a
   mismatch between plan and reality, a missing tool or credential, a commit
   that would ask. Never use it for something the agent could resolve itself
@@ -37,7 +37,10 @@ Every return carries exactly one of four statuses:
 
 Only `needs decision` and `blocked` reach the human. The research and implement
 steps never return `needs decision` except for an exhausted fix loop; questions
-are the planner's alone.
+are the planner's alone. It writes them into the draft plan, where the
+presenter's brief shows them, and that draft is a `done` return — the planner
+returns `needs decision` only for a question that came up while it folded the
+human's answers or push-back in.
 
 # The return block
 
@@ -56,12 +59,12 @@ concerns: none
 ```
 
 - **`status:`** — one value of the vocabulary above.
-- **`step:`** — one of `research | plan-questions | plan | challenge |
-  brief-check | present | implement | fix | verify | dossier`.
+- **`step:`** — one of `research | plan | challenge | brief-check | present |
+  implement | fix | verify | dossier`.
 - **`artifact:`** — the path of the document the step wrote or changed,
-  relative to the project root, or `none` (`plan-questions`, `challenge` and
-  `brief-check` write nothing). On `present` it is the presented document,
-  which the presenter reads and never changes.
+  relative to the project root, or `none` (`challenge` and `brief-check`
+  write nothing). On `present` it is the presented document, which the
+  presenter reads and never changes.
 - **`summary:`** — at most 3 lines; continuation lines are indented two spaces.
   Counted facts, never confidence numbers.
 - **`concerns:`** — `none`, or one `- ` bullet per concern on the following
@@ -74,10 +77,10 @@ concerns: none
 
 Some returns carry more than the block. **Before** the block:
 
-- the **planner**, on `step: plan-questions`, writes the understanding, the
-  approach and the questions, in `work-brief.md`'s question layout; on
-  `step: plan` after a push-back (`mode: revise`), one change line per
-  change; otherwise nothing — the brief is the presenter's;
+- the **planner**, after a push-back (`mode: revise`), writes one change line
+  per change; on `needs decision`, the question that an answer or a push-back
+  opened, in `work-brief.md`'s question layout; otherwise nothing — a draft's
+  questions are in the plan, and the brief is the presenter's;
 - the **presenter**, on `step: present`, writes the presentation, in
   `work-brief.md`'s presentation or delta layout;
 - the **challenger** (`step: challenge` and `step: brief-check`) and the
@@ -88,7 +91,8 @@ No other agent writes anything outside the block.
 # Length bounds
 
 - The block: at most 25 lines.
-- A question batch or the planner's change lines: at most 60 lines.
+- The planner's change lines, or its questions on `needs decision`: at most
+  60 lines.
 - A presentation: the profile's `## Presentation` line budget (60 without
   the section), counted as `work-brief.md` says — a target with a quarter's
   room, not a hard cap.

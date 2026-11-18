@@ -550,19 +550,19 @@ its span list (the presenter shows the candidates at the end of the run).
 The phase's test is the `stage.sh` fixture comparison; the rest are the
 validate commands and greps, run from the repository root.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] Test: with two scratch projects `/tmp/tp0049b-stage/old` and `/tmp/tp0049b-stage/new`, each holding `thoughts/shared/plans/2026-01-01-FAKE-0001-fixture.md` with two phases and no log — one written to the old template (code blocks, Testing Strategy), one to the new (a questions section, no code) — `diff <(cd /tmp/tp0049b-stage/old && CLAUDE_PROJECT_DIR=$PWD /Users/toby/code/work/toby-plugins/plugins/tce/scripts/stage.sh FAKE-0001) <(cd /tmp/tp0049b-stage/new && CLAUDE_PROJECT_DIR=$PWD /Users/toby/code/work/toby-plugins/plugins/tce/scripts/stage.sh FAKE-0001)` prints nothing, and each record shows `progress: ?/2` and `source:   unknown`
-- [ ] `git diff --stat c9949b4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md plugins/tce/agents/plan-compliance-checker.md plugins/tce/references/dossier-template.md plugins/tce/.claude-plugin .claude-plugin` prints nothing
-- [ ] `grep -rn 'plan-questions\|mode: questions' plugins/tce .claude/rules` prints nothing
-- [ ] `grep -nE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/planner.md plugins/tce/agents/presenter.md plugins/tce/agents/plan-challenger.md plugins/tce/references/*.md plugins/tce/commands/plan.md plugins/tce/commands/implement.md plugins/tce/commands/quickfix.md plugins/tce/commands/work.md` prints nothing
-- [ ] `grep -n -i 'in doubt\|line numbers and code changes\|do not re-read source' plugins/tce/agents/planner.md` prints nothing
-- [ ] `grep -n 'Specific code to add/modify\|Current State Analysis\|Testing Strategy\|requires human testing' plugins/tce/references/plan-document-template.md` prints nothing
-- [ ] `grep -n 'Refactored on the way\|Precedent' plugins/tce/references/plan-document-template.md` prints at least two lines
-- [ ] `grep -n 'Questions for you' plugins/tce/references/plan-document-template.md plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md plugins/tce/references/work-brief.md plugins/tce/agents/planner.md plugins/tce/commands/implement.md` prints a line for each file
-- [ ] `grep -n 'mode: answer' plugins/tce/agents/planner.md plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md` prints a line for each file
-- [ ] `grep -n 'Practices' plugins/tce/agents/planner.md` prints nothing, and `grep -n -i 'practices' plugins/tce/references/work-brief.md plugins/tce/agents/presenter.md` prints a line for each file
-- [ ] `wc -m .claude/rules/tce/step-loop.md .claude/rules/tce/project-config.md` shows both below 40000
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] Test: with two scratch projects `/tmp/tp0049b-stage/old` and `/tmp/tp0049b-stage/new`, each holding `thoughts/shared/plans/2026-01-01-FAKE-0001-fixture.md` with two phases and no log — one written to the old template (code blocks, Testing Strategy), one to the new (a questions section, no code) — `diff <(cd /tmp/tp0049b-stage/old && CLAUDE_PROJECT_DIR=$PWD /Users/toby/code/work/toby-plugins/plugins/tce/scripts/stage.sh FAKE-0001) <(cd /tmp/tp0049b-stage/new && CLAUDE_PROJECT_DIR=$PWD /Users/toby/code/work/toby-plugins/plugins/tce/scripts/stage.sh FAKE-0001)` prints nothing, and each record shows `progress: ?/2` and `source:   unknown`
+- [x] `git diff --stat c9949b4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md plugins/tce/agents/plan-compliance-checker.md plugins/tce/references/dossier-template.md plugins/tce/.claude-plugin .claude-plugin` prints nothing
+- [x] `grep -rn 'plan-questions\|mode: questions' plugins/tce .claude/rules` prints nothing
+- [x] `grep -nE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/planner.md plugins/tce/agents/presenter.md plugins/tce/agents/plan-challenger.md plugins/tce/references/*.md plugins/tce/commands/plan.md plugins/tce/commands/implement.md plugins/tce/commands/quickfix.md plugins/tce/commands/work.md` prints nothing
+- [x] `grep -n -i 'in doubt\|line numbers and code changes\|do not re-read source' plugins/tce/agents/planner.md` prints nothing
+- [x] `grep -n 'Specific code to add/modify\|Current State Analysis\|Testing Strategy\|requires human testing' plugins/tce/references/plan-document-template.md` prints nothing
+- [x] `grep -n 'Refactored on the way\|Precedent' plugins/tce/references/plan-document-template.md` prints at least two lines
+- [x] `grep -n 'Questions for you' plugins/tce/references/plan-document-template.md plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md plugins/tce/references/work-brief.md plugins/tce/agents/planner.md plugins/tce/commands/implement.md` prints a line for each file
+- [x] `grep -n 'mode: answer' plugins/tce/agents/planner.md plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md` prints a line for each file
+- [x] `grep -n 'Practices' plugins/tce/agents/planner.md` prints nothing, and `grep -n -i 'practices' plugins/tce/references/work-brief.md plugins/tce/agents/presenter.md` prints a line for each file
+- [x] `wc -m .claude/rules/tce/step-loop.md .claude/rules/tce/project-config.md` shows both below 40000
 
 #### Manual Verification:
 
@@ -573,6 +573,15 @@ Observed by the verifier; none of these needs a human.
 - [ ] Reading the phase commit's diff against `step-loop.md` and `project-config.md`: every rule whose span the phase changed is updated in that commit
 - [ ] Scratch run B (Testing Strategy): a seeded plan with one open question — the run ends its turn after one brief that contains the question; resumed with the answer, the planner runs in `mode: answer` and no presenter is dispatched again
 - [ ] Scratch run C (Testing Strategy): no `## Presentation` section and a seeded plan without questions — the run ends its turn on "Approve the plan?" and dispatches no implementer
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: pending
+- **Did**: Plan template (questions section, three-part changes, observed verification, one phase by default); `planner.md` in plain style with `write`/`answer`/`revise`/`challenge-fix`; loop Step 6 as one plan stop, "Standing rules" after Step 12; dispatch signals, rows, payloads; `agent-returns.md` without `plan-questions`; brief's questions and practices blocks, `PLAN:` line; `presenter.md` and `plan-challenger.md` in plain style; four lanes, README, profile template, `researcher.md`, two rules files. Test: the `stage.sh` fixture comparison (no runner for prompt files).
+- **Issues**: The brief leads each question with its `Header:` label → the orchestrator files answers without reading the plan. A practices reply of **none** declines all (the plan names numbers and no reply only). After a design-exploration stop on an intent without a record, the re-run's brief still shows the draft's design question → `mode: answer` follows a `DECISION.md` that exists by then. The planner's and challenger's descriptions now name `/tce:implement`.
+- **Verification**: ✅ validate (marketplace + 4 plugins), ✅ `stage.sh` fixture diff (`?/2`, `unknown` on both), ✅ untouched-contracts diff, ✅ 9 greps, ✅ rules files below 40000
+- **Fix rounds**: 0/3
 
 ---
 

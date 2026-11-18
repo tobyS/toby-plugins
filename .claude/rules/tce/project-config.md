@@ -129,8 +129,12 @@ sanctioned `CLAUDE.md` edit.** The researcher lists **practice candidates**
 (`## Practice candidates` in `references/research-document-template.md`:
 a decision two or more tickets made the same way, counted once per ticket,
 or a convention seen in two or more places, fenced code ignored); the
-planner asks them as one closing `Practices` question; and the
-**orchestrator** — never an agent — writes the reply: accepted rules as one
+`presenter` lists the ones not yet recorded as the closing practices block of
+the dossier summary, at the end of the run (TP-0049b — until then the planner
+asked them as a closing `Practices` question, which would stop a run that has
+nothing else to ask); the human replies with numbers, and the
+**orchestrator** — never an agent — writes the reply, or nothing when there
+is none: accepted rules as one
 line each under `## Standing rules` at the end of the consuming project's
 `CLAUDE.md`, declined ones under `profile.md`'s `## Declined standing rules`
 (template default `None yet.`; written by the loop and `/tce:refresh`'s
@@ -140,12 +144,13 @@ named — never reword, reorder or remove a line there, and never write a
 rule nobody accepted. The researcher omits whatever `CLAUDE.md`,
 `## Conventions` or the declined list already states, which is what keeps a
 rule from being proposed twice. **RULE: change the candidate format, the
-`Practices` item or where the two lists live and you update the research
-template, `agents/researcher.md`, `agents/planner.md`,
-`references/work-brief.md` (the practices item), `references/work-loop.md`
-(Step 6 "Standing rules"), `commands/refresh.md` (Phase 4),
-`commands/init.md` (the 1.8.0 bullet), the profile template and
-`plugins/tce/README.md` together.**
+practices block or where the two lists live and you update the research
+template, `agents/researcher.md`, `agents/presenter.md`,
+`references/work-brief.md` (the practices block), `references/work-loop.md`
+("Standing rules" after Step 12, and Step 11's presenter dispatch),
+`references/work-dispatch.md` (the presenter's `research:` on `dossier`),
+`commands/refresh.md` (Phase 4), `commands/init.md` (the 1.8.0 bullet), the
+profile template and `plugins/tce/README.md` together.**
 
 ## `/tce:refresh` re-analysis must track `/tce:init`'s analysis
 

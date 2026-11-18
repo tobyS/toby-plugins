@@ -1,5 +1,5 @@
 ---
-description: Plan a ticket with an intent, or a ticketless intent, from its research in a fresh agent — questions first, then a challenged plan and a brief for your approval. Step 3 of the tce workflow. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
+description: Plan a ticket with an intent, or a ticketless intent, from its research in a fresh agent — a challenged draft plan and a brief that carries its open questions, with one stop for your answers or approval. Step 3 of the tce workflow. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
 argument-hint: "[ticket-id | intent path]"
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/stage.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/branch.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/work.sh:*)
 ---
@@ -7,11 +7,12 @@ allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PL
 # Implementation Plan
 
 Run the planning step for a ticket that has an intent and research — or for a
-ticketless intent with research — and stop at your approval. You are the
-**orchestrator** of one step: the `planner` agent asks its questions through
-you and writes and commits the plan; the `plan-challenger` agent checks it;
-the `presenter` agent writes the brief and the challenger checks that too;
-you ask, print the brief and take approval or push-back, exactly as
+ticketless intent with research — and stop once, at the plan. You are the
+**orchestrator** of one step: the `planner` agent decides what it can and
+writes and commits a draft plan with the questions only you can settle; the
+`plan-challenger` agent checks it; the `presenter` agent writes the brief,
+which carries those questions, and the challenger checks that too; you print
+the brief and take your answers, approval or push-back, exactly as
 `/tce:work` does.
 
 ## Project context
@@ -36,12 +37,12 @@ intent is a path into `thoughts/shared/intents/`).
 Read `${CLAUDE_PLUGIN_ROOT}/references/work-loop.md` **now — in full** —
 and run it as `<command>` = `/tce:plan`, in this lane:
 
-- **Start rows:** 9 (plan questions) and 8 (presentation, then approval).
-- **Steps:** 6 — the planner's questions, the plan check, the presenter's
-  brief and its check, and the "Approve the plan?" question, asked in prose
-  exactly as `/tce:work`. On
-  **approve**, print
-  the plan's path and "Next: `/tce:implement <argument>`", and stop.
+- **Start rows:** 9 (plan) and 8 (presentation, then the plan stop).
+- **Steps:** 6 — the planner's draft, the plan check, the presenter's brief
+  and its check, and the plan stop, asked in prose exactly as `/tce:work`.
+  Once the answers are folded in and the plan is checked again, or on
+  **approve** of a plan without open questions, print the plan's path and
+  "Next: `/tce:implement <argument>`", and stop.
 - **Otherwise:** row 10 → "No research for <ID> — run
   `/tce:research <argument>` first."; rows 7 to 3 → the loop's *otherwise*
   line with `/tce:implement <argument>`; row 2 → "<ID> is done."; row 1 →

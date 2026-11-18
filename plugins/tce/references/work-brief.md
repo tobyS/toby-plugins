@@ -1,17 +1,20 @@
 <!--
 Runtime reference for the commands that run work-loop.md and for
 /tce:intent. Read at the point of use — always in full, even if already read
-earlier in the session — by the `planner` agent before it returns questions
-(sections 1-3 and 7 are its contract), by the `presenter` agent before it
-composes any presentation (sections 1 and 3-8 are its contract), and by the
-running command (work-loop.md Step 6) before it asks the planner's questions.
-Never copied into consuming projects.
+earlier in the session — by the `planner` agent before it writes a plan's
+questions (sections 1-3 and 7 are its contract), by the `presenter` agent
+before it composes any presentation (all sections are its contract), and by
+the running command (work-loop.md Step 6) before it prints the brief and
+takes the human's reply. Never copied into consuming projects.
 
 Changes to this file are command-contract changes under the CLAUDE.md rule
 "tce: the step commands are orchestrators" (the brief/question-layout span): a change
 to the question layout, the presentation's blocks or skeletons, the budget
 rule or the delta markers updates this file, plugins/tce/agents/planner.md,
-plugins/tce/agents/presenter.md and work-loop.md in the same commit. Section 8
+plugins/tce/agents/presenter.md, plugins/tce/agents/plan-challenger.md,
+plan-document-template.md (the questions section) and work-loop.md in the
+same commit. The practices block is part of the standing-rules span
+(CLAUDE.md, "Agreed profile sections"). Section 8
 mirrors the **Full** bullet of plugins/tce/templates/tce/profile.md's
 `## Presentation` section; change one and you change the other.
 
@@ -41,15 +44,16 @@ stacked key/value cards, which destroys skimmability. So:
 
 # Questions
 
-The planner returns its questions as a numbered list, one decision per item,
-recommended option first. Each item is **self-contained**: the human decides
-from the item alone, without having read the intent, the research or the plan.
-Never write "see research.md".
+The planner decides what it can and writes what only the human can settle
+into the plan's `## Questions for you` section, as a numbered list: one
+decision per item, recommended option first. The section exists only while
+questions are open — the planner removes it, heading included, once the
+answers are folded in, and the step loop greps for the heading to tell a
+draft from a settled plan. Each item is **self-contained**: the human decides
+from the item alone, without having read the intent, the research or the
+plan, so an item never points elsewhere ("see research.md").
 
 ```
-Understood: [2 lines — what the ticket means in this codebase]
-Approach:   [2 lines] — rejected: [alternative, one line why]
-
 1. Question: [the decision, as a question ending in "?"]
    Header: [max 12 characters]
    Options:
@@ -61,31 +65,19 @@ Approach:   [2 lines] — rejected: [alternative, one line why]
 
 - At most 4 options per question; 2-3 is normal.
 - The recommendation is the planner's, with its reasoning in the option's
-  description. Never present a question without one (the practices item
-  below is the one exception).
+  description. Every question has one, and the draft is planned on it: a
+  human who replies "approve" takes every recommended option.
 - `Header:` is the short label the human's answer is filed under in
-  `answers:`; it is not shown as a dialog header.
-- The orchestrator asks the items in prose, as `work-loop.md`'s "Asking in
-  prose" says — the `Understood:` / `Approach:` lines word for word first,
-  never without them, then every item with its options as returned.
-
-**The practices item.** When the research lists practice candidates, the
-planner closes the list with one more item of a different shape — the
-candidates numbered in place of `Options:`, each with its count as the
-research states it, and no recommendation (the human picks any subset):
-
-```
-3. Question: Seen repeatedly — record these as standing rules? Reply with the numbers you accept.
-   Header: Practices
-   1. [proposed rule, one line] — [k] tickets: [IDs]
-   2. ...
-```
-
-The orchestrator writes the accepted ones into the project's CLAUDE.md and
-the declined ones into the profile (`work-loop.md` Step 6).
-
-A plan with no open questions returns `Understood:` and `Approach:` and the
-line `0 questions`.
+  `answers:`. The brief shows it as the lead of its question, so the
+  orchestrator can file a reply without reading the plan.
+- The human reads the questions in the brief (the questions block, section
+  4), which the presenter copies from the plan. The orchestrator prints the
+  brief and adds one closing line (`work-loop.md` Step 6); it asks nothing
+  of its own.
+- A question that the human's answers or push-back open is returned by the
+  planner before its block, in this layout, and kept in the plan's section;
+  the orchestrator asks it in prose, as `work-loop.md`'s "Asking in prose"
+  says.
 
 # What a decision is
 
@@ -93,8 +85,11 @@ A **decision** is a point where a reasonable colleague might have chosen
 differently. Following an existing pattern of the codebase, CLAUDE.md or the
 profile is not one, and neither is the only option the code leaves open.
 
-- The planner records as `*(decided for you)*` only decisions in this sense,
-  and asks the ones the human should make (section 2).
+- The planner records as `*(decided for you)*` only decisions in this sense.
+  It makes them itself, and turns one into a question (section 2) only when
+  the readings lead to materially different work, when the choice is costly
+  to reverse, or when only the human has the input. A decision costs the
+  human one line in the brief; a question costs them a stop.
 - The presenter shows **every** line the artifact marks as made on the
   human's behalf — the plan's and the dossier's `*(decided for you)*` lines,
   the intent's `## Decisions` — and adds none of its own. The plan challenger
@@ -118,6 +113,15 @@ shows`), in that list's order, after its fixed lines:
 
 Then one block per item:
 
+- **questions** (brief) — `## Questions for you`, one numbered item per
+  question of the plan's section, in the plan's order and with nothing added
+  or dropped: `<n>. <Header> — <the question>`, then the one or two lines of
+  context the `Questions:` sub-field asks for, the options lettered `a)`,
+  `b)`, … with the recommended one first and marked "(recommended)", each
+  with its one line, and `Otherwise: <what changes in the plan>`. Shown
+  whenever the plan has the section, whatever `Plan shows` lists — right
+  after the path when the list does not name `questions` — and never cut:
+  the run stops for these. A plan without the section gets no block.
 - **understanding and approach** — `Understood:` and `Approach:`, two lines
   each, from the plan's Overview and Implementation Approach; the approach
   ends with `— rejected: <alternative, one line why>`.
@@ -150,6 +154,18 @@ Then one block per item:
   reviewer would most likely push back on — an inconsistency, a claim without
   evidence, a choice against the reader's likely expectation — numbered, one
   sentence each. Omitted when the `Sample:` sub-field says off.
+- **practices** (dossier) — closes a dossier summary when the research
+  document's `## Practice candidates` lists candidates that are not yet
+  recorded: `## Practices seen repeatedly`, the candidates numbered, each
+  exactly as the research states it with its count, then the line "Reply
+  with the numbers to record as standing rules — the rest are declined and
+  not proposed again; **none** declines all. No reply records nothing."
+  Leave out every candidate the project's CLAUDE.md, the profile's
+  `## Conventions` or its `## Declined standing rules` already states; with
+  none left, or with `None.` in the research, there is no block. Shown
+  whatever `Dossier shows` lists, and never cut. The orchestrator writes the
+  reply (`work-loop.md`, "Standing rules") — the accepted ones into the
+  project's CLAUDE.md, the others into the profile.
 
 Every line is **self-contained**: it names its subject and makes sense
 alone. Never "see phase 2", a line number, "as above" or a pronoun whose
@@ -159,17 +175,29 @@ markup.
 Takeaway lines per kind:
 
 ```
-brief:    APPROVE?  [m] decided for you · [e] exceptions · [k] risks
+brief:    PLAN:     [q] questions · [m] decided for you · [e] exceptions · [k] risks
 delta:    CHANGED:  [m] decided for you · [e] exceptions · [k] risks
 intent:   INTENT:   [i] in · [o] out · [c] criteria · [d] decisions · [e] exceptions
 dossier:  DONE:     [c] for you to check · [e] exceptions · [n] concerns
 ```
 
-The Full skeleton for `kind: brief` — every `Plan shows` item:
+The brief's line names no action, because the same brief is printed whether
+the run stops for answers, for approval or not at all; `[q]` is `0` for a
+plan without open questions.
+
+The Full skeleton for `kind: brief` — every `Plan shows` item, and the
+questions block of a plan that has open questions:
 
 ```
-APPROVE?  [m] decided for you · [e] exceptions · [k] risks
+PLAN:     [q] questions · [m] decided for you · [e] exceptions · [k] risks
 Plan: [path]
+
+## Questions for you
+1. [Header] — [the question]
+   [one or two lines of context]
+   a) [label] (recommended) — [why]
+   b) [label] — [what it means]
+   Otherwise: [what changes in the plan]
 
 Understood: [2 lines]
 Approach:   [2 lines] — rejected: [alternative, one line why]
@@ -194,8 +222,11 @@ Risk: [one line]
 
 The Full skeletons for `kind: intent` and `kind: dossier` follow the same
 pattern with their items: takeaway, path (for an intent, then the size line),
-then the blocks in the order section 8 lists them. A Compact or Custom presentation is the same skeleton
-with only the blocks its `shows` line names.
+then the blocks in the order section 8 lists them; a dossier summary ends
+with the practices block when there is one. A Compact or Custom presentation
+is the same skeleton with only the blocks its `shows` line names — plus a
+plan's questions and a dossier's practices block, which are shown under
+every preset.
 
 # Budget and overflow
 
@@ -206,8 +237,9 @@ The budget is a **target, not a hard cap**: a presentation up to a quarter
 over it (rounded up — 5 lines at 20, 15 at 60) is within budget. Use that
 room to keep a block whole rather than cut it mid-way; trim only beyond it.
 
-- Never cut: the takeaway, the path, an intent's size line, every decision
-  made on the human's behalf, the exceptions and the sample.
+- Never cut: the takeaway, the path, an intent's size line, a plan's
+  questions, every decision made on the human's behalf, the exceptions, the
+  sample and a dossier's practices block.
 - When the rest does not fit within that room, drop whole lines from the end of the longest
   remaining block first, and repeat. A block reduced to its heading is
   dropped entirely.

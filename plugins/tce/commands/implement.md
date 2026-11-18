@@ -11,8 +11,9 @@ verify it, ending with the dossier and the closeout. You are the
 **orchestrator**: the `implementer` agent builds one phase per dispatch, the
 `verifier` agent runs the suites and the plan-compliance gate and writes the
 dossier, and the plan's logs are the run's state, so an interrupted run
-resumes at the next phase. You are asked only at the end, to confirm what
-could not be checked without you. This command never pushes and never opens a
+resumes at the next phase. You are asked for a plan's open questions, if it
+still has any, and at the end, to confirm what could not be checked without
+you. This command never pushes and never opens a
 pull request — `/tce:work` delivers.
 
 ## Project context
@@ -31,17 +32,23 @@ ticket-system-agnostic.
 **Usage:** `/tce:implement [PREFIX]-XXXX | <intent path>` (the plan must exist
 — run `/tce:plan` first; a ticketless intent is a path into
 `thoughts/shared/intents/`). Asking for implementation of a written plan is
-its approval.
+its approval — unless the plan still has open questions, which are asked
+first.
 
 ## The loop
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/work-loop.md` **now — in full** —
 and run it as `<command>` = `/tce:implement`, in this lane:
 
-- **Start rows:** 8 (plan written, not started — treated as approved: go
-  straight to Step 7, no brief and no approval question), 7, 6, 5, 4 (dossier
-  exists: closeout without delivery) and 3 (Step 12).
-- **Steps:** 7 — implement; 8 — verify, with the bounded fix loop and the
+- **Start rows:** 8 (plan written, not started), 7, 6, 5, 4 (dossier exists:
+  closeout without delivery) and 3 (Step 12). On row 8, run
+  `grep -n '^## Questions for you' <the plan's path>`: without that section
+  the plan is treated as approved — go straight to Step 7, no brief and no
+  approval question; with it the plan is a draft whose questions are still
+  open — run Step 6 from point 4 first (the brief, the plan stop for the
+  answers, the planner's `mode: answer`), then Step 7.
+- **Steps:** 6 from point 4, only for a row-8 plan with open questions; 7 —
+  implement; 8 — verify, with the bounded fix loop and the
   gate; 9 — dossier; 10 in its *no delivery* variant; 11 — closeout and
   summary; 12 — items for you to check.
 - **Otherwise:** rows 9 and 10 → "No plan for <ID> — run

@@ -220,7 +220,7 @@ ticket → intent → research → plan → implement chain; the rest support an
 | `/tce:ticket`     | Create a ticket in your ticket system from your own text (any backend)        |
 | `/tce:intent`     | Agree with tce what the ticket means here, in an interview about scope and outcome; tce writes checkable criteria, decides the size and records the design-exploration decision; never edits the ticket |
 | `/tce:research`   | Research the codebase, find patterns & libraries                              |
-| `/tce:plan`       | Resolve questions, write the plan, approve it from a short brief              |
+| `/tce:plan`       | Write the plan, deciding what it can; you answer its open questions or approve it from a short brief |
 | `/tce:implement`  | Implement every phase, verify, run the compliance gate, write the dossier     |
 
 `/tce:research`, `/tce:plan`, `/tce:implement` and `/tce:work` each take
@@ -237,8 +237,8 @@ named with the slug in place of the ticket ID).
 
 | Command          | Purpose                                                                            |
 | ---------------- | --------------------------------------------------------------------------------- |
-| `/tce:work`      | Take a ticket (or intent path) with an intent to a delivered change: each step in a fresh agent, questions only while planning ([details](#running-the-step-commands)) |
-| `/tce:quickfix`  | Small fix from a description: writes a ticketless intent itself, then runs the same agents without plan approval to a verified change and a dossier; no ticket; branches and delivers as the profile says. Refuses a description that is a non-trivial UX change (design exploration is decided in an intent you agree with `/tce:intent`), and stops and says so when the fix turns out larger than two phases |
+| `/tce:work`      | Take a ticket (or intent path) with an intent to a delivered change: each step in a fresh agent, one stop at the plan ([details](#running-the-step-commands)) |
+| `/tce:quickfix`  | Small fix from a description: writes a ticketless intent itself, then runs the same agents without plan approval — it stops at the plan only for open questions — to a verified change and a dossier; no ticket; branches and delivers as the profile says. Refuses a description that is a non-trivial UX change (design exploration is decided in an intent you agree with `/tce:intent`), and stops and says so when the fix turns out larger than two phases |
 
 **Helpers** — supporting commands you reach for as needed:
 
@@ -268,19 +268,22 @@ sections and research sources untouched.
 
 `/tce:research`, `/tce:plan`, `/tce:implement`, `/tce:quickfix` and `/tce:work`
 are orchestrators over the same agents and the same loop: each runs its step(s)
-of the chain in a fresh agent, keeps its own context small, and talks to you in
-one place — planning. `/tce:work <ID>` runs the whole chain, described below;
+of the chain in a fresh agent, keeps its own context small, and stops for you
+in one place — the plan. `/tce:work <ID>` runs the whole chain, described below;
 the single-step commands run their part of it and stop, printing the next
 command. Every one of them takes a ticket ID or an intent path.
 
 - `/tce:research` runs step 2 and stops. It refuses without an intent, and a
   free-form question is pointed to `/tce:intent` or `/tce:discuss`.
-- `/tce:plan` runs step 3, including the brief and your approval.
+- `/tce:plan` runs step 3, including the brief and your answers or approval.
 - `/tce:implement` runs steps 4 to 7 on an approved plan — implementation,
-  verification, the dossier and the closeout. It **never delivers**: under
+  verification, the dossier and the closeout. Running it on a written plan
+  is its approval; a plan that still has open questions gets its brief and
+  your answers first. It **never delivers**: under
   **Pull request** delivery it records the work as undelivered, and
   `/tce:work <ID>` then pushes and opens the pull request.
-- `/tce:quickfix` runs all of it from a description, without the approval;
+- `/tce:quickfix` runs all of it from a description, without the approval —
+  it stops at the plan only when the plan has open questions;
   branching and delivery follow the profile as for a ticket, so under
   **Pull request** delivery it pushes and opens the pull request itself.
 
@@ -291,20 +294,27 @@ command. Every one of them takes a ticket ID or an intent path.
    every step command stops before it starts anything and names
    `/tce:design_explore <ID>`; once `/tce:intent` has recorded the chosen
    design, the plan follows it. Only an intent written before tce recorded
-   this is still asked during planning.
+   this is still asked, as a question in the plan's brief.
 2. **Research** runs in the `researcher` agent and is committed. No checkpoint.
-3. **Planning** is where you are asked. The `planner` returns its understanding
-   and its open questions *before* writing anything; they are asked in prose,
-   one decision per question, recommended option first, and you answer in
-   your own words in the next message. It then writes
-   the plan, the `plan-challenger` checks it, and the `presenter` — a fresh,
+3. **Planning** is where the run stops for you — once. The `planner` decides
+   routine points itself and records each as a decision made for you. Only
+   what you have to settle becomes a question: readings that lead to
+   materially different work, a choice that is costly to reverse, input only
+   you have. It writes a draft plan with those questions in it, the
+   `plan-challenger` checks it, and the `presenter` — a fresh,
    read-only agent that did not write the plan — writes the short **brief**
-   you approve from: the plan's path, what your `## Presentation` preset
+   you read instead of the plan: its path, the open questions (one decision
+   each, recommended option first), what your `## Presentation` preset
    always shows (under Full: understanding, approach, the decisions made on
    your behalf, the phases with counted facts, the risk), the exceptions and
    three likely push-backs. The challenger checks that brief against the plan
-   once more before it is printed. Reply "approve" (or "stop"); push back in
-   free text and you get only what changed.
+   once more before it is printed. With questions, answer in your own words
+   in the next message — "approve" takes every recommended option — and the
+   build starts without a second brief; your answers are recorded in the
+   plan's decisions. Without questions, reply "approve" (or "stop"). Push
+   back in free text either way and you get only what changed. A plan names
+   what changes (by symbol and file), what is refactored on the way and the
+   precedent to follow — one phase unless a real dependency calls for more.
 4. **Implementation** runs one `implementer` agent per phase, each committing
    its phase and logging it in the plan. Failing checks get at most three fix
    rounds per phase.
@@ -407,8 +417,8 @@ internal, not for direct use):
 | `web-search-researcher`   | Research external documentation             |
 | `plan-compliance-checker` | Verify the diff against the ticket + plan criteria before a ticket is closed |
 | `researcher`              | The research step: the research document, without questions |
-| `planner`                 | The planning step: questions first, then the plan |
-| `plan-challenger`         | Check a fresh plan, then the presenter's brief of it, against fixed checklists before approval |
+| `planner`                 | The planning step: a draft plan that decides what it can and carries the questions left for you |
+| `plan-challenger`         | Check a fresh plan, then the presenter's brief of it, against fixed checklists before the build |
 | `presenter`               | Write the human-facing summary of a plan, intent or dossier from a fresh, read-only context |
 | `implementer`             | The implementation step: one plan phase per dispatch      |
 | `verifier`                | Run the suites and the gate, attempt what the gate can't judge, write the dossier |
@@ -470,12 +480,14 @@ The plugin is identical across projects; only `.claude/tce/` differs.
   research step lists **practice candidates** in the research document: a
   decision two or more tickets' intents and plans made with the same outcome
   (counted once per ticket), or a code convention seen in many places that
-  no document states, each with its count. The planner asks about them once,
-  as the last of its questions ("record these as standing rules?"); the ones
-  you accept are appended to your project's `CLAUDE.md` under
+  no document states, each with its count. They are offered at the end of
+  the run, as a numbered list below the dossier summary — never before the
+  plan, so a list of practices does not stop a run. Reply with the numbers:
+  the ones you accept are appended to your project's `CLAUDE.md` under
   `## Standing rules`, one line each, so every session and agent follows
   them, and the rest go into the profile's `## Declined standing rules` so
-  they are never proposed again. Saying "always …" in a reply gets the same
+  they are never proposed again. Without a reply nothing is recorded and a
+  later run lists them again. Saying "always …" in a reply gets the same
   offer. `/tce:refresh` (and `/tce:init` when upgrading to 1.8.0) runs a
   catch-up over all existing intents and plans and offers a draft list.
 - **Scripts** are invoked via `${CLAUDE_PLUGIN_ROOT}/scripts/...` (substituted

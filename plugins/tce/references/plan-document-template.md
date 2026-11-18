@@ -5,8 +5,13 @@ document) — always in full, even if already read earlier in the session.
 Never copied into consuming projects.
 
 Changes to this file are command-contract changes: the fix-loop counter lines
-are part of the fix-loop span (CLAUDE.md). Downstream consumers depend on the
-template's structure: the `implementer` agent executes the phases and their
+are part of the fix-loop span, and the `## Questions for you` heading and its
+item layout are part of the brief/question-layout span (CLAUDE.md, "tce: the
+step commands are orchestrators") — the step loop greps a plan for that
+heading to tell a draft with open questions from a settled plan. Downstream
+consumers depend on the template's structure: the `presenter` agent reads
+`## Overview`, `## Implementation Approach`, `## Decisions` and the questions
+section for the brief; the `implementer` agent executes the phases and their
 Automated/Manual success-criteria checkboxes, and during implementation appends
 a terse `### Implementation log` block to each phase (format owned by the
 `implementer` agent); the orchestrating step command appends an
@@ -16,11 +21,13 @@ section. Plans are authored WITHOUT those blocks.
 
 Contents:
 1. The plan document template (all sections; phases with success criteria)
-2. Success criteria guidelines (automated/manual taxonomy + format example)
-3. Decisions guidelines (the `## Decisions` line shape and its two markers)
-4. Note on implementation-time additions (log blocks — not authored in plans)
-5. Structuring patterns (phase-ordering checklists for common change types)
-6. UI/UX Approach section template (conditional, for plans involving UI work)
+2. What a phase names (changes, refactoring, precedent — no mandatory code)
+3. The questions section (only while questions are open)
+4. Success criteria guidelines (the two kinds + format example)
+5. Decisions guidelines (the `## Decisions` line shape and its two markers)
+6. Note on implementation-time additions (log blocks — not authored in plans)
+7. Structuring patterns (one phase by default; when another is warranted)
+8. UI/UX Approach section template (conditional, for plans involving UI work)
 -->
 
 # Plan document template
@@ -30,34 +37,25 @@ Contents:
 
 ## Overview
 
-[Brief description of what we're implementing and why]
-
-## Current State Analysis
-
-[What exists now, what's missing, key constraints discovered]
-
-## Desired End State
-
-[A Specification of the desired end state after this plan is complete, and how to verify it]
-
-### Key Discoveries:
-
-- [Important finding with file:line reference]
-- [Pattern to follow]
-- [Constraint to work within]
-
-## What We're NOT Doing
-
-[Explicitly list out-of-scope items to prevent scope creep]
+[What is being built and why, in a few lines]
 
 ## Implementation Approach
 
-[High-level strategy and reasoning]
+[The strategy and its reasoning, and the alternative that was rejected]
 
 ## Decisions
 
 - **[decision]** — over [rejected alternative]: [why] *(yours)*
 - **[decision]** — over [rejected alternative]: [why] *(decided for you)*
+
+## Questions for you
+
+1. Question: [the decision, as a question ending in "?"]
+   Header: [max 12 characters]
+   Options:
+   - [label, 1-5 words] (Recommended) — [one line: why this is recommended]
+   - [label] — [one line: what it means]
+   If not recommended: [what changes in the plan with the other option]
 
 ## Phase 1: [Descriptive Name]
 
@@ -67,90 +65,97 @@ Contents:
 
 ### Changes Required:
 
-#### 1. [Component/File Group]
-
-**File**: `path/to/file.ext`
-**Changes**: [Summary of changes]
-
-```[language]
-// Specific code to add/modify
-```
+- **Changes**: [classes, functions and other artifacts, by symbol and file]
+- **Refactored on the way**: [what, or "nothing"]
+- **Precedent**: [built the way X and Y are built]
 
 ### Success Criteria:
 
 #### Automated Verification:
 
-- [ ] Backend: Migration applies cleanly
-- [ ] Backend: Unit tests pass
-- [ ] Backend: Linting passes
-- [ ] Frontend: Type checking passes
-- [ ] Frontend: Linting passes
-- [ ] Frontend: Tests pass
+- [ ] [The project's test command passes, with the test this phase adds]
+- [ ] [Type checking / linting passes, as the profile states the commands]
 
 #### Manual Verification:
 
-- [ ] Feature works as expected when tested via UI
-- [ ] Performance is acceptable under load
-- [ ] Edge case handling verified manually
-- [ ] No regressions in related features
+- [ ] [What the verifier observes by running something, and what pass looks like]
 
 ---
-
-## Phase 2: [Descriptive Name]
-
-[Similar structure with both automated and manual success criteria...]
-
----
-
-## Testing Strategy
-
-### Unit Tests:
-
-- [What to test]
-- [Key edge cases]
-
-### Integration Tests:
-
-- [End-to-end scenarios]
-
-### Manual Testing Steps:
-
-1. [Specific step to verify feature]
-2. [Another verification step]
-3. [Edge case to test manually]
-
-## Performance Considerations
-
-[Any performance implications or optimizations needed]
-
-## Migration Notes
-
-[If applicable, how to handle existing data/systems]
 
 ## References
 
 - Original ticket: `[PREFIX]-XXXX` (path or URL per the project's ticket system; or the intent path for a ticketless intent)
 - Related research: `thoughts/shared/research/[relevant].md`
-- Similar implementation: `[file:line]`
+- Design decision: `thoughts/shared/mockups/[folder]/DECISION.md` (only when the intent records one)
 ````
+
+A further phase repeats the `## Phase N: [Descriptive Name]` block with the
+next number, separated by `---`. The template has no section for the current
+state, the end state, a testing strategy or migration notes: the intent and
+the research already hold them, and a plan that restates them is longer
+without telling the implementer anything new. Something out of scope that the
+human might expect to be in scope is one line in `## Decisions`.
+
+# What a phase names
+
+`### Changes Required:` has three labelled parts, because these are what the
+implementer would otherwise rediscover:
+
+- **Changes** — what is added or changed: classes, functions, commands,
+  sections and other artifacts, each by its symbol and file. Group them by
+  component when a phase touches several.
+- **Refactored on the way** — what is restructured to make room for the
+  change, or "nothing". Naming it keeps a refactoring from surprising the
+  reviewer of the diff.
+- **Precedent** — the existing code the change is built like, by symbol and
+  file, so the implementer follows the project's way instead of inventing one.
+
+Neither a code block nor a line number is required. Both go stale as soon as
+the first phase is committed, and the implementer reads the file it edits
+anyway. Add a short snippet only where the exact shape is itself the decision
+— a file format, a signature another component depends on, a line of text
+that must appear verbatim.
+
+# The questions section
+
+`## Questions for you` exists **only while questions are open**. The planner
+writes it into a draft plan for what only the human can settle, in the
+question layout of `work-brief.md`; the presenter shows every item in the
+brief; and when the answers are folded in, the planner removes the whole
+section, heading included, and records each answer in `## Decisions` as
+`*(yours)*`. A plan without the section has no open question.
+
+The step loop finds the section with a plain `grep` for the heading at the
+start of a line, and plain `grep` does not skip code fences. So a plan that
+has to quote this heading — a plan about plans — indents the quoted line.
 
 # Success criteria guidelines
 
-**Always separate success criteria into two categories:**
+Every phase's success criteria come in two kinds, under two fixed headings
+that the implementer and the verifier read by name:
 
-1. **Automated Verification** (can be run by execution agents):
+1. **Automated Verification** — a command the implementer runs when the phase
+   is built, and that would fail if the phase were not done:
 
-   - Backend commands: test runners, migrations, linters
-   - Frontend commands: test runners, type checkers, linters
-   - Specific files that should exist
-   - Code compilation/type checking
-   - Automated test suites
+   - the profile's test, typecheck and lint commands, exactly as the profile
+     states them
+   - a migration that applies, a build that compiles
+   - a specific file that should exist, a grep that should or should not match
 
-2. **Manual Verification** (requires human testing):
-   - UI/UX functionality
-   - Performance under real conditions
-   - Edge cases that are hard to automate
-   - User acceptance criteria
+   Every phase has a test among these, or one line saying why none applies.
+
+2. **Manual Verification** — what the **verifier observes by running
+   something**: starting the application and looking at the result, a request
+   against a local server, a scratch project, the browser, reading the diff
+   against a rule. The heading keeps its name because other agents read it;
+   it does not mean "for a human". Word each item so that it says what to run
+   or open and what pass looks like.
+
+   A check only a human can make — a visual judgment, a live third-party
+   system, a credential nobody in the session has — appears here only when the
+   intent carries it (`check: human — …`). The plan adds none of its own: a
+   check that comes back to the human is the intent's decision, not the
+   planner's.
 
 **Format example:**
 
@@ -159,17 +164,14 @@ Contents:
 
 #### Automated Verification:
 
-- [ ] Backend: Database migration runs successfully
-- [ ] Backend: All unit tests pass
-- [ ] Frontend: Type checking passes
-- [ ] API endpoint returns expected response
+- [ ] Backend: all unit tests pass, including the new export test
+- [ ] Frontend: type checking passes
+- [ ] `grep -n 'text/csv' src/export/routes.ts` prints one line
 
 #### Manual Verification:
 
-- [ ] New feature appears correctly in the UI
-- [ ] Performance is acceptable with 1000+ items
-- [ ] Error messages are user-friendly
-- [ ] Feature works correctly on mobile devices
+- [ ] With the dev server running, `curl -s localhost:3000/orders/export` returns a header row and one row per seeded order
+- [ ] In the browser, the export button appears on the orders screen for an admin and not for a viewer
 ```
 
 # Decisions guidelines
@@ -208,31 +210,23 @@ These lines are part of the `implementer` agent's log format.
 
 # Structuring patterns
 
-Phase-ordering checklists for common change types — use them when shaping the
-plan's phase structure:
+**One phase is the default.** A phase is one implementer dispatch, one
+verification and one commit, so every further phase costs a fresh context
+that re-reads everything. Add a phase only at a real dependency boundary:
 
-### For Database Changes:
+- a set of files that has to change in one commit ends where the next such
+  set begins;
+- a migration, or another step that must be applied before the code that
+  relies on it can be verified;
+- a change that cannot be verified until an earlier one has landed.
 
-- Start with schema/migration
-- Add store methods
-- Update business logic
-- Expose via API
-- Update clients
+Size alone is not a boundary: a change of a hundred lines across four files
+is one phase.
 
-### For New Features:
-
-- Research existing patterns first
-- Start with data model
-- Build backend logic
-- Add API endpoints
-- Implement UI last
-
-### For Refactoring:
-
-- Document current behavior
-- Plan incremental changes
-- Maintain backwards compatibility
-- Include migration strategy
+Inside a phase, list the changes in the order the dependency runs — schema
+before store, store before business logic, logic before API, API before
+client — and for a refactoring, the restructuring before the behaviour
+change that needs it.
 
 # UI/UX Approach section template
 

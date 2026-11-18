@@ -9,7 +9,10 @@ Changes to this file are command-contract changes under the CLAUDE.md rule
 "tce: the step commands are orchestrators": the payloads are the agents' "What you
 receive" sections seen from the other side (return-shape span: agent-returns.md,
 the six agents, work-loop.md, this file), and the bounds are the fix-loop span
-(plan-document-template.md, implementer.md, verifier.md, this file). Change one
+(plan-document-template.md, implementer.md, verifier.md, this file). The
+signal for a plan's open questions is the `## Questions for you` heading the
+planner writes (brief/question-layout span: plan-document-template.md,
+planner.md, work-brief.md, work-loop.md Step 6, this file). Change one
 side and you change the other in the same commit.
 
 Contents:
@@ -37,7 +40,10 @@ slug (work-loop.md, Entry).
 - In the plan, `grep -n` for: `^## Verification`, the verifier's `suites:`
   line and its `— not met —` lines; `^## Implementation Closeout` and its
   `**Manual verification**` and `**Merge reference**` lines;
-  `\*\*Base commit\*\*`; `Final fix rounds`.
+  `\*\*Base commit\*\*`; `Final fix rounds`; and `^## Questions for you` — a
+  draft whose questions are still open (work-loop.md Step 6 point 5). It
+  does not change the row: a plan with or without that section is row 8
+  until its first log exists.
 - In the research document, `grep -n` for its `git_commit:` line.
 - In the intent, `grep -n` for its `design:` frontmatter line — `pending`
   stops the run at work-loop.md Step 3, before any dispatch.
@@ -54,8 +60,8 @@ body.
 | 5 | `k/N` with `k = N`, `## Verification` exists, no `— not met —` line, no ❌ on its `suites:` line | dossier |
 | 6 | `k/N` with `k = N` | verify |
 | 7 | `k/N` with `k < N`, or `source: sidecar` | implement (sidecar: `phase: first-incomplete`) |
-| 8 | plan exists, `source: unknown` | presentation, then approval |
-| 9 | research exists, no plan | plan questions |
+| 8 | plan exists, `source: unknown` | presentation, then the plan stop |
+| 9 | research exists, no plan | plan |
 | 10 | no research | research |
 
 Row 1 comes first: a closeout written by a lane without delivery carries both
@@ -92,14 +98,16 @@ Then, per agent and mode:
 
 - **researcher** — `parent: <ticket, research, plan paths of the parent, or
   none>`, `branch: <current branch>`.
-- **planner, `mode: questions`** — `research: <path>`, `parent: …`,
-  `mode: questions`.
-- **planner, `mode: write`** — `research:`, `parent:`, `mode: write`,
-  `answers:` followed by each question's `Header:` label and the human's
-  answer, verbatim, one per line (`answers: none` when there were
-  no questions).
+- **planner, `mode: write`** — `research: <path>`, `parent: …`,
+  `mode: write`.
+- **planner, `mode: answer`** — `research:`, `parent:`, `plan: <path>`,
+  `mode: answer`, `answers:` followed by each question's `Header:` label and
+  the human's answer, verbatim, one per line — or `answers: recommended`
+  when the human approved without answering; optionally `push-back:`
+  followed by free text the reply carried beside its answers, verbatim.
 - **planner, `mode: revise`** — `research:`, `parent:`, `plan: <path>`,
-  `mode: revise`, `push-back:` followed by the human's text, verbatim.
+  `mode: revise`, `push-back:` followed by the human's text, verbatim; when
+  the reply also answered questions, `answers:` as on `answer`.
 - **planner, `mode: challenge-fix`** — `research:`, `parent:`, `plan:`,
   `mode: challenge-fix`, `findings:` followed by the challenger's `fail`
   lines, verbatim.
@@ -109,7 +117,8 @@ Then, per agent and mode:
   brief or the delta), verbatim. (In both modes it takes `intent:`,
   `profile:` and `references:` from the common block and ignores the rest.)
 - **presenter** — `artifact: <path>`, `kind: brief | delta | intent |
-  dossier`; on `brief` and `delta` also `research: <path>`; on `delta` also
+  dossier`; on `brief`, `delta` and `dossier` also `research: <path>` (a
+  dossier summary lists the research's practice candidates); on `delta` also
   `changes:` followed by the planner's change lines, verbatim; on a re-run
   after the brief check also `findings:` followed by the challenger's `fail`
   lines, verbatim.
@@ -133,7 +142,7 @@ A retry after an unreadable return adds `note:` with the retry note from
 
 | Loop | Bound | Where the count lives |
 |---|---|---|
-| challenger → planner `challenge-fix` | 3 rounds | in the run (a crash restarts it at round 1) |
+| challenger → planner `challenge-fix` | 3 rounds per challenge — after `write`, after `answer` and after `revise` | in the run (a crash restarts it at round 1) |
 | brief check → presenter | 1 round | in the run |
 | a phase's own fix loop | 3 rounds | the phase's log, `Fix rounds: n/3` — the implementer's |
 | verifier → implementer `fix` | 3 rounds | the last phase's log, `Final fix rounds: n/3` |
@@ -149,15 +158,16 @@ and re-runs — say so in the stop message.
 # Resume and re-dispatch
 
 - **Resume** the planner with `SendMessage` to its agent ID, carrying the new
-  `mode:` line and its field (`answers:`, `push-back:` or `findings:`), so it
-  keeps what it already read — also in a later turn, when the human's prose
-  reply arrives.
+  `mode:` line and its fields (`plan:` with `answers:`, `push-back:` or
+  `findings:`), so it keeps what it already read — also in a later turn,
+  when the human's prose reply arrives.
 - **Re-dispatch fresh** when the agent ID is lost (a new session, a compacted
   conversation without it) or the resume fails or its result does not arrive
   — whether the resume happens in the turn that dispatched the planner or in
   a later one, after a prose reply: a fresh dispatch with the same mode and the same verbatim
   answers, push-back or findings. Every agent re-reads its documents from
-  disk, so a fresh dispatch loses nothing that matters.
+  disk, and a draft's open questions are in the plan, so a fresh dispatch
+  loses nothing that matters.
 - Every other step is a fresh dispatch.
 
 # Rendering what reaches the human
