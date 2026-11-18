@@ -333,8 +333,8 @@ Observed by the verifier; none of these needs a human.
 
 - **Status**: ✅ Complete
 - **Base commit**: `50948e7d17dbf63b6a88f265c6cc87ceb14a5059`
-- **Commit**: pending
-- **Did**: `intent.md` rewritten as one interview (criteria with checks, decided size, Reading code, Design exploration, autonomous `insufficient: design`); template gains `design:` and `check:`; `design_explore.md` takes an ID, names the folder with it and commits; loop Step 3, dispatch signals and planner follow the record; intent summary gets the `Size:` line; quickfix rule 1, README, `step-loop.md` and `overview.md` updated. No tests added (no runner for prompt files).
+- **Commit**: `9a8a6fd` feat(TP-0049b): make the intent one interview with a decided size
+- **Did**: `intent.md` as one interview (checks per criterion, decided size, Reading code, Design exploration, autonomous `insufficient: design`); template `design:` + `check:`; `design_explore.md` ID argument, folder name, commit; loop Step 3, dispatch signals, planner, the summary's `Size:` line; quickfix rule 1, README, two rules files. No tests added (no runner for prompt files).
 - **Issues**: Step 6's design-stop message also changed ("ticketless: the intent's path"), since `/tce:design_explore` now takes one → kept to that one phrase; the plan lists Step 3 only.
 - **Verification**: ✅ validate (marketplace + 4 plugins), ✅ 11 greps, ✅ untouched-contracts diff, ✅ rules files below 40000
 - **Fix rounds**: 0/3
