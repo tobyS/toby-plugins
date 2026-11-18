@@ -239,3 +239,11 @@ version change `/plugin marketplace update` notices.
 - An artifact is judged or presented by a fresh-context agent, never by the context that wrote it.
 - Keep exactly one copy of each dialog and one site per check, and have other callers reuse it.
 - Prefer the solution that leaves existing machine contracts unchanged (`stage.sh`, `list.md`, the log format, payload fields).
+- A check that guards quality rather than safety warns and lets the run continue instead of refusing.
+- Documents written by an older tce version keep working without a re-run.
+- An init Idempotency entry is added only when a release changes what the project config must contain.
+- Several small related items are handled in one ticket rather than one ticket each.
+- A shipped script documents its stdout contract in its header comment and exits 0 for every reported outcome.
+- A claim about platform behaviour carries the date or version it was verified on.
+- A recorded measurement states how it was produced and what it does not cover.
+- A runtime reference file opens with an HTML comment naming who reads it and when, its same-commit span and its contents.

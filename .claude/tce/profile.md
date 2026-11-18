@@ -163,6 +163,7 @@ Edit it by hand to let a rule be proposed again.
 - Each artifact kind has exactly one writer.
 - Reuse an existing profile field instead of adding a parallel one that could disagree with it.
 - A design or contract change gets its own sub-ticket rather than being folded into a defect or collector batch.
+- Filled-in format examples in agent prompts use one running fictional example (ticket `MYAPP-0042`, a CSV export).
 
 ## Preferred research sources
 
