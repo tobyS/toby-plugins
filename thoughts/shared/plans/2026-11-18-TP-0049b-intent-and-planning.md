@@ -690,15 +690,15 @@ and the new sample. The version marker and every other section stay.
 No unit test applies (no runner for prompt files); the phase's tests are the
 validate commands and the greps, run from the repository root.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] `grep -c 'Plan stop' plugins/tce/templates/tce/profile.md plugins/tce/commands/init.md plugins/tce/commands/refresh.md plugins/tce/README.md plugins/tce/references/work-brief.md` prints a count of 1 or more for each of the five files
-- [ ] `grep -n 'Plan stop' plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md .claude/rules/tce/project-config.md .claude/tce/profile.md` prints a line for each file
-- [ ] `grep -n 'Plan shows:\*\* path, questions, decisions made for you, phases, exceptions, sample' plugins/tce/templates/tce/profile.md .claude/tce/profile.md` prints a line for each file
-- [ ] `grep -rn 'three likely push-backs\|three statements' plugins/tce .claude/tce/profile.md | grep -v 'up to three'` prints nothing
-- [ ] `diff <(sed -n '/^# Full.s values/,$p' plugins/tce/references/work-brief.md | grep '^- \*\*') <(sed -n '/^- \*\*Full\*\*/,/^- \*\*Compact\*\*/p' plugins/tce/templates/tce/profile.md | grep '^  - \*\*' | sed 's/^  //')` prints nothing
-- [ ] `head -1 .claude/tce/profile.md` still prints the 1.8.0 version marker, and `git diff --stat c9949b4 -- plugins/tce/.claude-plugin .claude-plugin plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
-- [ ] `wc -m .claude/rules/tce/project-config.md` shows it below 40000
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] `grep -c 'Plan stop' plugins/tce/templates/tce/profile.md plugins/tce/commands/init.md plugins/tce/commands/refresh.md plugins/tce/README.md plugins/tce/references/work-brief.md` prints a count of 1 or more for each of the five files
+- [x] `grep -n 'Plan stop' plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md .claude/rules/tce/project-config.md .claude/tce/profile.md` prints a line for each file
+- [x] `grep -n 'Plan shows:\*\* path, questions, decisions made for you, phases, exceptions, sample' plugins/tce/templates/tce/profile.md .claude/tce/profile.md` prints a line for each file
+- [x] `grep -rn 'three likely push-backs\|three statements' plugins/tce .claude/tce/profile.md | grep -v 'up to three'` prints nothing
+- [x] `diff <(sed -n '/^# Full.s values/,$p' plugins/tce/references/work-brief.md | grep '^- \*\*') <(sed -n '/^- \*\*Full\*\*/,/^- \*\*Compact\*\*/p' plugins/tce/templates/tce/profile.md | grep '^  - \*\*' | sed 's/^  //')` prints nothing
+- [x] `head -1 .claude/tce/profile.md` still prints the 1.8.0 version marker, and `git diff --stat c9949b4 -- plugins/tce/.claude-plugin .claude-plugin plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
+- [x] `wc -m .claude/rules/tce/project-config.md` shows it below 40000
 
 #### Manual Verification:
 
@@ -708,6 +708,15 @@ Observed by the verifier; none of these needs a human.
 - [ ] Reading the phase commit's diff against `project-config.md` and `tce-tmt.md`: the template, init's dialog, fill and Idempotency list, refresh, the README, `work-brief.md`'s Full values and `presenter.md` changed in that one commit
 - [ ] Scratch run A (Testing Strategy): Compact with `questions only` and a seeded plan without questions — the run dispatches the presenter and then the implementer in the same turn, with no approval question
 - [ ] Scratch run C repeated with a Full section in the profile: the run ends its turn on "Approve the plan?"
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: `pending` feat(TP-0049b): add the plan-stop switch and the new presets
+- **Did**: `Plan stop` sub-field, new plan lines and "up to three, or none" sample in the profile template; `work-brief.md` (sample block, Full skeleton in Full's order, Full's values) and `presenter.md` (Compact example with phases and two push-backs); loop Step 6 points 5 and 6 read the switch; dispatch signal; init dialog, Guided, fill and Idempotency bullet; refresh, README, `project-config.md`; this repository's profile. No tests added (no runner for prompt files).
+- **Issues**: Three files beyond the plan's list, so the commit stays consistent → `plan.md`'s lane (prints the next command right after the brief under `questions only`), `work.md`'s intro, `step-loop.md`'s one-stop paragraph. Full's line puts `questions` after understanding and approach → the Full skeleton and the presenter's placement rule follow the list's order.
+- **Verification**: ✅ validate (marketplace + 4 plugins), ✅ 5 greps, ✅ Full's-values diff, ✅ version marker and untouched-contracts diff, ✅ `project-config.md` below 40000
+- **Fix rounds**: 0/3
 
 ---
 

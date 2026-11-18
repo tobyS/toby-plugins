@@ -11,8 +11,10 @@ command-contract changes under the CLAUDE.md rule "tce: the step commands are
 orchestrators" (the loop span: this file, work-dispatch.md, work-brief.md and
 the five commands' lanes). Every question it asks is a prose question (see
 "Asking in prose"). The run stops at most once at the plan (Step 6): the
-plan's open questions travel in the presenter's brief, and the practice
-candidates are listed at the end of the run ("Standing rules").
+plan's open questions travel in the presenter's brief, a plan without
+questions stops for approval unless the profile's `## Presentation` section
+says `Plan stop: questions only`, and the practice candidates are listed at
+the end of the run ("Standing rules").
 
 Contents:
 1. Asking in prose
@@ -223,8 +225,9 @@ drift line for the final summary: "Research found tce config looks stale
 
 The planner decides what it can and writes a draft plan; what only the human
 can settle is a section of that plan, `## Questions for you`, which the brief
-shows. So the run stops here once: for the answers when the plan has
-questions, otherwise for approval.
+shows. So the run stops here at most once: for the answers when the plan
+has questions; otherwise for approval — unless the profile's **Plan stop**
+line says `questions only`, and then not at all.
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/references/work-brief.md` **now — in full**.
 2. **Draft.** Dispatch `tce:planner` with `mode: write`, then run Step 4's
@@ -251,13 +254,19 @@ questions, otherwise for approval.
      "Reply with the numbers and letters, or in your own words. **approve**
      takes every recommended option; **stop** keeps the draft committed —
      come back with `<command> <argument>`."
-   - **Not found** — ask, as the last lines of your message, and end the
-     turn:
+   - **Not found** — the plan has nothing to ask. Read the **Plan stop**
+     line of `profile.md`'s `## Presentation` section:
+     - `questions only` → the human chose to be stopped for questions only,
+       and the brief you printed is all they need: add nothing to it and
+       continue in the same turn — with Step 7, or with what your lane
+       prints after this step.
+     - `always`, a section without that line, or no `## Presentation`
+       section → ask, as the last lines of your message, and end the turn:
 
-     "Approve the plan? Reply **approve** to start implementation — it runs
-     to the dossier without further questions unless something blocks —
-     **stop** to keep the plan committed and come back later with
-     `<command> <argument>`, or write your push-back."
+       "Approve the plan? Reply **approve** to start implementation — it
+       runs to the dossier without further questions unless something
+       blocks — **stop** to keep the plan committed and come back later
+       with `<command> <argument>`, or write your push-back."
 6. **The reply.**
    - **stop** → stop. The plan's design-exploration question answered with
      its stop option is a stop too — and so is a bare **approve** while that
@@ -277,13 +286,23 @@ questions, otherwise for approval.
      point 3, then continue with Step 7. No presenter runs after the
      answers: what they changed is on record in the plan's `## Decisions`.
    - **A reply that also pushes back in free text** — anything beyond
-     answers, **approve** or **stop** — → resume the planner with
-     `mode: revise`, the text verbatim as `push-back:` and any answers as
-     `answers:`. Run Step 4's artifact check on the plan it names, challenge
-     it as in point 3, then present as in point 4 but with `kind: delta` and
-     the planner's change lines as `changes:`, print, and run the plan stop
-     (point 5) again. A `needs decision` from `revise` is asked like one
-     from `answer`.
+     answers, **approve** or **stop**. What happens depends on the profile's
+     **Plan stop** line (point 5):
+     - `questions only` → the text is folded in and the build starts, with
+       no second look: resume the planner with `mode: answer`, the answers
+       filed as in the bullet above and the text verbatim as `push-back:`,
+       then go on exactly as that bullet says — artifact check, grep (a
+       section still there is a `needs decision` to ask), challenge,
+       Step 7, no presenter. What the text changed is on record in the
+       plan's `## Decisions`.
+     - `always`, no such line or no section → the human sees what changed
+       and is asked again: resume the planner with `mode: revise`, the text
+       verbatim as `push-back:` and any answers as `answers:`. Run Step 4's
+       artifact check on the plan it names, challenge it as in point 3,
+       then present as in point 4 but with `kind: delta` and the planner's
+       change lines as `changes:`, print, and run the plan stop (point 5)
+       again. A `needs decision` from `revise` is asked like one from
+       `answer`.
 
 When this step is reached from the position table with a plan already
 written (row 8), start at point 4.

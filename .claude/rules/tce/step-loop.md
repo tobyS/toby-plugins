@@ -165,11 +165,14 @@ input. It writes a committed **draft** first (`mode: write`); what it asks is
 the plan's `## Questions for you` section, in `work-brief.md`'s question
 layout, and exists only while questions are open. The presenter copies the
 questions into the brief, the loop greps the plan for that heading
-(`work-dispatch.md`'s signals) and stops for the answers when it is there and
-for approval when it is not; the reply resumes the planner with
+(`work-dispatch.md`'s signals) and stops for the answers when it is there;
+when it is not, the profile's **Plan stop** line decides (`project-config.md`,
+"Agreed profile sections"): approval under `always` or without the line, no
+stop at all under `questions only`. The reply resumes the planner with
 `mode: answer`, which folds the answers in as `*(yours)*` decisions and
 removes the section, and the build starts **without a second presentation**
-(a free-text push-back still gets `mode: revise` and a delta). The state is
+(under `always` a free-text push-back still gets `mode: revise` and a delta;
+under `questions only` it travels as `push-back:` on `answer`). The state is
 on disk, so a new session asks again: a draft is position row 8 like any
 unstarted plan — `stage.sh` ignores the section — and `/tce:implement`, which
 treats row 8 as approved, runs Step 6 from point 4 first when the grep finds

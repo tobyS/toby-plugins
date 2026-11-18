@@ -13,7 +13,9 @@ the six agents, work-loop.md, this file), and the bounds are the fix-loop span
 signal for a plan's open questions is the `## Questions for you` heading the
 planner writes (brief/question-layout span: plan-document-template.md,
 planner.md, work-brief.md, work-loop.md Step 6, this file). Change one
-side and you change the other in the same commit.
+side and you change the other in the same commit. The profile's
+**Plan stop** line, one of the signals, belongs to the profile section's
+lifecycle (CLAUDE.md, "Agreed profile sections").
 
 Contents:
 1. The position table
@@ -47,6 +49,11 @@ slug (work-loop.md, Entry).
 - In the research document, `grep -n` for its `git_commit:` line.
 - In the intent, `grep -n` for its `design:` frontmatter line — `pending`
   stops the run at work-loop.md Step 3, before any dispatch.
+- In `profile.md`, the **Plan stop** line of its `## Presentation` section:
+  `questions only` or `always`, and `always` when the section or the line is
+  missing. It does not change the row either: it decides whether row 8's
+  plan stop asks for approval when the plan has no open questions
+  (work-loop.md Step 6 point 5).
 
 Reading these lines is how the orchestrator reads the documents — never their
 body.

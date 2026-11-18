@@ -411,17 +411,21 @@ verbatim** — print the intro, then ask:
 How much should tce show you? Every summary — the plan brief, the dossier, the
 intent — is written by a fresh agent that picks out what needs you: the
 decisions made on your behalf, what deviates from this project's practice, and
-three statements you would most likely push back on. The preset decides which
-other items it always shows and how many lines it may take. It's recorded in
+up to three statements you would most likely push back on. The preset decides
+which other items it always shows, how many lines it may take, and whether a
+run stops at a plan that has no questions for you. It's recorded in
 .claude/tce/profile.md and you can change it there anytime.
 ```
 
 Question: "Which presentation preset?" — header: "Summaries", options:
 
 1. **Compact (Recommended)** — only what needs you, in about 20 lines: the path,
-   the decisions made for you, the exceptions and three likely push-backs.
+   the plan's questions and phases, the decisions made for you, the exceptions
+   and up to three likely push-backs. A run stops at the plan only when the
+   plan has questions for you.
 2. **Full** — the sections tce has always shown (phases, risk, what was built),
-   plus exceptions and likely push-backs, in about 60 lines.
+   plus exceptions and likely push-backs, in about 60 lines. A run always
+   stops at the plan for your approval.
 3. **Guided** — four short questions, and tce writes a custom preset from
    your answers.
 
@@ -432,15 +436,15 @@ each with Compact's value as the suggested answer:
 1. "About how many lines should a summary take?" (Compact: 20, Full: 60)
 2. "Which items should each summary always show?" — offer Full's three lists
    (Intent shows, Plan shows, Dossier shows) and let the user strike items.
-3. "Should each summary end with the three statements you would most likely
+3. "Should each summary end with up to three statements you would most likely
    push back on — yes or no?"
 4. "Any formatting preference?" (Compact: the reply-highlight convention the
    project's CLAUDE.md defines, if any; otherwise headings and short bullets)
 
 Fill **Custom** from the answers, with every sub-field the template lists
-(Questions stays Compact's line unless the user says otherwise). Only an
-explicit "skip" or "none" leaves the section out (= **Full**); silence is not a
-skip — re-ask.
+(Questions stays Compact's line unless the user says otherwise, and so does
+Plan stop: `questions only`). Only an explicit "skip" or "none" leaves the
+section out (= **Full**); silence is not a skip — re-ask.
 
 For anything genuinely ambiguous in the rest of the proposal (e.g. which of
 several test commands is canonical), ask the user, following the
@@ -513,8 +517,9 @@ cp "${CLAUDE_PLUGIN_ROOT}/templates/tce/tickets.md" "${CLAUDE_PROJECT_DIR}/.clau
    lightly tidied but in their words.
 
    For **`## Presentation`**, replace the bracketed guidance with just the
-   chosen preset's bullet **and its sub-fields**, keeping the intro paragraph
-   above it. For **Custom**, write the Guided answers into the sub-fields.
+   chosen preset's bullet **and its sub-fields** — the **Plan stop** line
+   among them — keeping the intro paragraph above it. For **Custom**, write
+   the Guided answers into the sub-fields.
 
    Keep **`## Declined standing rules`** exactly as the template has it — its
    intro and the `None yet.` line; the step loop and `/tce:refresh` fill it.
@@ -812,6 +817,12 @@ against the installed plugin version (`${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plug
     `CLAUDE.md`; the others one line each under `## Declined standing
     rules`. Nothing under `thoughts/` is written. Declining the catch-up
     writes nothing; `/tce:refresh` offers it again.
+  - A `## Presentation` section without a **Plan stop** sub-field (added
+    after tce 1.8.0) needs the line added after its Questions line:
+    `always` under Full, `questions only` under Compact; under Custom, ask
+    in prose which of the two. For Full and Compact, also offer to bring
+    `Plan shows` and `Sample` to the template's current values. The user
+    may decline; a section without the line behaves exactly like `always`.
   - tce 1.4.3 scaffolds `thoughts/shared/dossiers/` (where `/tce:work`'s
     verifier writes the dossier): create it with a `.gitkeep` if it is missing.
     On every re-run, also run Phase 1 item 12 and offer the `thoughts/` rules

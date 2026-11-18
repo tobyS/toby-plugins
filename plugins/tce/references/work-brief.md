@@ -16,7 +16,9 @@ plan-document-template.md (the questions section) and work-loop.md in the
 same commit. The practices block is part of the standing-rules span
 (CLAUDE.md, "Agreed profile sections"). Section 8
 mirrors the **Full** bullet of plugins/tce/templates/tce/profile.md's
-`## Presentation` section; change one and you change the other.
+`## Presentation` section; change one and you change the other. Its
+**Plan stop** line is read by the running command (work-loop.md Step 6
+point 5), not by the presenter.
 
 Contents:
 1. Terminal constraints (why the layout looks like this)
@@ -119,9 +121,10 @@ Then one block per item:
   context the `Questions:` sub-field asks for, the options lettered `a)`,
   `b)`, … with the recommended one first and marked "(recommended)", each
   with its one line, and `Otherwise: <what changes in the plan>`. Shown
-  whenever the plan has the section, whatever `Plan shows` lists — right
-  after the path when the list does not name `questions` — and never cut:
-  the run stops for these. A plan without the section gets no block.
+  whenever the plan has the section, whatever `Plan shows` lists — where the
+  list names `questions`, and right after the path when it does not (a
+  profile filled before the item existed) — and never cut: the run stops for
+  these. A plan without the section gets no block.
 - **understanding and approach** — `Understood:` and `Approach:`, two lines
   each, from the plan's Overview and Implementation Approach; the approach
   ends with `— rejected: <alternative, one line why>`.
@@ -150,10 +153,13 @@ Then one block per item:
   criterion only a human can check (`check: human`), with what they will be
   asked to look at: it is a check that comes back to them. Routine work never
   goes here. None → the single line `Exceptions: none.`
-- **sample** — `## Likely push-backs`: the three statements a careful
+- **sample** — `## Likely push-backs`: up to three statements a careful
   reviewer would most likely push back on — an inconsistency, a claim without
   evidence, a choice against the reader's likely expectation — numbered, one
-  sentence each. Omitted when the `Sample:` sub-field says off.
+  sentence each. Only the ones that are really there: a fixed number produces
+  doubts where there are none, so one or two is a complete block, and with
+  none the block is the single line `Likely push-backs: none.` Omitted when
+  the `Sample:` sub-field says off.
 - **practices** (dossier) — closes a dossier summary when the research
   document's `## Practice candidates` lists candidates that are not yet
   recorded: `## Practices seen repeatedly`, the candidates numbered, each
@@ -185,12 +191,15 @@ The brief's line names no action, because the same brief is printed whether
 the run stops for answers, for approval or not at all; `[q]` is `0` for a
 plan without open questions.
 
-The Full skeleton for `kind: brief` — every `Plan shows` item, and the
-questions block of a plan that has open questions:
+The Full skeleton for `kind: brief` — every `Plan shows` item in Full's
+order; the questions block is there only for a plan that has open questions:
 
 ```
 PLAN:     [q] questions · [m] decided for you · [e] exceptions · [k] risks
 Plan: [path]
+
+Understood: [2 lines]
+Approach:   [2 lines] — rejected: [alternative, one line why]
 
 ## Questions for you
 1. [Header] — [the question]
@@ -198,9 +207,6 @@ Plan: [path]
    a) [label] (recommended) — [why]
    b) [label] — [what it means]
    Otherwise: [what changes in the plan]
-
-Understood: [2 lines]
-Approach:   [2 lines] — rejected: [alternative, one line why]
 
 ## Decided for you (push back on any)
 - [choice] — over [alternative]: [why]
@@ -216,17 +222,18 @@ Risk: [one line]
 
 ## Likely push-backs
 1. [one sentence]
-2. [one sentence]
-3. [one sentence]
 ```
+
+The push-backs block has one to three items; with none it is the single line
+`Likely push-backs: none.`
 
 The Full skeletons for `kind: intent` and `kind: dossier` follow the same
 pattern with their items: takeaway, path (for an intent, then the size line),
 then the blocks in the order section 8 lists them; a dossier summary ends
 with the practices block when there is one. A Compact or Custom presentation
-is the same skeleton with only the blocks its `shows` line names — plus a
-plan's questions and a dossier's practices block, which are shown under
-every preset.
+is the same skeleton with only the blocks its `shows` line names, in that
+line's order — plus a plan's questions and a dossier's practices block, which
+are shown under every preset.
 
 # Budget and overflow
 
@@ -289,13 +296,21 @@ described**), write for a developer fluent in the project's stack.
 # Full's values
 
 Used when the profile has no `## Presentation` section, and for any
-sub-field a Custom section leaves out. They mirror the template's **Full**
-bullet:
+sub-field a section leaves out — a Custom one, or one filled before the
+sub-field existed. They mirror the template's **Full** bullet:
 
 - **Questions:** prose; two lines of context per question; recommended answer marked.
+- **Plan stop:** always
 - **Line budget:** 60
 - **Intent shows:** path, Scope In and Out, outcome, acceptance criteria, decisions, exceptions, sample
-- **Plan shows:** path, understanding and approach, decisions made for you, phases, risk, exceptions, sample
+- **Plan shows:** path, understanding and approach, questions, decisions made for you, phases, risk, exceptions, sample
 - **Dossier shows:** path, counted facts, what was built, decisions made for you, items for you to check, concerns, exceptions
-- **Sample:** the three statements a careful reviewer would most likely push back on
+- **Sample:** up to three statements a careful reviewer would most likely push back on, or none
 - **Formatting:** headings and short bullets
+
+The **Plan stop** line is the step loop's, not the presenter's: it decides
+whether the running command stops for approval at a plan without open
+questions (`work-loop.md` Step 6 point 5) and changes nothing in a
+presentation. `always` is the value of a profile without the section and of
+a section without the line, so a project that never set it keeps its
+approval stop.

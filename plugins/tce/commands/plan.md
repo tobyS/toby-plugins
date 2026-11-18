@@ -1,5 +1,5 @@
 ---
-description: Plan a ticket with an intent, or a ticketless intent, from its research in a fresh agent — a challenged draft plan and a brief that carries its open questions, with one stop for your answers or approval. Step 3 of the tce workflow. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
+description: Plan a ticket with an intent, or a ticketless intent, from its research in a fresh agent — a challenged draft plan and a brief that carries its open questions, with at most one stop for your answers or approval. Step 3 of the tce workflow. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
 argument-hint: "[ticket-id | intent path]"
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/stage.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/branch.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/work.sh:*)
 ---
@@ -7,7 +7,7 @@ allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PL
 # Implementation Plan
 
 Run the planning step for a ticket that has an intent and research — or for a
-ticketless intent with research — and stop once, at the plan. You are the
+ticketless intent with research — and stop at most once, at the plan. You are the
 **orchestrator** of one step: the `planner` agent decides what it can and
 writes and commits a draft plan with the questions only you can settle; the
 `plan-challenger` agent checks it; the `presenter` agent writes the brief,
@@ -40,8 +40,10 @@ and run it as `<command>` = `/tce:plan`, in this lane:
 - **Start rows:** 9 (plan) and 8 (presentation, then the plan stop).
 - **Steps:** 6 — the planner's draft, the plan check, the presenter's brief
   and its check, and the plan stop, asked in prose exactly as `/tce:work`.
-  Once the answers are folded in and the plan is checked again, or on
-  **approve** of a plan without open questions, print the plan's path and
+  Once the answers are folded in and the plan is checked again, on
+  **approve** of a plan without open questions, or right after the brief
+  when the plan stop asks nothing (the profile's **Plan stop** line says
+  `questions only`), print the plan's path and
   "Next: `/tce:implement <argument>`", and stop.
 - **Otherwise:** row 10 → "No research for <ID> — run
   `/tce:research <argument>` first."; rows 7 to 3 → the loop's *otherwise*

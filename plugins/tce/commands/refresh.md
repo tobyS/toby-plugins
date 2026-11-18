@@ -35,6 +35,9 @@ from a ticket" section are hand-authored and preserved. So are `profile.md`'s
 presentation preset and a list of declined practices are team or personal policy, not
 something re-analysis can verify against the repo; `/tce:init` adds them when a profile
 predates them (the declined list is written by the step loop and by Phase 4 below).
+`## Presentation` is preserved with every sub-field, **Plan stop** included: whether a run
+stops for approval at a plan without questions is the user's choice, and a section without
+that line keeps stopping — `/tce:init` offers the line, never this command.
 `design-system.md` and the optional `## Dev environment` section are not covered — the latter is hand-filled (by
 `/tce:design_explore` or the user), not something re-analysis can verify against the repo.
 

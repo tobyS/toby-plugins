@@ -141,32 +141,37 @@ explained in half a sentence. This governs vocabulary and depth, not length.
 How much tce shows you, and in what shape. The `presenter` agent reads it for
 every summary it writes — the plan brief and its delta, the dossier summary
 and, in `/tce:intent`, the intent summary — and the loop's and `/tce:intent`'s
-questions follow its **Questions** line. `## Reader` governs the vocabulary;
-this section governs what is shown and roughly how many lines it takes
-(the line budget is a target: up to a quarter over is fine).
+questions follow its **Questions** line. The step loop reads its
+**Plan stop** line: a run always stops at a plan that has questions for you;
+when the plan has none, `always` stops it for your approval and
+`questions only` lets it go on to the build. `## Reader` governs the
+vocabulary; this section governs what is shown and roughly how many lines it
+takes (the line budget is a target: up to a quarter over is fine).
 
 [Filled by `/tce:init` with one of:
 
 - **Full** — the same sections tce has always shown, plus exceptions and
   likely push-backs. (The default — identical to leaving this section out.)
   - **Questions:** prose; two lines of context per question; recommended answer marked.
+  - **Plan stop:** always
   - **Line budget:** 60
   - **Intent shows:** path, Scope In and Out, outcome, acceptance criteria, decisions, exceptions, sample
-  - **Plan shows:** path, understanding and approach, decisions made for you, phases, risk, exceptions, sample
+  - **Plan shows:** path, understanding and approach, questions, decisions made for you, phases, risk, exceptions, sample
   - **Dossier shows:** path, counted facts, what was built, decisions made for you, items for you to check, concerns, exceptions
-  - **Sample:** the three statements a careful reviewer would most likely push back on
+  - **Sample:** up to three statements a careful reviewer would most likely push back on, or none
   - **Formatting:** headings and short bullets
 - **Compact** — only what needs you.
   - **Questions:** prose; one or two lines of context per question; recommended answer marked.
+  - **Plan stop:** questions only
   - **Line budget:** 20
   - **Intent shows:** path, Out list, exceptions, sample
-  - **Plan shows:** path, decisions made for you, exceptions, sample
+  - **Plan shows:** path, questions, decisions made for you, phases, exceptions, sample
   - **Dossier shows:** path, counted facts, items for you to check, exceptions
-  - **Sample:** the three statements a careful reviewer would most likely push back on
+  - **Sample:** up to three statements a careful reviewer would most likely push back on, or none
   - **Formatting:** the reply-highlight convention the project's CLAUDE.md defines, if any; otherwise headings and short bullets
 - **Custom** — written by `/tce:init`'s Guided interview, with the same
-  sub-fields (Questions, Line budget, Intent shows, Plan shows, Dossier shows,
-  Sample, Formatting).]
+  sub-fields (Questions, Plan stop, Line budget, Intent shows, Plan shows,
+  Dossier shows, Sample, Formatting).]
 
 ## Declined standing rules
 

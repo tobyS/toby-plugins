@@ -101,8 +101,8 @@ which requires Branch per ticket and reuses its base branch and remote),
 `## Reader` (**Not described** — the default — or **Described:** the reader's
 fluency) and `## Presentation` (**Full** — the default — **Compact**, or
 **Custom** from init's Guided interview; each preset a full set of
-sub-fields: Questions, Line budget, Intent / Plan / Dossier shows, Sample,
-Formatting) are agreed at `/tce:init`, preserved as hand-authored by
+sub-fields: Questions, Plan stop, Line budget, Intent / Plan / Dossier shows,
+Sample, Formatting) are agreed at `/tce:init`, preserved as hand-authored by
 `/tce:refresh`, and absent by default. Readers since 1.4.0: `## Reader` →
 `intent.md`, and the planner (questions), the step commands' stop
 messages and the verifier's dossier; `## Delivery` → `work-loop.md`'s Step 10
@@ -110,7 +110,14 @@ messages and the verifier's dossier; `## Delivery` → `work-loop.md`'s Step 10
 `undelivered:` under Pull request). Readers since 1.8.0: `## Presentation` →
 the `presenter` agent (plan brief and delta, dossier summary, intent summary),
 the plan challenger's brief check (the line budget), and the questions of
-`work-loop.md` and `intent.md` (the Questions line).
+`work-loop.md` and `intent.md` (the Questions line). Since TP-0049b the step
+loop reads one sub-field itself: **Plan stop** (`work-loop.md` Step 6
+point 5, listed among `work-dispatch.md`'s signals) — `always` (Full) stops
+a run for approval at a plan without open questions, `questions only`
+(Compact, and Custom unless the user says otherwise) lets it go on, and a
+free-text reply is then folded in by `mode: answer` instead of getting a
+delta. A plan's questions stop the run under either value, and
+`/tce:quickfix` never stops for approval whatever the line says.
 
 **RULE: When you change any of the three sections' options or sub-fields,
 update the template, `init.md`'s dialogs + fill + Idempotency bullet,
@@ -122,7 +129,15 @@ renders (TP-0048 decided one presentation path everywhere), so an absent
 section means Full's sub-field values, not 1.7.1's planner-written text.
 Those values are restated in `references/work-brief.md` ("Full's values"),
 which the presenter reads when the section is absent — a change to the
-Full bullet updates that copy and `agents/presenter.md` too.
+Full bullet updates that copy and `agents/presenter.md` too. A missing
+**Plan stop** line means `always`, in a profile without the section and in
+a section filled before the line existed alike — never derive it from the
+preset's name, which would change a project's behaviour without a config
+change; a change to the line's values or its fallback updates
+`references/work-loop.md` (Step 6), `references/work-dispatch.md` (signals)
+and the `/tce:plan` lane with the lifecycle files. Its Idempotency bullet
+keys on the missing sub-field and names no version; TP-0049c's release
+makes init walk it.
 
 **Standing rules (TP-0048) are a fourth hand-authored section plus one
 sanctioned `CLAUDE.md` edit.** The researcher lists **practice candidates**

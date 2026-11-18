@@ -237,7 +237,7 @@ named with the slug in place of the ticket ID).
 
 | Command          | Purpose                                                                            |
 | ---------------- | --------------------------------------------------------------------------------- |
-| `/tce:work`      | Take a ticket (or intent path) with an intent to a delivered change: each step in a fresh agent, one stop at the plan ([details](#running-the-step-commands)) |
+| `/tce:work`      | Take a ticket (or intent path) with an intent to a delivered change: each step in a fresh agent, at most one stop at the plan ([details](#running-the-step-commands)) |
 | `/tce:quickfix`  | Small fix from a description: writes a ticketless intent itself, then runs the same agents without plan approval — it stops at the plan only for open questions — to a verified change and a dossier; no ticket; branches and delivers as the profile says. Refuses a description that is a non-trivial UX change (design exploration is decided in an intent you agree with `/tce:intent`), and stops and says so when the fix turns out larger than two phases |
 
 **Helpers** — supporting commands you reach for as needed:
@@ -269,13 +269,15 @@ sections and research sources untouched.
 `/tce:research`, `/tce:plan`, `/tce:implement`, `/tce:quickfix` and `/tce:work`
 are orchestrators over the same agents and the same loop: each runs its step(s)
 of the chain in a fresh agent, keeps its own context small, and stops for you
-in one place — the plan. `/tce:work <ID>` runs the whole chain, described below;
+in at most one place — the plan. `/tce:work <ID>` runs the whole chain, described below;
 the single-step commands run their part of it and stop, printing the next
 command. Every one of them takes a ticket ID or an intent path.
 
 - `/tce:research` runs step 2 and stops. It refuses without an intent, and a
   free-form question is pointed to `/tce:intent` or `/tce:discuss`.
-- `/tce:plan` runs step 3, including the brief and your answers or approval.
+- `/tce:plan` runs step 3, including the brief and your answers or approval
+  (under the Compact preset a plan without questions is not stopped for:
+  the brief is printed with the next command).
 - `/tce:implement` runs steps 4 to 7 on an approved plan — implementation,
   verification, the dossier and the closeout. Running it on a written plan
   is its approval; a plan that still has open questions gets its brief and
@@ -296,7 +298,7 @@ command. Every one of them takes a ticket ID or an intent path.
    design, the plan follows it. Only an intent written before tce recorded
    this is still asked, as a question in the plan's brief.
 2. **Research** runs in the `researcher` agent and is committed. No checkpoint.
-3. **Planning** is where the run stops for you — once. The `planner` decides
+3. **Planning** is where the run stops for you — at most once. The `planner` decides
    routine points itself and records each as a decision made for you. Only
    what you have to settle becomes a question: readings that lead to
    materially different work, a choice that is costly to reverse, input only
@@ -307,12 +309,17 @@ command. Every one of them takes a ticket ID or an intent path.
    each, recommended option first), what your `## Presentation` preset
    always shows (under Full: understanding, approach, the decisions made on
    your behalf, the phases with counted facts, the risk), the exceptions and
-   three likely push-backs. The challenger checks that brief against the plan
-   once more before it is printed. With questions, answer in your own words
-   in the next message — "approve" takes every recommended option — and the
-   build starts without a second brief; your answers are recorded in the
-   plan's decisions. Without questions, reply "approve" (or "stop"). Push
-   back in free text either way and you get only what changed. A plan names
+   up to three likely push-backs — or none. The challenger checks that brief
+   against the plan once more before it is printed. With questions, answer
+   in your own words in the next message — "approve" takes every recommended
+   option — and the build starts without a second brief; your answers are
+   recorded in the plan's decisions. Without questions, your preset's
+   **Plan stop** line decides: `always` (Full, and every profile without the
+   line) stops for your approval — reply "approve" (or "stop") — while
+   `questions only` (Compact) prints the brief and goes straight on to the
+   build. Push back in free text under `always` and you get only what
+   changed and are asked again; under `questions only`, text beside your
+   answers is folded into the plan and the build starts. A plan names
    what changes (by symbol and file), what is refactored on the way and the
    precedent to follow — one phase unless a real dependency calls for more.
 4. **Implementation** runs one `implementer` agent per phase, each committing
@@ -472,10 +479,14 @@ The plugin is identical across projects; only `.claude/tce/` differs.
   shape. `/tce:init` offers three presets — **Compact** (only what needs you,
   within 20 lines), **Full** (the sections tce has always shown, within 60
   lines) and **Guided** (a four-question interview that writes a **Custom**
-  preset). Each preset names its line budget, the items every intent, plan
-  and dossier summary always shows, the sample of three likely push-backs and
-  the formatting. No section means **Full**; `/tce:refresh` preserves it as
-  hand-authored.
+  preset). Each preset names its **Plan stop** — `always` (Full: a run stops
+  at every plan for your approval) or `questions only` (Compact: a run stops
+  at the plan only when the plan has questions for you, and otherwise goes
+  on to the build) — its line budget, the items every intent, plan and
+  dossier summary always shows, the sample of up to three likely push-backs
+  or none, and the formatting. No section means **Full**, and a section
+  without the Plan stop line stops as `always` does; `/tce:refresh`
+  preserves the section as hand-authored.
 - **Standing rules** — practices the project keeps choosing the same way. The
   research step lists **practice candidates** in the research document: a
   decision two or more tickets' intents and plans made with the same outcome
