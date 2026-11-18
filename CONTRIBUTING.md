@@ -83,9 +83,11 @@ The plugins are deliberately **project-agnostic**: nothing project-specific belo
 plugin's `commands/`, `agents/`, `hooks/`, or `scripts/`. The full set of design rules —
 the project-agnostic rule, the ownership boundary between `tce` and `tmt`, the loop span
 that keeps each tce step described once (agents plus `work-loop.md`), migrations, and more — lives in
-[`CLAUDE.md`](CLAUDE.md), which is the authoritative reference our tooling and reviewers
-follow. (It's written as instructions for the AI agent working in this repo, but it's the
-best map of the design constraints for human contributors too.)
+[`CLAUDE.md`](CLAUDE.md) (what applies to every plugin) and the per-plugin files under
+[`.claude/rules/`](.claude/rules/), which `CLAUDE.md` lists. Together they are the
+authoritative reference our tooling and reviewers follow. (They're written as instructions
+for the AI agent working in this repo, but they're the best map of the design constraints
+for human contributors too.)
 
 ## Validating changes
 

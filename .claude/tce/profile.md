@@ -50,7 +50,7 @@ read this to know where to look.
 | Templates copied into consuming projects | `plugins/tce/templates/tce/`, `plugins/tmt/templates/tmt/`, `plugins/tsf/templates/` |
 | Design documents | `plugins/tsf/DESIGN.md` |
 | Consumer-facing docs | `README.md` (catalog), `plugins/*/README.md` |
-| Repository instructions | `CLAUDE.md` |
+| Repository instructions | `CLAUDE.md` (cross-plugin rules), `.claude/rules/` (each plugin's rules, loaded when one of its files is touched) |
 | Eval suite for tce (cases, fixtures, runner) | `evals/` |
 
 Monorepo with four plugins: `tce` (context-engineering workflow), `tmt`
@@ -72,7 +72,7 @@ clone, so neither is used here.
 - **Step working lives once, in the agents and `work-loop.md`**: the step
   commands (`work`, `research`, `plan`, `implement`, `quickfix`) carry only
   their lane; a step change is an agent edit, a loop change a `work-loop.md`
-  edit (CLAUDE.md "tce: the step commands are orchestrators").
+  edit (`.claude/rules/tce/step-loop.md`, "tce: the step commands are orchestrators").
 - Markdown-heavy repo: commands are long prompts — surgical edits over rewrites,
   preserve structure and altitude.
 - Conventional commits, what-not-how; never push — the human decides.
