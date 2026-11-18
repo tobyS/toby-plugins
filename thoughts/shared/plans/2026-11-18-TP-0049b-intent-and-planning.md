@@ -577,7 +577,7 @@ Observed by the verifier; none of these needs a human.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: pending
+- **Commit**: `f7e74f4` feat(TP-0049b): let the planner decide and stop once at the plan
 - **Did**: Plan template (questions section, three-part changes, observed verification, one phase by default); `planner.md` in plain style with `write`/`answer`/`revise`/`challenge-fix`; loop Step 6 as one plan stop, "Standing rules" after Step 12; dispatch signals, rows, payloads; `agent-returns.md` without `plan-questions`; brief's questions and practices blocks, `PLAN:` line; `presenter.md` and `plan-challenger.md` in plain style; four lanes, README, profile template, `researcher.md`, two rules files. Test: the `stage.sh` fixture comparison (no runner for prompt files).
 - **Issues**: The brief leads each question with its `Header:` label → the orchestrator files answers without reading the plan. A practices reply of **none** declines all (the plan names numbers and no reply only). After a design-exploration stop on an intent without a record, the re-run's brief still shows the draft's design question → `mode: answer` follows a `DECISION.md` that exists by then. The planner's and challenger's descriptions now name `/tce:implement`.
 - **Verification**: ✅ validate (marketplace + 4 plugins), ✅ `stage.sh` fixture diff (`?/2`, `unknown` on both), ✅ untouched-contracts diff, ✅ 9 greps, ✅ rules files below 40000
