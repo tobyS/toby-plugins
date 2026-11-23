@@ -624,7 +624,7 @@ eval suite's two model-free checks, whose fixture reads the new version.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: chore(TP-0049c): release tce 1.9.0
+- **Commit**: `31808dc` chore(TP-0049c): release tce 1.9.0
 - **Did**: `plugin.json` and the marketplace entry at 1.9.0; `init.md`'s Plan-stop entry reads "added in tce 1.9.0"; the Plan-stop sentence in `.claude/rules/tce/project-config.md`; TP-0045i, TP-0045k and TP-0049 set to Done. No tests added (manifests and prompt files).
 - **Issues**: concern: the epic TP-0049 is Done by the plan's decision while two of its own criteria still wait for the human — the tag and the scored eval run `after-TP-0049c` (both handed over in Manual Verification); this repository's profile keeps its 1.8.0 marker, so `work.sh preflight` warns until `/tce:init` restamps it (the plan's decision); built by a 1.8.0-text implementer, so a second, hash-recording commit follows
 - **Verification**: ✅ both manifests at 1.9.0, ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ `init.md` greps, ✅ three tickets Done, ✅ no envelope heading in the changed tce files, ✅ scripts, `list.md`, tmt, tle and tsf unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`
