@@ -7,9 +7,10 @@ re-reads every document, the full checks 2N+1 times, a second commit per phase
 that records a hash nothing reads, and the whole research-plan-challenge chain
 for a one-sentence fix. This plan lets one implementer carry a plan through its
 phases, runs the full checks once (in the verifier), builds a `size: Small`
-intent straight from the intent, writes every agent's concerns to disk, gives
-the agents deliberate model and effort settings, and releases tce 1.9.0 with
-everything the TP-0049 epic changed. TP-0045i and TP-0045k are absorbed.
+intent straight from the intent, writes every agent's concerns to disk, and
+releases tce 1.9.0 with everything the TP-0049 epic changed. The agents get no
+model or effort pins: they stay on the session's model, and the rules and the
+README say so. TP-0045i and TP-0045k are absorbed.
 
 ## Implementation Approach
 
@@ -20,7 +21,7 @@ Five phases, cut along the sets of files that have to change in one commit:
 2. The direct path: one new position row, the implementer's `direct` mode,
    `research: none` in the payloads, the lanes and `/tce:quickfix`.
 3. Concerns on disk, and the dossier collecting them from there.
-4. Model and effort settings, each proven on a real dispatch.
+4. The model policy: no pins, stated in the rule and the README.
 5. The release.
 
 One phase was rejected: the session that builds this plan loads tce from this
@@ -89,7 +90,7 @@ the pass condition of its item.
 - **Tests leave `/tce:commit` entirely** — over a "skip if already green" sentence: the verifier's full run and CI are the net *(yours)*
 - **Typecheck and lint stay with the implementer per phase** — over leaving them to the verifier: a formatter's changes belong in the phase's commit *(yours)*
 - **No profile section for test policy** — over a configurable one: one `CLAUDE.md` line serves the rare project that wants another policy *(yours)*
-- **Pins by alias, plus effort, each proven on a real dispatch** — over `inherit` everywhere: a run otherwise costs whatever the session is on *(yours)*
+- **No model or effort pins: every step agent, the compliance checker and the four research sub-agents stay on the session's model with no `effort:` line, and the two locators keep the `haiku` they have** — over the intent's In item "model and effort settings" with its decision "pins by alias, plus effort", and over the three `sonnet` sets the draft plan offered: which model runs the whole process is the user's choice, made by running the session on it *(yours)*
 - **One release at the end of the epic, which closes TP-0045i, TP-0045k and the epic** — over a release per sub-ticket *(yours)*
 - **The implementer hands over only between phases, and judges "heavy" by what it can count: three phases completed in this dispatch, or — after at least one — two or more fix rounds or more than about thirty files read or changed** — over its own sense alone and over a platform bound in the agent file (`maxTurns`, `autoCompactWindow`): no token figure reaches the agent, a model's own sense tends to wrap up too early or not at all, and a platform bound cuts inside a phase, where the log has no state for it *(decided for you)*
 - **A hand-over is a `done` return that names the phases completed and the reason; Step 7 dispatches again while phases remain, and stops as blocked when a `done` return logged no phase** — over a new status: the status vocabulary and `stage.sh` stay as they are, and the stop keeps the loop from spinning *(decided for you)*
@@ -109,24 +110,12 @@ the pass condition of its item.
 - **The dossier's counted-facts line is unchanged** — over adding a concerns count: the closeout summary reads that line, and the presenter's takeaway already counts concerns from the section *(decided for you)*
 - **Sentences in files the intent lists under Out are corrected where this ticket makes them false or defeats its purpose — the planner (concerns, which tests a phase names), the plan template (what a phase costs, which tests, the Concerns section, the log's commit line), `intent.md` and the intent template (what Small now triggers) — and nothing else in them changes** — over leaving them untouched: plans would keep demanding the whole suite per phase, and the template would describe a dispatch per phase *(decided for you)*
 - **`commit.md`'s four remaining checklist items are re-lettered a) to d), and the command follows a project's `CLAUDE.md` line that asks for checks before a commit** — over keeping e) to h): a list that starts at e) reads as damaged; the rule that cites "item h)" is updated *(decided for you)*
-- **Pinned agents state their effort: `high` for the implementer, the plan-challenger and the presenter, `medium` for the four research sub-agents; agents on the session's model and the two `haiku` locators get no effort line** — over leaving effort to the default: a sub-agent on another model does not take the session's level, so without the line its cost is not the plugin's decision *(decided for you)*
-- **The plan-compliance-checker keeps `model: inherit` and is not edited, so it runs on the verifier's model and keeps its three-part envelope** — over pinning it on its own: it is the gate's judge, and an untouched file needs no rewrite *(decided for you)*
-- **A pin is proven by a headless one-line dispatch in a session started with `--model opus --effort low`, read from the sub-agent's transcript** — over reading it off a full run: the session's model and effort then differ from every pinned value, so an equal value cannot be the default *(decided for you)*
+- **The policy text tells a consumer how to run the agents on another model than the session's — `CLAUDE_CODE_SUBAGENT_MODEL` together with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` — and Phase 4 observes that, and the locators' `haiku`, on real dispatches** — over stating only "no pins": an agent file's `model: inherit` outranks the plain variable since Claude Code 2.1.251, so a consumer who sets it alone would see no effect *(decided for you)*
 - **The outdated sentence in tle's rule and README (`CLAUDE_CODE_SUBAGENT_MODEL` outranks frontmatter — not since Claude Code 2.1.251) is left for a tle ticket** — over correcting it here: the intent puts tle out of scope and the README is consumer text that needs a tle release; tce's rule states the current order with its version and says the tle text predates it *(decided for you)*
 - **The release is tce 1.9.0** — over 2.0.0: no config file breaks, and new behaviour is a minor bump by the standing rule, although `/tce:commit` stops running a project's tests *(decided for you)*
 - **init's Idempotency list gets no new entry; the Plan-stop entry is stamped "added in tce 1.9.0"** — over an entry announcing the commit change: this ticket adds nothing the project config must contain *(decided for you)*
-- **TP-0045i, TP-0045k and the epic TP-0049 are set to Done in the release phase's commit** — over leaving the epic to the closeout: the closeout transitions only the ticket it runs for *(decided for you)*
+- **TP-0045i, TP-0045k and the epic TP-0049 are set to Done in the release phase's commit — TP-0045k as settled by the no-pins policy** — over leaving the epic to the closeout: the closeout transitions only the ticket it runs for *(decided for you)*
 - **This repository's profile keeps its 1.8.0 marker** — over restamping it in the release phase: `/tce:init` does that in a chore after the release, as it did for 1.8.0 *(decided for you)*
-
-## Questions for you
-
-1. Question: Which tce agents should run on `sonnet` instead of the session's model, given that the one measured run spent 36% of its tokens in implementers, 26% in the verifier with the gate and 10% in research, that no quality comparison per model exists for any tce agent, and that the setting ships to every project that uses tce?
-   Header: Model pins
-   Options:
-   - Builder and readers (Recommended) — `sonnet` for the implementer, the plan-challenger, the presenter and the four research sub-agents; researcher, planner and verifier stay on the session's model: the implementer is the largest share and has the verifier and the gate below it, while nothing re-checks a planner's decision or a verifier's "met".
-   - Verifier too — the same, plus `sonnet` for the verifier and its compliance checker: the cheapest run, but a wrong "met" from the verifier is caught by nothing.
-   - Readers only — `sonnet` for the plan-challenger, the presenter and the four research sub-agents only: whoever writes the code stays on the session's model, and the largest share of a run still costs whatever the session is on.
-   If not recommended: Phase 4 sets and proves a different list of `model:` and `effort:` lines. With "Verifier too" the compliance checker's file is edited as well, so its prompt is rewritten in the plain style and the rule saying it keeps its three-part envelope changes with it. A reply in your own words may name another alias per agent, for example `opus` for the implementer. Either way the next scored eval run measures the pins together with the direct path, because the suite's sessions run on `opus`.
 
 ## Phase 1: The build — one implementer through the phases, checks where they inform, one commit per phase
 
@@ -143,8 +132,8 @@ every phase is logged.
 - **Changes**:
   - `plugins/tce/agents/implementer.md`, rewritten in the plain style:
     - frontmatter `description` and the opening paragraph: the job is the
-      plan's remaining phases from `phase:` on, not one phase; `model:` stays
-      as it is until Phase 4.
+      plan's remaining phases from `phase:` on, not one phase; the `model:`
+      line is not changed.
     - "What you receive": `phase:` is the phase to start with.
     - "Every mode starts the same way": the ordered full read of the
       documents stays (the re-read rule); the sentence that forbids re-reading
@@ -459,82 +448,81 @@ fixture comparison below.
 
 ---
 
-## Phase 4: Model and effort settings
+## Phase 4: The model policy — no pins
 
 ### Overview
 
-The agents get the settings chosen in "Questions for you" (planned here on the
-recommended option), each proven on a real dispatch, and the rules state the
-policy (TP-0045k).
+No agent gets a new model or effort setting: every step agent, the compliance
+checker and the four research sub-agents stay `model: inherit` without an
+`effort:` line, and the two locators keep `haiku`. This phase writes that
+policy down where TP-0045k asked for it, tells consumers how the model is
+chosen, and observes the stated behaviour on real dispatches.
 
 ### Changes Required:
 
 - **Changes**:
-  - Frontmatter under `plugins/tce/agents/`, and nothing else in these files:
-
-    ```
-    implementer.md, plan-challenger.md, presenter.md           model: sonnet   effort: high
-    codebase-analyzer.md, codebase-pattern-finder.md,
-      thoughts-analyzer.md, web-search-researcher.md           model: sonnet   effort: medium
-    researcher.md, planner.md, verifier.md,
-      plan-compliance-checker.md                               model: inherit  (no effort line)
-    codebase-locator.md, thoughts-locator.md                   model: haiku    (no effort line)
-    ```
   - `.claude/rules/tce/step-loop.md`: the bullet "All six agents are
-    `model: inherit` by decision" becomes the pin policy — which agents are
-    pinned and why (an agent is pinned when its work has a net below it or
-    only reads and reports; it stays on the session's model when it decides
-    or is the net), aliases only, an explicit effort on every pinned agent,
-    never a `model:` on a step command, the order of precedence with its
-    version (the agent file outranks `CLAUDE_CODE_SUBAGENT_MODEL` since
-    Claude Code 2.1.251, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` restores the
-    override since 2.1.257; read from the docs on 2026-11-23; tle's rule
-    predates this), and the proof: the runbook of `.claude/rules/tle.md`,
-    with the Claude Code version and date this phase proved the pins on.
-  - `plugins/tce/README.md`, below the agents table: which agents do not
-    follow the session's model, and how a consumer overrides that.
+    `model: inherit` by decision" becomes the settled policy — every tce agent
+    except the two locators follows the session's model and effort, by
+    decision and no longer "until cost data arrives": the user chooses the
+    model for the whole process by running the session on it; no agent
+    carries an `effort:` line; never a `model:` on a step command (kept); the
+    two locators are `haiku`, with the Claude Code version that was seen
+    resolving it; and the order of precedence with its version — an agent
+    file's `model:` line, `inherit` included, outranks
+    `CLAUDE_CODE_SUBAGENT_MODEL` since Claude Code 2.1.251, and
+    `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` restores the override since 2.1.257
+    (read from the docs on 2026-11-23, observed in this phase; tle's rule
+    predates it).
+  - `plugins/tce/README.md`, below the agents table: the agents run on the
+    model and effort of your session, the two locators on `haiku`; to run
+    them on another model than the session's, set
+    `CLAUDE_CODE_SUBAGENT_MODEL` together with
+    `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`, with the Claude Code version this
+    needs.
+  - No file under `plugins/tce/agents/` changes its `model:` line or gains an
+    `effort:` line.
 - **Refactored on the way**: nothing.
-- **Precedent**: tle's pins (`plugins/tle/agents/`, the rule "tle's model
-  pins are policy" in `.claude/rules/tle.md`) for aliases and the proof on a
-  real dispatch; the two `haiku` locators.
+- **Precedent**: the bullet this phase replaces; the runbook in the rule
+  "tle's model pins are policy" (`.claude/rules/tle.md`) for reading a
+  dispatch's resolved model from the sub-agent's transcript.
 
-The proof, per agent with a `model:` other than `inherit` or an `effort:`
-line — nine agents under the recommended option: with
-`CLAUDE_CODE_SUBAGENT_MODEL`, `CLAUDE_CODE_SUBAGENT_EFFORT` and
-`CLAUDE_CODE_EFFORT_LEVEL` unset, run in a scratch project
+The observations use one-line headless dispatches in a scratch project, with
+`CLAUDE_CODE_SUBAGENT_MODEL`, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` and
+`CLAUDE_CODE_EFFORT_LEVEL` unset unless the item sets them:
 
 ```
 claude -p "Use the tce:<agent> agent: list the files in this directory." \
   --plugin-dir /Users/toby/code/work/toby-plugins/plugins/tce \
-  --setting-sources project --model opus --effort low
+  --setting-sources project --model opus
 ```
 
-and read the sub-agent's transcript as the runbook says (`message.model`, and
-the `effort` value on its assistant lines, seen there on 2.1.329). The
-dispatch need not do useful work. Five step agents have an unquoted
-`description:` containing `": "`, a pattern open upstream reports tie to an
-ignored `model:`; if a pin on one of them does not resolve, quote that
-description value, validate, and prove again.
+The resolved model is the `message.model` of the sub-agent's transcript, as
+the runbook says. The dispatch need not do useful work. If an observation
+differs from what the docs say, the rule and the README state what was
+observed, with the version.
 
 ### Success Criteria:
 
 #### Automated Verification:
 
-No unit test applies; the phase's test is the proof on real dispatches.
+No unit test applies; the phase's tests are the three observations on real
+dispatches.
 
 - [ ] `claude plugin validate .` passes
 - [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] `grep -c '^model: sonnet' plugins/tce/agents/*.md` prints 1 for the seven pinned files and 0 for the other six; `grep -l '^effort: high' plugins/tce/agents/*.md` lists `implementer.md`, `plan-challenger.md` and `presenter.md`; `grep -l '^effort: medium' plugins/tce/agents/*.md` lists the four research sub-agents
+- [ ] `git diff d98cab4 -- plugins/tce/agents | grep -E '^[+-](model|effort):'` prints nothing
+- [ ] `grep -l '^effort:' plugins/tce/agents/*.md` prints nothing, `grep -l '^model: inherit' plugins/tce/agents/*.md` lists eleven files, and `grep -l '^model: haiku' plugins/tce/agents/*.md` lists `codebase-locator.md` and `thoughts-locator.md`
 - [ ] `grep -l '^model:' plugins/tce/commands/*.md` prints nothing
 - [ ] `grep -n 'All six agents' .claude/rules/tce/step-loop.md` prints nothing, and `grep -n 'CLAUDE_CODE_SUBAGENT_MODEL_FORCE' .claude/rules/tce/step-loop.md plugins/tce/README.md` prints a line for each file
-- [ ] Test: for each of the nine agents, the headless dispatch above resolves to a model of the pinned tier (a `sonnet` or `haiku` model ID, never the session's `opus`) and, for the seven with an effort line, to the pinned level (never the session's `low`); the resolved model IDs and the Claude Code version are named on the log's Verification line
+- [ ] Test: dispatched as above under `--model opus`, `tce:codebase-locator` and `tce:thoughts-locator` each resolve to a `haiku` model ID, and `tce:codebase-analyzer` resolves to the session's `opus` model
+- [ ] Test: with `CLAUDE_CODE_SUBAGENT_MODEL=haiku` set, `tce:codebase-analyzer` still resolves to the session's `opus` model; with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` added, it resolves to a `haiku` model ID
 - [ ] `git diff --stat d98cab4 -- plugins/tle plugins/tsf plugins/tmt .claude/rules/tle.md plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
 - [ ] `wc -m .claude/rules/tce/step-loop.md` shows it below 40000
 
 #### Manual Verification:
 
-- [ ] In the same proving session setup, a dispatch of `tce:planner` (a `model: inherit` agent) resolves to the session's `opus` model — the unpinned agents follow the session
-- [ ] Reading `.claude/rules/tce/step-loop.md`: the policy names every pinned agent, its reason, the precedence with its version and the date and version of the proof; `git show --stat` of the phase commit shows the rules file with the agent files
+- [ ] Reading `.claude/rules/tce/step-loop.md` and the README note: the policy says no agent is pinned and why, names the locators' `haiku`, and gives the precedence and the override with the Claude Code version and date they were observed on; `git show --stat` of the phase commit shows the rules file and the README together
 
 ---
 
