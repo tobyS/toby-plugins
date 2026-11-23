@@ -452,6 +452,17 @@ internal, not for direct use):
 | `implementer`             | The implementation step: carries a plan through its phases, one commit each |
 | `verifier`                | Run the suites and the gate, attempt what the gate can't judge, write the dossier |
 
+**Which model the agents run on.** The agents run on the model and effort
+level of your session, so you choose the model for a whole run by starting the
+session on it. The two locators are the exception: they run on `haiku`. To run
+the agents on another model than your session's, set
+`CLAUDE_CODE_SUBAGENT_MODEL=<model>` together with
+`CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (needs Claude Code 2.1.257 or later);
+every agent, the locators included, then runs on the model you name. The first
+variable alone changes nothing for tce's agents since Claude Code 2.1.251,
+because an agent's own model setting outranks it. (Observed on Claude Code
+2.1.330, 2026-11-23.)
+
 ## How project parameterization works
 
 The plugin is identical across projects; only `.claude/tce/` differs.

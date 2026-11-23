@@ -541,20 +541,29 @@ observed, with the version.
 No unit test applies; the phase's tests are the three observations on real
 dispatches.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] `git diff d98cab4 -- plugins/tce/agents | grep -E '^[+-](model|effort):'` prints nothing
-- [ ] `grep -l '^effort:' plugins/tce/agents/*.md` prints nothing, `grep -l '^model: inherit' plugins/tce/agents/*.md` lists eleven files, and `grep -l '^model: haiku' plugins/tce/agents/*.md` lists `codebase-locator.md` and `thoughts-locator.md`
-- [ ] `grep -l '^model:' plugins/tce/commands/*.md` prints nothing
-- [ ] `grep -n 'All six agents' .claude/rules/tce/step-loop.md` prints nothing, and `grep -n 'CLAUDE_CODE_SUBAGENT_MODEL_FORCE' .claude/rules/tce/step-loop.md plugins/tce/README.md` prints a line for each file
-- [ ] Test: dispatched as above under `--model opus`, `tce:codebase-locator` and `tce:thoughts-locator` each resolve to a `haiku` model ID, and `tce:codebase-analyzer` resolves to the session's `opus` model
-- [ ] Test: with `CLAUDE_CODE_SUBAGENT_MODEL=haiku` set, `tce:codebase-analyzer` still resolves to the session's `opus` model; with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` added, it resolves to a `haiku` model ID
-- [ ] `git diff --stat d98cab4 -- plugins/tle plugins/tsf plugins/tmt .claude/rules/tle.md plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
-- [ ] `wc -m .claude/rules/tce/step-loop.md` shows it below 40000
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] `git diff d98cab4 -- plugins/tce/agents | grep -E '^[+-](model|effort):'` prints nothing
+- [x] `grep -l '^effort:' plugins/tce/agents/*.md` prints nothing, `grep -l '^model: inherit' plugins/tce/agents/*.md` lists eleven files, and `grep -l '^model: haiku' plugins/tce/agents/*.md` lists `codebase-locator.md` and `thoughts-locator.md`
+- [x] `grep -l '^model:' plugins/tce/commands/*.md` prints nothing
+- [x] `grep -n 'All six agents' .claude/rules/tce/step-loop.md` prints nothing, and `grep -n 'CLAUDE_CODE_SUBAGENT_MODEL_FORCE' .claude/rules/tce/step-loop.md plugins/tce/README.md` prints a line for each file
+- [x] Test: dispatched as above under `--model opus`, `tce:codebase-locator` and `tce:thoughts-locator` each resolve to a `haiku` model ID, and `tce:codebase-analyzer` resolves to the session's `opus` model
+- [x] Test: with `CLAUDE_CODE_SUBAGENT_MODEL=haiku` set, `tce:codebase-analyzer` still resolves to the session's `opus` model; with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` added, it resolves to a `haiku` model ID
+- [x] `git diff --stat d98cab4 -- plugins/tle plugins/tsf plugins/tmt .claude/rules/tle.md plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
+- [x] `wc -m .claude/rules/tce/step-loop.md` shows it below 40000
 
 #### Manual Verification:
 
 - [ ] Reading `.claude/rules/tce/step-loop.md` and the README note: the policy says no agent is pinned and why, names the locators' `haiku`, and gives the precedence and the override with the Claude Code version and date they were observed on; `git show --stat` of the phase commit shows the rules file and the README together
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: docs(TP-0049c): state the no-pins model policy for tce's agents
+- **Did**: the pin bullet in `.claude/rules/tce/step-loop.md` is the settled policy (no pins, no `effort:`, the locators' `haiku`, the precedence with its versions, what was observed and how); a "Which model the agents run on" note below the README's agents table. No agent file changed. No tests added (prompt files); six headless dispatches observed on Claude Code 2.1.330.
+- **Issues**: one dispatch beyond the plan's (`codebase-locator` with `sonnet` and the force flag → `claude-sonnet-5-5`), so the README's "the locators included" is observed → kept; concern: every headless `--plugin-dir` dispatch logged a SessionStart hook error, "Plugin option show_setup_reminders isn't set" (exit 1, the run went on) — outside this phase, not fixed
+- **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ 4 grep criteria, ✅ locators → `claude-haiku-5-5` and analyzer → `claude-opus-5-5` under `--model opus`, ✅ variable alone → `claude-opus-5-5`, with the force flag → `claude-haiku-5-5`, ✅ tle, tsf, tmt, scripts and `list.md` unchanged, ✅ rules file 31401 chars
+- **Fix rounds**: 0/3
 
 ---
 

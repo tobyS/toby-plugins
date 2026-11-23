@@ -305,10 +305,36 @@ The mechanism rests on platform facts that are not visible in any one file:
   session. Position row 1 (`undelivered:`) exists so a standalone
   `/tce:implement` under Pull request delivery leaves work `/tce:work` still
   delivers.
-- **All six agents are `model: inherit` by decision.** Today's steps run on the
-  session's model; pins (the TP-0029 policy) wait for cost data from real runs
-  (TP-0045k). Never add a `model:` to any step command (TP-0024) — TP-0045c
-  deleted the one model-pinned wrapper command for that reason.
+- **No tce agent is pinned, by decision (TP-0049c, which settles TP-0045k).**
+  The six step agents, the plan-compliance checker and the four research
+  sub-agents (`codebase-analyzer`, `codebase-pattern-finder`,
+  `thoughts-analyzer`, `web-search-researcher`) are `model: inherit`, and no
+  agent carries an `effort:` line, so they follow the session's model and
+  effort: the user chooses the model for the whole process by running the
+  session on it. This is the settled policy, no longer a placeholder until
+  cost data arrives — never add a pin or an `effort:` line to save cost.
+  Never add a `model:` to any step command (TP-0024) — TP-0045c deleted the
+  one model-pinned wrapper command for that reason. The two locators
+  (`codebase-locator`, `thoughts-locator`) keep `model: haiku` (TP-0017).
+  **Precedence** (read from the docs on 2026-11-23, observed the same day on
+  Claude Code 2.1.330): an agent file's `model:` line, `inherit` included,
+  outranks `CLAUDE_CODE_SUBAGENT_MODEL` since Claude Code 2.1.251, and
+  `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (2.1.257 or later) restores the
+  override for every agent. `plugins/tce/README.md` ("Agents") tells
+  consumers to set the pair; change one text and you change the other. The
+  sentence in `.claude/rules/tle.md` that the variable outranks frontmatter
+  predates 2.1.251 and waits for a tle ticket. **Observed** under a session
+  on `opus` (`claude-opus-5-5`): both locators resolved to
+  `claude-haiku-5-5` and `codebase-analyzer` to the session's model; with
+  `CLAUDE_CODE_SUBAGENT_MODEL=haiku` alone `codebase-analyzer` stayed on the
+  session's model, with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` added it ran on
+  `claude-haiku-5-5`; with `sonnet` and the force flag `codebase-locator`
+  ran on `claude-sonnet-5-5`. Produced by one-line headless dispatches in a
+  scratch project (`--plugin-dir`, `--setting-sources project`,
+  `--model opus`), the model read from `message.model` in the sub-agent's
+  transcript (the runbook in `tle.md`). Not covered: the six step agents
+  and the other `inherit` agents, an `effort:` line, an interactive session
+  and the desktop app.
 
 Six same-commit spans:
 
