@@ -395,7 +395,7 @@ fixture run below, with the validate commands and the greps.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: feat(TP-0049c): build a Small intent directly from the intent
+- **Commit**: `f53a314` feat(TP-0049c): build a Small intent directly from the intent
 - **Did**: position row 10 and the `size:` signal, Step 7's direct build, implementer `mode: direct` with the "not small" return, `research: none` in the payloads, `verifier.md` rewritten in plain style, presenter, dossier and plan templates, the five lanes, `intent.md` and its template, README, the rules file. No tests added (prompt files).
 - **Issues**: two texts the plan did not name were touched because they would contradict the new mode — `work-brief.md` (the practices block names `research: none`) and one body sentence of the plan template (the direct mode's log block) → kept; built by a 1.8.0-text implementer, so a second, hash-recording commit follows
 - **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ `stage.sh` fixture (`0/2`, `source: log`), ✅ 8 grep criteria, ✅ scripts and `list.md` unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`, ✅ rules file 28209 chars
