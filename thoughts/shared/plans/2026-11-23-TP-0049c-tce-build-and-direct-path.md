@@ -559,9 +559,9 @@ dispatches.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: docs(TP-0049c): state the no-pins model policy for tce's agents
+- **Commit**: `4f5b623` docs(TP-0049c): state the no-pins model policy for tce's agents
 - **Did**: the pin bullet in `.claude/rules/tce/step-loop.md` is the settled policy (no pins, no `effort:`, the locators' `haiku`, the precedence with its versions, what was observed and how); a "Which model the agents run on" note below the README's agents table. No agent file changed. No tests added (prompt files); six headless dispatches observed on Claude Code 2.1.330.
-- **Issues**: one dispatch beyond the plan's (`codebase-locator` with `sonnet` and the force flag → `claude-sonnet-5-5`), so the README's "the locators included" is observed → kept; concern: every headless `--plugin-dir` dispatch logged a SessionStart hook error, "Plugin option show_setup_reminders isn't set" (exit 1, the run went on) — outside this phase, not fixed
+- **Issues**: one dispatch beyond the plan's (`codebase-locator` with `sonnet` and the force flag → `claude-sonnet-5-5`), so the README's "the locators included" is observed → kept; concern: every headless `--plugin-dir` dispatch logged a SessionStart hook error, "Plugin option show_setup_reminders isn't set" (exit 1, the run went on) — outside this phase, not fixed; built by a 1.8.0-text implementer, so a second, hash-recording commit follows
 - **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ 4 grep criteria, ✅ locators → `claude-haiku-5-5` and analyzer → `claude-opus-5-5` under `--model opus`, ✅ variable alone → `claude-opus-5-5`, with the force flag → `claude-haiku-5-5`, ✅ tle, tsf, tmt, scripts and `list.md` unchanged, ✅ rules file 31401 chars
 - **Fix rounds**: 0/3
 
