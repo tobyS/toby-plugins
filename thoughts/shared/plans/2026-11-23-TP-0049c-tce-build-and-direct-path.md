@@ -472,9 +472,9 @@ fixture comparison below.
 ### Implementation log
 
 - **Status**: ✅ Complete
-- **Commit**: feat(TP-0049c): write every agent's concerns to disk
+- **Commit**: `94cbe52` feat(TP-0049c): write every agent's concerns to disk
 - **Did**: `agent-returns.md` says where each agent writes a concern; a Concerns section in the research and plan templates, written by researcher and planner; implementer marks `concern:` in the Issues line; verifier's dossier mode collects from disk; dossier template, Step 4 and Step 9, the verifier's payload line; the sixth span in the rules file, root `CLAUDE.md`'s table row. No tests added (prompt files).
-- **Issues**: none
+- **Issues**: the verifier's dossier steps were reordered (collect the concerns, then write) — the plan named only the collection; built by a 1.8.0-text implementer, so a second, hash-recording commit follows
 - **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ `stage.sh` fixture (records byte-identical with and without Concerns), ✅ 4 grep criteria, ✅ scripts, `list.md` and the compliance checker unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`, ✅ rules file 29558 chars
 - **Fix rounds**: 0/3
 
