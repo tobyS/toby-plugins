@@ -1,9 +1,9 @@
 # TP-0049b: tce — an interview-style intent, a planner that decides, one stop at the plan
 
-**Status:** In Progress
+**Status:** Done
 **Estimated Complexity:** Large
 **Created:** 2026-11-13
-**Updated:** 2026-11-18
+**Updated:** 2026-11-23
 
 Sub-ticket of TP-0049 (the epic). Second in order, after TP-0049a. Absorbs
 TP-0045h (design exploration decided in the intent), which is closed with

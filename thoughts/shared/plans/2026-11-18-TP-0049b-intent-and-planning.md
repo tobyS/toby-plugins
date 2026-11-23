@@ -782,7 +782,7 @@ from the repository root.
 - [x] Observed by the verifier: a headless dispatch of `tce:codebase-locator` (Testing Strategy) on "where do the tce step agents live" returns its output format with file paths and no recommendation — verified by agent, see ## Verification
 - [x] Observed by the verifier: reading the phase commit's diff against `step-loop.md` — the rule sentence changed in the same commit as the agents — verified by agent, see ## Verification
 - [x] For the human (the intent's criterion, and the repository's rule that the scored run is the human's, outside the sandbox): run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049b`. Pass: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` holds a table between the `run:after-TP-0049b` markers beside the baseline, and a case that scores lower than the baseline has a line explaining it. The score gates nothing — confirmed by user 2026-11-23
-- [ ] Deferred to real-project use: a `/tce:work` run from research on under Compact, and an interactive `/tce:intent` dialogue with the new interview
+- [ ] Deferred to real-project use: a `/tce:work` run from research on under Compact, and an interactive `/tce:intent` dialogue with the new interview — not run; deferred by the user 2026-11-23, who reports a bug if problems occur
 
 ### Implementation log
 
@@ -977,6 +977,6 @@ For you to check:
 ## Implementation Closeout
 
 - **Plan-compliance gate**: suites green; 45 met, 0 not met, 13 cannot verify from diff, 22 manual — all 13 and 19 of the manual ones proven by commands and seven headless scratch runs; criteria met 77/80
-- **Manual verification**: pending: 80 deferred to real-project use (a `/tce:work` run from research on under Compact, an interactive `/tce:intent` dialogue) — 17/79 the scored eval re-run confirmed by user 2026-11-23 (recorded as `after-TP-0049b`; no case below the baseline)
+- **Manual verification**: confirmed by user 2026-11-23 — 17/79 the scored eval re-run (recorded as `after-TP-0049b`; no case below the baseline); 80 not run: deferred to real-project use by the user's decision (a `/tce:work` run from research on under Compact, an interactive `/tce:intent` dialogue), problems come back as bug reports
 - **Merge reference**: direct: main @ 766c226
-- **Ticket**: TP-0049b → Done once the items above are checked
+- **Ticket**: TP-0049b → Done
