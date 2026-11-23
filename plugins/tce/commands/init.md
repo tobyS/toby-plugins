@@ -818,7 +818,7 @@ against the installed plugin version (`${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plug
     rules`. Nothing under `thoughts/` is written. Declining the catch-up
     writes nothing; `/tce:refresh` offers it again.
   - A `## Presentation` section without a **Plan stop** sub-field (added
-    after tce 1.8.0) needs the line added after its Questions line:
+    in tce 1.9.0) needs the line added after its Questions line:
     `always` under Full, `questions only` under Compact; under Custom, ask
     in prose which of the two. For Full and Compact, also offer to bring
     `Plan shows` and `Sample` to the template's current values. The user

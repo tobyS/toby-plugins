@@ -1,9 +1,9 @@
 # TP-0045i: concerns survive a session break
 
-**Status:** Open
+**Status:** Done
 **Estimated Complexity:** Medium
 **Created:** 2026-10-30
-**Updated:** 2026-10-30
+**Updated:** 2026-11-23
 
 Sub-ticket of TP-0045 (the epic), moved out of TP-0045d. Not part of the epic's
 done check, which names a to d.

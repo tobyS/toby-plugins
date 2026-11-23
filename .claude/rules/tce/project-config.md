@@ -137,8 +137,8 @@ preset's name, which would change a project's behaviour without a config
 change; a change to the line's values or its fallback updates
 `references/work-loop.md` (Step 6), `references/work-dispatch.md` (signals)
 and the `/tce:plan` lane with the lifecycle files. Its Idempotency bullet
-keys on the missing sub-field and names no version; TP-0049c's release
-makes init walk it.
+keys on the missing sub-field and names tce 1.9.0, the release that shipped
+the line (TP-0049c); a profile stamped 1.8.0 or older makes init walk it.
 
 **Standing rules (TP-0048) are a fourth hand-authored section plus one
 sanctioned `CLAUDE.md` edit.** The researcher lists **practice candidates**

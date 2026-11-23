@@ -605,14 +605,14 @@ verifier's.
 No unit test applies; the phase's tests are the validate commands and the
 eval suite's two model-free checks, whose fixture reads the new version.
 
-- [ ] `grep -n '"version": "1.9.0"' plugins/tce/.claude-plugin/plugin.json .claude-plugin/marketplace.json` prints two lines
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] `grep -n 'after tce 1.8.0' plugins/tce/commands/init.md` prints nothing, and `grep -c 'tce 1.9.0' plugins/tce/commands/init.md` prints 1 or more
-- [ ] `grep -l '^\*\*Status:\*\* Done' thoughts/shared/tickets/TP-0045i-concerns-survive-session-break.md thoughts/shared/tickets/TP-0045k-step-agent-model-pins.md thoughts/shared/tickets/TP-0049-tce-leaner-workflow.md` lists all three files
-- [ ] `git diff --name-only d98cab4 -- plugins/tce | xargs grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)'` prints nothing
-- [ ] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tmt plugins/tle plugins/tsf` prints nothing
-- [ ] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
+- [x] `grep -n '"version": "1.9.0"' plugins/tce/.claude-plugin/plugin.json .claude-plugin/marketplace.json` prints two lines
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] `grep -n 'after tce 1.8.0' plugins/tce/commands/init.md` prints nothing, and `grep -c 'tce 1.9.0' plugins/tce/commands/init.md` prints 1 or more
+- [x] `grep -l '^\*\*Status:\*\* Done' thoughts/shared/tickets/TP-0045i-concerns-survive-session-break.md thoughts/shared/tickets/TP-0045k-step-agent-model-pins.md thoughts/shared/tickets/TP-0049-tce-leaner-workflow.md` lists all three files
+- [x] `git diff --name-only d98cab4 -- plugins/tce | xargs grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)'` prints nothing
+- [x] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tmt plugins/tle plugins/tsf` prints nothing
+- [x] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
 
 #### Manual Verification:
 
@@ -620,6 +620,15 @@ eval suite's two model-free checks, whose fixture reads the new version.
 - [ ] Reading `plugins/tce/commands/init.md`'s Idempotency list against `git diff tce--v1.8.0 -- plugins/tce/templates`: every project-config change since 1.8.0 (the Plan-stop sub-field) has its entry, and `git show --stat` of the phase commit shows `.claude/rules/tce/project-config.md` with `init.md`
 - [ ] For the human (the intent's release criterion; the tag is created outside the sandbox): run `git tag -s tce--v1.9.0 <the last commit that changes plugins/tce or .claude-plugin> -m "tce 1.9.0"` — or `claude plugin tag ./plugins/tce` if that commit is HEAD. Pass: `git tag --list 'tce--v*'` shows `tce--v1.9.0` and `git tag -v tce--v1.9.0` verifies the signature
 - [ ] For the human (the intent's eval criterion; the scored run is refused inside the sandbox): run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049c`. Pass: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` holds a table between the `run:after-TP-0049c` markers beside `baseline` and `after-TP-0049b`, and a case that scores lower than before has a line explaining it. The score gates nothing
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: chore(TP-0049c): release tce 1.9.0
+- **Did**: `plugin.json` and the marketplace entry at 1.9.0; `init.md`'s Plan-stop entry reads "added in tce 1.9.0"; the Plan-stop sentence in `.claude/rules/tce/project-config.md`; TP-0045i, TP-0045k and TP-0049 set to Done. No tests added (manifests and prompt files).
+- **Issues**: concern: the epic TP-0049 is Done by the plan's decision while two of its own criteria still wait for the human — the tag and the scored eval run `after-TP-0049c` (both handed over in Manual Verification); this repository's profile keeps its 1.8.0 marker, so `work.sh preflight` warns until `/tce:init` restamps it (the plan's decision); built by a 1.8.0-text implementer, so a second, hash-recording commit follows
+- **Verification**: ✅ both manifests at 1.9.0, ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ `init.md` greps, ✅ three tickets Done, ✅ no envelope heading in the changed tce files, ✅ scripts, `list.md`, tmt, tle and tsf unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`
+- **Fix rounds**: 0/3
 
 ---
 

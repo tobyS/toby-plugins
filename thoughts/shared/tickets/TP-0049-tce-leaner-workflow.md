@@ -1,9 +1,9 @@
 # TP-0049: tce — a leaner workflow, measured against a plain prompt (epic)
 
-**Status:** Open
+**Status:** Done
 **Estimated Complexity:** Extra Large
 **Created:** 2026-11-13
-**Updated:** 2026-11-13
+**Updated:** 2026-11-23
 
 **Epic.** The work is carried by three sub-tickets, in this order; this ticket
 holds the whole-chain outcome and is done when all three are:
