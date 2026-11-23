@@ -242,12 +242,12 @@ from the repository root.
 
 #### Manual Verification:
 
-- [ ] Reading `plugins/tce/commands/commit.md`: no step runs tests, typecheck or lint; the staged-files review, the TODO item, the ticket state, the branch check and the message format are intact
-- [ ] Reading `plugins/tce/agents/implementer.md`: per phase it asks for the tests meaningful to the phase plus typecheck and lint or format, and for one commit per phase; `git diff d98cab4 -- plugins/tce/agents/implementer.md` shows the log block's seven field names in the same order
-- [ ] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md` and `project-config.md`: both rules files changed in the same commit as the files they describe
-- [ ] Scratch run A: `stage.sh` reports `3/3`, the plan holds three log blocks, and `git log --stat` shows exactly one commit per phase that changes a file outside `thoughts/`
-- [ ] Scratch run A's stream: fewer `tce:implementer` dispatches than phases, or a return whose summary says "Handing over" with a reason
-- [ ] Scratch run B: the first `tce:implementer` dispatch of the new session carries `phase: 2`, and phase 1's files are not changed again
+- [x] Reading `plugins/tce/commands/commit.md`: no step runs tests, typecheck or lint; the staged-files review, the TODO item, the ticket state, the branch check and the message format are intact — verified by agent, see ## Verification
+- [x] Reading `plugins/tce/agents/implementer.md`: per phase it asks for the tests meaningful to the phase plus typecheck and lint or format, and for one commit per phase; `git diff d98cab4 -- plugins/tce/agents/implementer.md` shows the log block's seven field names in the same order — verified by agent, see ## Verification
+- [x] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md` and `project-config.md`: both rules files changed in the same commit as the files they describe — verified by agent, see ## Verification
+- [x] Scratch run A: `stage.sh` reports `3/3`, the plan holds three log blocks, and `git log --stat` shows exactly one commit per phase that changes a file outside `thoughts/` — verified by agent, see ## Verification
+- [x] Scratch run A's stream: fewer `tce:implementer` dispatches than phases, or a return whose summary says "Handing over" with a reason — verified by agent, see ## Verification
+- [x] Scratch run B: the first `tce:implementer` dispatch of the new session carries `phase: 2`, and phase 1's files are not changed again — verified by agent, see ## Verification
 
 ### Implementation log
 
@@ -385,12 +385,12 @@ fixture run below, with the validate commands and the greps.
 
 #### Manual Verification:
 
-- [ ] Scratch run S1: the stream shows no `tce:researcher`, `tce:planner` or `tce:plan-challenger` dispatch; a plan of at most two phases exists with a log block per phase, a verification section and a Closeout; a dossier exists under `thoughts/shared/dossiers/`; `stage.sh TP-0001` reports `n/n` with `source:   log`; a headless `/tce:list include closed` in that project lists TP-0001 with `✓` for Intent, Plan and Implementation and `–` for Research (the argument is needed because the closeout sets the ticket to Done and `/tce:list` without one hides terminal statuses; in `-p` output the table may print as one card per ticket)
-- [ ] Scratch run S1: the `tce:verifier` dispatches (verify and dossier) and the `tce:presenter` dispatch carry `research: none` and return `done` or `done with concerns`
-- [ ] Scratch run S2: the first dispatch after the intent is written is `tce:implementer` with `mode: direct`, no `tce:researcher` is dispatched, and `grep -n '/tce:work <intent path>' plugins/tce/commands/quickfix.md` shows the resume line unchanged from `d98cab4`
-- [ ] Scratch run N: the implementer returns `artifact: none` with "Not small", `git status` and `ls thoughts/shared/plans` show it wrote nothing, a `tce:researcher` dispatch follows in the same run, and — once a research document is committed — a new run's first dispatch is `tce:planner`
-- [ ] Reading the five lane commands against the table in `work-dispatch.md`: every row number a lane names matches the row it means
-- [ ] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md`: the rules file changed in the same commit as the loop, the lanes, `agent-returns.md` and the agents
+- [x] Scratch run S1: the stream shows no `tce:researcher`, `tce:planner` or `tce:plan-challenger` dispatch; a plan of at most two phases exists with a log block per phase, a verification section and a Closeout; a dossier exists under `thoughts/shared/dossiers/`; `stage.sh TP-0001` reports `n/n` with `source:   log`; a headless `/tce:list include closed` in that project lists TP-0001 with `✓` for Intent, Plan and Implementation and `–` for Research (the argument is needed because the closeout sets the ticket to Done and `/tce:list` without one hides terminal statuses; in `-p` output the table may print as one card per ticket) — verified by agent, see ## Verification
+- [x] Scratch run S1: the `tce:verifier` dispatches (verify and dossier) and the `tce:presenter` dispatch carry `research: none` and return `done` or `done with concerns` — verified by agent, see ## Verification
+- [x] Scratch run S2: the first dispatch after the intent is written is `tce:implementer` with `mode: direct`, no `tce:researcher` is dispatched, and `grep -n '/tce:work <intent path>' plugins/tce/commands/quickfix.md` shows the resume line unchanged from `d98cab4` — verified by agent, see ## Verification
+- [x] Scratch run N: the implementer returns `artifact: none` with "Not small", `git status` and `ls thoughts/shared/plans` show it wrote nothing, a `tce:researcher` dispatch follows in the same run, and — once a research document is committed — a new run's first dispatch is `tce:planner` — verified by agent, see ## Verification
+- [x] Reading the five lane commands against the table in `work-dispatch.md`: every row number a lane names matches the row it means — verified by agent, see ## Verification
+- [x] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md`: the rules file changed in the same commit as the loop, the lanes, `agent-returns.md` and the agents — verified by agent, see ## Verification
 
 ### Implementation log
 
@@ -466,8 +466,8 @@ fixture comparison below.
 
 #### Manual Verification:
 
-- [ ] Scratch run C: the dossier written by the new session lists the hand-seeded research concern in its Concerns section, although that session's `tce:verifier` dossier dispatch carried `concerns: none`
-- [ ] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md`: every file of the new Concerns span changed in that one commit
+- [x] Scratch run C: the dossier written by the new session lists the hand-seeded research concern in its Concerns section, although that session's `tce:verifier` dossier dispatch carried `concerns: none` — verified by agent, see ## Verification
+- [x] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md`: every file of the new Concerns span changed in that one commit — verified by agent, see ## Verification
 
 ### Implementation log
 
@@ -554,7 +554,7 @@ dispatches.
 
 #### Manual Verification:
 
-- [ ] Reading `.claude/rules/tce/step-loop.md` and the README note: the policy says no agent is pinned and why, names the locators' `haiku`, and gives the precedence and the override with the Claude Code version and date they were observed on; `git show --stat` of the phase commit shows the rules file and the README together
+- [x] Reading `.claude/rules/tce/step-loop.md` and the README note: the policy says no agent is pinned and why, names the locators' `haiku`, and gives the precedence and the override with the Claude Code version and date they were observed on; `git show --stat` of the phase commit shows the rules file and the README together — verified by agent, see ## Verification
 
 ### Implementation log
 
@@ -616,8 +616,8 @@ eval suite's two model-free checks, whose fixture reads the new version.
 
 #### Manual Verification:
 
-- [ ] With the bump committed, `claude plugin tag --dry-run ./plugins/tce` exits 0 and names `tce--v1.9.0`
-- [ ] Reading `plugins/tce/commands/init.md`'s Idempotency list against `git diff tce--v1.8.0 -- plugins/tce/templates`: every project-config change since 1.8.0 (the Plan-stop sub-field) has its entry, and `git show --stat` of the phase commit shows `.claude/rules/tce/project-config.md` with `init.md`
+- [x] With the bump committed, `claude plugin tag --dry-run ./plugins/tce` exits 0 and names `tce--v1.9.0` — verified by agent, see ## Verification
+- [x] Reading `plugins/tce/commands/init.md`'s Idempotency list against `git diff tce--v1.8.0 -- plugins/tce/templates`: every project-config change since 1.8.0 (the Plan-stop sub-field) has its entry, and `git show --stat` of the phase commit shows `.claude/rules/tce/project-config.md` with `init.md` — verified by agent, see ## Verification
 - [ ] For the human (the intent's release criterion; the tag is created outside the sandbox): run `git tag -s tce--v1.9.0 <the last commit that changes plugins/tce or .claude-plugin> -m "tce 1.9.0"` — or `claude plugin tag ./plugins/tce` if that commit is HEAD. Pass: `git tag --list 'tce--v*'` shows `tce--v1.9.0` and `git tag -v tce--v1.9.0` verifies the signature
 - [ ] For the human (the intent's eval criterion; the scored run is refused inside the sandbox): run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049c`. Pass: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` holds a table between the `run:after-TP-0049c` markers beside `baseline` and `after-TP-0049b`, and a case that scores lower than before has a line explaining it. The score gates nothing
 
@@ -641,3 +641,103 @@ eval suite's two model-free checks, whose fixture reads the new version.
 - Related research: `thoughts/shared/research/2026-11-23-TP-0049c-tce-build-and-direct-path.md`
 - Source discussion: `thoughts/shared/discussions/2026-11-13-tce-review-against-anthropic-practice.md` (decisions 6 to 11)
 - Similar implementation: `thoughts/shared/plans/2026-11-18-TP-0049b-intent-and-planning.md` (the last change to the loop's spans, and the scratch-run method)
+
+## Verification
+
+Baseline: `d99f7b63f86eaf5b02da831eec7c9365c936ea97` (recorded) · suites: ✅ claude plugin validate (marketplace, tce, tmt, tle, tsf), ✅ evals/selftest.sh, ✅ evals/run.sh check
+
+Criteria: ticket — none (no acceptance-criteria section); intent 1-17; plan Phase 1 18-34, Phase 2 35-53, Phase 3 54-65, Phase 4 66-76, Phase 5 77-88. `d98cab4`, the commit the plan's commands name, is an ancestor of the baseline, and no file outside `thoughts/` differs between the two. The scratch runs were headless `claude -p` runs on Claude Code 2.1.330 (session model `claude-opus-5-5`) with `--plugin-dir plugins/tce --setting-sources project` and a `--settings` file of allow rules, in projects built by `evals/fixtures/scaffold.sh typo-fix` under `/tmp/tp0049c-scratch/<case>` (not under `$TMPDIR`, which lies below `~/.claude` and would put the user's `CLAUDE.md` in a parent directory); each run's init event shows `tce@inline`. A run was started detached from the shell call and watched with foreground calls, because a run outlives a 10-minute call; runs A, B, S2 and N were ended by the watcher at the dispatch named below. Dispatches and returns were read from each run's stream (`.git/tce/run-*.jsonl`). Not covered: an interactive session, Branch per ticket, Pull request delivery, a fix round, and a hand-over (no run reached the counts that trigger one). Seen besides: every headless run logged the SessionStart hook error phase 4's log names; one run stalled on an API request and one verifier dispatch outlived the shell call that then still bounded it — both were repeated.
+
+- 1. `commit.md` has no step that runs tests, typecheck or lint; its other steps are intact — met — `plugins/tce/commands/commit.md:21`, items a) to d) at `:34`, `:39`, `:42`, `:49`, message format `:67`
+- 2. `implementer.md` asks per phase for the meaningful tests plus typecheck and lint or format, and one commit per phase — met — `plugins/tce/agents/implementer.md:189-195`, `:240`
+- 3. Three-phase scratch run: `stage.sh` 3/3, three log blocks, one commit per phase that changes source — met — ran scratch run A (`/tce:implement <intent path>` from position row 8): `stage.sh` printed `progress: 3/3`, `source:   log`; the plan holds three log blocks; `git log --stat` shows `0e35009` (`greet.sh`), `35c7196` (`README.md`), `090b3e6` (`CHANGELOG.md`), each with the plan, and no other commit
+- 4. The loop continues an implementer across phases — met — run A's stream: one `tce:implementer` dispatch (`phase: 1`, `phases: 3`) returned "Phases 1-3 of 3 complete — 3 commits", and the next dispatch was `tce:verifier`
+- 5. A run interrupted between two phases resumes at the next unlogged phase in a new session — met — ran scratch run B (phase 1 built, logged and committed by hand; `stage.sh` `1/3`): the new session's first dispatch carried `phase: 2`, its return said "Phases 2-3 of 3 complete — 2 commits"
+- 6. Small-intent scratch run: no researcher, planner or challenger; a plan of at most two phases with log, `## Verification` and Closeout; a dossier; `stage.sh` and `/tce:list` report the ticket — met — ran scratch run S1 (`/tce:work TP-0001`), see 48
+- 7. A Small intent that needs more than two phases: nothing written, the researcher dispatched in the same run, a re-run on the full path — met — ran scratch run N, see 51
+- 8. `/tce:quickfix` takes the direct path; its resume line still names `/tce:work <intent path>` — met — ran scratch run S2, see 50; `plugins/tce/commands/quickfix.md:100`, `:105`
+- 9. The verifier and the presenter complete with `research: none` — met — run S1, see 49
+- 10. `scripts/stage.sh`, `commands/list.md` and the implementation log's format are unchanged — for you to check — ran `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md`: nothing; the log block's seven field names and their order are the same at `d98cab4` and at head (`plugins/tce/agents/implementer.md:218-224`), and `stage.sh` read the logs of runs A, B and S1. The gate returned "not met": the value of the `**Commit**` line changed from "`abc1234` <subject>" to the subject alone (`:220`) — the plan's decision "The log's Commit line holds the phase commit's subject, without a hash"
+- 11. Every agent with a model or effort setting is proven on a real dispatch; `CLAUDE.md` states the policy — met — ran five dispatches under `--model opus`, see 72 and 73 (the two locators are the only agents with a setting other than `inherit`); `.claude/rules/tce/step-loop.md:308-337`
+- 12. A concern returned before a session break appears in the dossier written after the resume — met — ran scratch run C, see 64
+- 13. The touched files carry no `## CRITICAL`, `## What NOT to Do` or `## REMEMBER` section — met — ran the grep over the 27 files outside `thoughts/` changed since the baseline: nothing
+- 14. Every rule whose span the ticket changes is updated in the same commit — met — `git show --stat` per phase commit: `bc0d57d` carries `step-loop.md` and `project-config.md`, `f53a314` `step-loop.md`, `94cbe52` `step-loop.md` and `CLAUDE.md`, `4f5b623` `step-loop.md`, `31808dc` `project-config.md`, each with the files of the span it changed (31, 53, 65, 76, 86)
+- 15. The eval suite has been re-run and recorded beside the baseline and the run after TP-0049b — for you to check — `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` has the markers `run:baseline-no-git`, `run:baseline` and `run:after-TP-0049b` (`:77`, `:93`, `:109`) and none for `after-TP-0049c`
+- 16. Release: one bump in both manifests, the Idempotency list covers the epic's config additions, the tag dry run passes, the tag command is handed over — met — `plugins/tce/.claude-plugin/plugin.json:3`, `.claude-plugin/marketplace.json:15`; `plugins/tce/commands/init.md:820-825` (86); ran `claude plugin tag --dry-run ./plugins/tce`: exit 0, `Tag:     tce--v1.9.0`; the command is in "For you to check" (87)
+- 17. Both validate commands pass — met — ran both: "Validation passed", exit 0
+- 18. `claude plugin validate .` passes — met — ran it: exit 0
+- 19. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 20. `grep -c '^### [a-h][)]'` on `commit.md` prints 4, `Run the project's` nothing — met — ran both: `4`, nothing
+- 21. No `pre-commit checks` in `commit.md` and the README — met — ran the grep: nothing
+- 22. No envelope heading in `implementer.md` — met — ran the grep: nothing
+- 23. No `do not re-read source files`, `commit the plan once`, `once per phase` in `implementer.md` — met — ran the grep: nothing
+- 24. No `agent per phase`, `phase per dispatch` in `implement.md` and the README — met — ran the grep: nothing
+- 25. No `one implementer dispatch` in the plan template, no `item h)` in `project-config.md` — met — ran both greps: nothing
+- 26. `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md` prints nothing — met — ran it: nothing
+- 27. `bash evals/selftest.sh` and `evals/run.sh check` exit 0 — met — ran both: "selftest: passed", "check: ok (5 cases, 19 graders per suite)", exit 0
+- 28. Both rules files below 40000 characters — met — ran `wc -m`: 31401 and 15982
+- 29. Reading `commit.md`: no step runs checks; staged-files review, TODO item, ticket state, branch check and message format intact (MANUAL) — met — read the file at head: `plugins/tce/commands/commit.md:21-28`, `:34-65`, `:67-90`; in runs A, B, S1 and S2 every phase commit landed through `tce:commit`
+- 30. Reading `implementer.md`: meaningful tests plus typecheck and lint or format per phase, one commit per phase; the log block's seven field names in the same order (MANUAL) — met — read the file at head: `plugins/tce/agents/implementer.md:189-202`, `:240-246`; ran `git show d98cab4:plugins/tce/agents/implementer.md` against head: Status, Base commit, Commit, Did, Issues, Verification, Fix rounds in both (`:218-224`)
+- 31. Phase 1's commit against both rules files (MANUAL) — met — ran `git show --stat bc0d57d`: `step-loop.md` and `project-config.md` with `implementer.md`, `commit.md`, `work-loop.md`, `work-dispatch.md`, `implement.md`, the README, the plan template and `planner.md`
+- 32. Scratch run A: `3/3`, three log blocks, exactly one commit per phase that changes a file outside `thoughts/` (MANUAL) — met — see 3
+- 33. Scratch run A's stream: fewer `tce:implementer` dispatches than phases, or a "Handing over" return (MANUAL) — met — one dispatch for three phases, see 4
+- 34. Scratch run B: the first `tce:implementer` dispatch carries `phase: 2`, phase 1's files are not changed again (MANUAL) — met — the payload carried `phase: 2`, `phases: 3` and no `base-commit:`; the two new commits (`23d13ca`, `2b8712c`) change `README.md` and `CHANGELOG.md`, not `greet.sh`
+- 35. `claude plugin validate .` passes — met — ran it: exit 0
+- 36. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 37. `stage.sh` on a plan whose first phase's log holds only the base commit prints `0/2` and `source:   log` — met — ran it on the fixture: `progress: 0/2`, `source:   log`
+- 38. `grep -c '^[|] 1[01] [|]'` on `work-dispatch.md` prints 2 — met — ran it: `2` (`plugins/tce/references/work-dispatch.md:80-81`)
+- 39. `mode: direct` in `implementer.md`, `work-loop.md`, `work-dispatch.md` — met — ran it: 9, 2 and 4 lines
+- 40. `research: none` in `implementer.md`, `verifier.md`, `presenter.md`, `work-dispatch.md` — met — ran it: 5, 4, 2 and 4 lines
+- 41. `Not small` in `implementer.md`, `work-loop.md`, `agent-returns.md` — met — ran it: 2 lines each
+- 42. `grep -c '/tce:work <intent path>'` on `quickfix.md` prints 2 or more — met — ran it: `2`
+- 43. No `TP-0049c acts on it` in `step-loop.md` — met — ran the grep: nothing
+- 44. No envelope heading in `verifier.md`, `implementer.md`, `presenter.md`, `quickfix.md`, `intent.md` — met — ran the grep: nothing
+- 45. `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md` prints nothing — met — ran it: nothing
+- 46. `bash evals/selftest.sh` and `evals/run.sh check` exit 0 — met — ran both: exit 0
+- 47. `step-loop.md` below 40000 characters — met — ran `wc -m`: 31401
+- 48. Scratch run S1: no researcher, planner or challenger; a plan of at most two phases with log, verification and Closeout; a dossier; `stage.sh` `n/n`, `source:   log`; `/tce:list include closed` lists TP-0001 (MANUAL) — met — ran `/tce:work TP-0001` on a ticket with a Small intent: the stream's dispatches were `tce:implementer` (`mode: direct`), `tce:verifier` twice, `tce:presenter`; the plan has one phase, its log block, `## Verification` (7/7) and the Closeout; `thoughts/shared/dossiers/2026-11-23-TP-0001-fix-greeting-typo.md` exists; `stage.sh TP-0001` printed `progress: 1/1`, `source:   log`; a headless `/tce:list include closed` printed the row `TP-0001 | … | Done | ✓ | – | ✓ | ✓ | Small` (Intent, Research, Plan, Implementation)
+- 49. Scratch run S1: the verifier dispatches and the presenter dispatch carry `research: none` and return `done` (MANUAL) — met — all three payloads carried `research: none`; the returns were `done` with `step: verify`, `step: dossier` and `step: present`
+- 50. Scratch run S2: the first dispatch after the intent is `tce:implementer` with `mode: direct`, no researcher; the resume line unchanged (MANUAL) — met — ran `/tce:quickfix Fix the typo in the greeting …`: after `tce:intent` and the intent's commit the first dispatch was `tce:implementer` with `research: none`, `mode: direct` and a `base-commit:`; it committed the plan alone, then one phase; the next dispatch was `tce:verifier` (run ended there); the two resume lines read the same at `d98cab4` (`:89`, `:94`) and at head (`plugins/tce/commands/quickfix.md:100`, `:105`)
+- 51. Scratch run N: "Not small" with `artifact: none`, nothing written, a researcher dispatch in the same run, and a new run starting with the planner once research is committed (MANUAL) — met — ran `/tce:work <intent path>` on a Small intent of three dependent steps: the implementer returned `artifact: none`, "Not small: needs three phases (the migration, the reader, the removal) …  Nothing written."; `git status --porcelain` and `ls thoughts/shared/plans` printed nothing when the next dispatch, `tce:researcher`, appeared in the same run; after a research document was committed by hand, a new run's first dispatch was `tce:planner` with `mode: write`
+- 52. The five lanes' row numbers match the table in `work-dispatch.md` (MANUAL) — met — read the lanes against `plugins/tce/references/work-dispatch.md:69-81`: `research.md:38-49` (start 11 and 10), `plan.md:40-54` (start 9 and 8; otherwise 11, 10, 7 to 3, 2, 1), `implement.md:46-63` (start 10, 8 to 3; otherwise 9 and 11, 2, 1), `work.md:42-48`, `quickfix.md:72-86` (row 10); runs S1, S2 and N started at row 10, runs A and B at rows 8 and 7
+- 53. Phase 2's commit against `step-loop.md` (MANUAL) — met — ran `git show --stat f53a314`: `step-loop.md` with `work-loop.md`, `work-dispatch.md`, the five lane commands, `agent-returns.md`, `implementer.md`, `verifier.md` and `presenter.md`
+- 54. `claude plugin validate .` passes — met — ran it: exit 0
+- 55. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 56. Two plans that differ only in a Concerns section give byte-identical `stage.sh` records — met — ran `stage.sh` on both fixtures: `diff` printed nothing (`progress: 1/2`, `source:   log` in both)
+- 57. `Concerns` in the research and plan templates, `researcher.md`, `planner.md`, `verifier.md` — met — ran it: 2, 3, 3, 2 and 2 lines
+- 58. `concern:` in `implementer.md` and `verifier.md` — met — ran it: 4 lines and 1 line
+- 59. The dossier template's diff has no `Criteria met [n]` line — met — ran it: `0`
+- 60. No `five spans` in `CLAUDE.md`, no `Five same-commit spans` in `step-loop.md` — met — ran both greps: nothing (`CLAUDE.md:44`, `.claude/rules/tce/step-loop.md:339` say six)
+- 61. Scripts, `list.md` and the compliance checker unchanged since `d98cab4` — met — ran the `git diff --stat`: nothing
+- 62. `bash evals/selftest.sh` and `evals/run.sh check` exit 0 — met — ran both: exit 0
+- 63. `step-loop.md` below 40000 characters — met — ran `wc -m`: 31401
+- 64. Scratch run C: the dossier of the new session lists the hand-seeded research concern although the dossier dispatch carried `concerns: none` (MANUAL) — met — in run A's project, with three phases logged, a line was added under `## Concerns` in the research document and committed; one session verified and was ended; the next session's first dispatch was `tce:verifier` with `mode: dossier` and `concerns: none`, and the dossier it wrote lists under `## Concerns`: "Two web sources on changelog conventions were blocked by the sandbox …"; the presenter counted "1 concern"
+- 65. Phase 3's commit: every file of the Concerns span in one commit (MANUAL) — met — ran `git show --stat 94cbe52`: `step-loop.md` and `CLAUDE.md` with `agent-returns.md`, `researcher.md`, the research template, `planner.md`, the plan template, `implementer.md`, `verifier.md`, the dossier template, `work-loop.md` and `work-dispatch.md`
+- 66. `claude plugin validate .` passes — met — ran it: exit 0
+- 67. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 68. No `model:` or `effort:` line added or removed under `plugins/tce/agents` — met — ran the `git diff … | grep`: nothing
+- 69. No `effort:` line; eleven `model: inherit` files; `model: haiku` in the two locators — met — ran the three greps: nothing, 11, `codebase-locator.md` and `thoughts-locator.md`
+- 70. No `model:` in a tce command — met — ran the grep: nothing
+- 71. No `All six agents` in `step-loop.md`; `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` in `step-loop.md` and the README — met — ran both: nothing; 2 lines and 1 line (`plugins/tce/README.md:460`)
+- 72. Under `--model opus` both locators resolve to a `haiku` model, `codebase-analyzer` to the session's model — met — ran three one-line headless dispatches (Claude Code 2.1.330, session `claude-opus-5-5`); `message.model` in each sub-agent's transcript: `tce:codebase-locator` and `tce:thoughts-locator` `claude-haiku-5-5`, `tce:codebase-analyzer` `claude-opus-5-5`
+- 73. `CLAUDE_CODE_SUBAGENT_MODEL=haiku` alone leaves `codebase-analyzer` on the session's model; with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` it runs on `haiku` — met — ran both dispatches: `claude-opus-5-5` with the variable alone, `claude-haiku-5-5` with the force flag added
+- 74. tle, tsf, tmt, `tle.md`, scripts and `list.md` unchanged since `d98cab4` — met — ran the `git diff --stat`: nothing
+- 75. `step-loop.md` below 40000 characters — met — ran `wc -m`: 31401
+- 76. Reading the policy in `step-loop.md` and the README note; the phase commit shows both (MANUAL) — met — read both at head: `.claude/rules/tce/step-loop.md:308-337` (no pin and why, the locators' `haiku`, the precedence since 2.1.251 and the override since 2.1.257, read and observed on 2026-11-23 on 2.1.330), `plugins/tce/README.md:455-464`; ran `git show --stat 4f5b623`: both files; the observations it records were reproduced (72, 73)
+- 77. `"version": "1.9.0"` prints two lines — met — ran it: `.claude-plugin/marketplace.json:15`, `plugins/tce/.claude-plugin/plugin.json:3`
+- 78. `claude plugin validate .` passes — met — ran it: exit 0
+- 79. validate for tce, tmt, tle, tsf passes — met — ran all four: exit 0
+- 80. No `after tce 1.8.0` in `init.md`; `tce 1.9.0` once or more — met — ran both: nothing, `1`
+- 81. TP-0045i, TP-0045k and TP-0049 are `Done` — met — ran the grep: all three files listed
+- 82. No envelope heading in any tce file changed since `d98cab4` — met — ran it: nothing
+- 83. Scripts, `list.md`, tmt, tle and tsf unchanged since `d98cab4` — met — ran the `git diff --stat`: nothing
+- 84. `bash evals/selftest.sh` and `evals/run.sh check` exit 0 — met — ran both: exit 0
+- 85. `claude plugin tag --dry-run ./plugins/tce` exits 0 and names `tce--v1.9.0` (MANUAL) — met — ran it: exit 0, "Dry run — would create tag tce--v1.9.0 at HEAD"
+- 86. `init.md`'s Idempotency list against the template diff since 1.8.0; the phase commit shows `project-config.md` with `init.md` (MANUAL) — met — ran `git diff tce--v1.8.0 -- plugins/tce/templates`: only `profile.md` — the `Plan stop` sub-field, the `Plan shows` and `Sample` values and two reworded sentences; `plugins/tce/commands/init.md:820-825` adds the line and offers the two values; ran `git show --stat 31808dc`: both files
+- 87. The human creates and verifies the signed tag `tce--v1.9.0` (MANUAL) — for you to check — `git tag --list 'tce--v*'` ends at `tce--v1.8.0`; signing needs the personal key outside the sandbox
+- 88. The human runs the scored eval run `after-TP-0049c` (MANUAL) — for you to check — see 15; the scored run grants Bash, which the sandbox refuses, and writes the results document
+
+For you to check:
+- 87. Create the release tag — run `cd /Users/toby/code/work/toby-plugins && git tag -s tce--v1.9.0 31808dc -m "tce 1.9.0"` (`31808dc` is the last commit that changes `plugins/tce` or `.claude-plugin`; HEAD is a later docs commit, so `claude plugin tag` cannot be used); pass looks like `git tag --list 'tce--v*'` showing `tce--v1.9.0` and `git tag -v tce--v1.9.0` verifying the signature. It needs your signing key, which the sandbox denies. If a fix round changes a plugin file after this, the commit to tag changes with it.
+- 15, 88. Run the scored eval run — run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049c` in a terminal outside the sandbox; pass looks like a table between `run:after-TP-0049c` markers in `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md`, beside `baseline` and `after-TP-0049b`, with a line explaining any case that scores lower. The score gates nothing. The run grants Bash, which the sandbox refuses, and takes about an hour.
+- 10. Confirm that the log's `**Commit**` line may hold the subject without the hash — nothing to run: `stage.sh` and `list.md` are unchanged and the log's seven fields and their order are the same, but the gate reads the changed value of that one line as a change of the log's format, which the intent's criterion rules out. Pass looks like you accepting the plan's decision ("The log's Commit line holds the phase commit's subject, without a hash"); otherwise the hash needs its second commit again, which the intent's "one commit per phase" removes. It is a decision between two of the intent's own lines.
