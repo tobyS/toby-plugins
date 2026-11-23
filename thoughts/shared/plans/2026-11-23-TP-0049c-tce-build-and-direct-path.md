@@ -253,7 +253,7 @@ from the repository root.
 
 - **Status**: ✅ Complete
 - **Base commit**: `d99f7b63f86eaf5b02da831eec7c9365c936ea97`
-- **Commit**: `pending` feat(TP-0049c): let one implementer carry a plan through its phases
+- **Commit**: `bc0d57d` feat(TP-0049c): let one implementer carry a plan through its phases
 - **Did**: `implementer.md` rewritten in plain style (continues through phases, hand-over rule, per-phase checks, one commit, interrupted dispatch); `commit.md` without check items (a to d); Step 7, payload, `implement.md`, README, plan template, planner, both rules files. No tests added (prompt files).
 - **Issues**: step 0 also covers an unfinished phase's uncommitted files (finish the phase, then its checks and commit) — the plan named only the commit; built by a 1.8.0-text implementer, so this phase has a second, hash-recording commit
 - **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ 8 grep criteria, ✅ scripts and `list.md` unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`, ✅ rules files 24847 / 15923 chars
