@@ -9,7 +9,10 @@ Changes to this file are command-contract changes under the CLAUDE.md rule
 "tce: the step commands are orchestrators" (the return-shape span): a change to the
 status vocabulary, the block's fence name, a field, the field order or the
 retry note updates this file, the six agents' `## Return` sections, work-loop.md
-and work-dispatch.md in the same commit.
+and work-dispatch.md in the same commit. Where an agent writes a concern on
+disk is the same rule's concerns span: this file, the researcher and the
+research template, the planner and the plan template, implementer.md,
+verifier.md, dossier-template.md, work-loop.md and work-dispatch.md.
 
 Contents:
 1. The status vocabulary
@@ -32,7 +35,10 @@ Every return carries exactly one of four statuses:
   neither `blocked` nor a decision for the human.
 - **`done with concerns`** — the step finished, but something the human should
   know about remains. The concerns travel to the dossier; they do **not**
-  interrupt the run.
+  interrupt the run. Each concern is also written into the agent's own
+  artifact (see `concerns:` below): the return lives in the orchestrator's
+  conversation, which a session break ends, and the dossier is written from
+  what is on disk.
 - **`needs decision`** — the step needs the human: a question that an answer
   or a push-back opened for the planner, the challenger's or verifier's
   failures, or an exhausted fix loop (with the evidence of the last round).
@@ -75,7 +81,18 @@ concerns: none
 - **`summary:`** — at most 3 lines; continuation lines are indented two spaces.
   Counted facts, never confidence numbers.
 - **`concerns:`** — `none`, or one `- ` bullet per concern on the following
-  lines, indented two spaces.
+  lines, indented two spaces. An agent that writes an artifact also writes
+  each concern into it, in the same words, before its commit:
+  - the **researcher** — one line under `## Concerns` in the research
+    document;
+  - the **planner** — one line under `## Concerns` in the plan;
+  - the **implementer** — an entry that starts `concern:` in the `**Issues**`
+    line of the phase's log;
+  - the **verifier** — its concerns are the "For you to check:" bullets of
+    the plan's `## Verification`, which it writes anyway.
+
+  The verifier's dossier collects them from there. The challenger and the
+  presenter write no file, so their concerns stay in the run.
 - **`blocked-on:`** — only with `status: blocked`: what is in the way and the
   exact command, file or decision the human needs. Leave the field out
   otherwise.

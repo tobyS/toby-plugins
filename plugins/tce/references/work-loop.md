@@ -218,6 +218,10 @@ mode. **Every return** is read for its `tce-return` block:
 - `blocked`, or `needs decision` outside planning → render it per
   `work-dispatch.md` and stop.
 - `done with concerns` → keep the concerns for the dossier and continue.
+  Yours is the second copy: the agent also wrote each concern into its own
+  artifact (`agent-returns.md` says where), so a run resumed in a new
+  session, which has lost your copy, loses no concern. Only the
+  plan-challenger's and the presenter's concerns exist in the run alone.
 
 ## Step 5 — Research
 
@@ -375,9 +379,12 @@ For a plan that exists (rows 7 and 8):
 
 ## Step 9 — Dossier
 
-Dispatch `tce:verifier` with `mode: dossier` and the run's concerns —
-`research: none` for a plan built directly. Its artifact check covers the
-dossier.
+Dispatch `tce:verifier` with `mode: dossier` and the concerns the returns of
+this session carried — `concerns: none` when there were none, as in a run
+resumed after a session break — and `research: none` for a plan built
+directly. The verifier collects the concerns from the documents and adds
+yours where they are not among them, so the dossier lists the earlier ones
+either way. Its artifact check covers the dossier.
 
 ## Step 10 — Delivery
 

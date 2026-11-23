@@ -41,7 +41,7 @@ before you plan the change — its rules arrive with it.
 | File | Loads for | Holds |
 |------|-----------|-------|
 | `.claude/rules/tce/overview.md` | `plugins/tce/`, `evals/` | tce's layout, its invocation classification, testing (real-run checks, the eval suite) |
-| `.claude/rules/tce/step-loop.md` | `plugins/tce/` | the plan-compliance gate, the intent, the step commands as orchestrators and their five spans, the re-read rule, the sufficiency test's two copies |
+| `.claude/rules/tce/step-loop.md` | `plugins/tce/` | the plan-compliance gate, the intent, the step commands as orchestrators and their six spans, the re-read rule, the sufficiency test's two copies |
 | `.claude/rules/tce/project-config.md` | `plugins/tce/` | the `/tce:init` nudge, the branch convention, the agreed profile sections and standing rules, refresh-tracks-init, `/tce:list` |
 | `.claude/rules/tce-tmt.md` | `plugins/tce/`, `plugins/tmt/` | what the two share: per-project config versus `userConfig`, migrations and version markers |
 | `.claude/rules/tmt.md` | `plugins/tmt/` | tmt's layout |

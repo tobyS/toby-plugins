@@ -10,6 +10,10 @@ Changes to this file are command-contract changes under the CLAUDE.md rule
 "tce: the step commands are orchestrators": the counted-facts line is read by
 work-loop.md's closeout summary, so a change to it or to the filename updates
 this file, plugins/tce/agents/verifier.md and work-loop.md in the same commit.
+The `## Concerns` section is collected from disk and belongs to the same
+rule's concerns span: agent-returns.md (where each agent writes a concern),
+the researcher and the research template, the planner and the plan template,
+implementer.md, verifier.md, work-loop.md, work-dispatch.md and this file.
 
 Contents:
 1. What the dossier is for
@@ -74,8 +78,11 @@ worked around. Three to six sentences. No step list, no transcript.]
 
 ## Concerns
 
-- [A concern an agent returned with `done with concerns`, one line, with where
-  it applies.]
+- [A concern an agent raised during the run, one line, with where it applies.
+  Collected from the documents: the `## Concerns` sections of the research
+  document and of the plan, the phase logs' `**Issues**` entries marked
+  `concern:` or left unresolved, and the bullets the dispatch carried that
+  are in none of those. Each once.]
 
 ## Artifacts
 
@@ -132,5 +139,10 @@ Every number in the counted-facts line is counted from disk, never estimated:
   attempt is under "For you to check" with the reason.
 - **"Decided for you" is copied, not composed**: the plan's
   `*(decided for you)*` lines, without the marker.
+- **"Concerns" is collected from disk**, as the skeleton says, so that a
+  concern raised before a session break is still listed: the bullets a
+  dispatch carries cover only the session it runs in. An item that
+  `## For you to check` lists is not repeated here, and the counted-facts
+  line does not count concerns.
 - Phrase the dossier for the `## Reader` section of `profile.md`, as the brief
   is.

@@ -453,21 +453,30 @@ a new session loses none (TP-0045i).
 No unit test applies to the prompt files; the phase's test is the `stage.sh`
 fixture comparison below.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] Test: two throwaway plans that differ only in a Concerns section after Decisions give byte-identical `stage.sh` records (`diff` prints nothing)
-- [ ] `grep -n 'Concerns' plugins/tce/references/research-document-template.md plugins/tce/references/plan-document-template.md plugins/tce/agents/researcher.md plugins/tce/agents/planner.md plugins/tce/agents/verifier.md` prints a line for each file
-- [ ] `grep -n 'concern:' plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md` prints a line for each file
-- [ ] `git diff d98cab4 -- plugins/tce/references/dossier-template.md | grep -c 'Criteria met \[n\]'` prints 0
-- [ ] `grep -n 'five spans' CLAUDE.md` and `grep -n 'Five same-commit spans' .claude/rules/tce/step-loop.md` print nothing
-- [ ] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/agents/plan-compliance-checker.md` prints nothing
-- [ ] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
-- [ ] `wc -m .claude/rules/tce/step-loop.md` shows it below 40000
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] Test: two throwaway plans that differ only in a Concerns section after Decisions give byte-identical `stage.sh` records (`diff` prints nothing)
+- [x] `grep -n 'Concerns' plugins/tce/references/research-document-template.md plugins/tce/references/plan-document-template.md plugins/tce/agents/researcher.md plugins/tce/agents/planner.md plugins/tce/agents/verifier.md` prints a line for each file
+- [x] `grep -n 'concern:' plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md` prints a line for each file
+- [x] `git diff d98cab4 -- plugins/tce/references/dossier-template.md | grep -c 'Criteria met \[n\]'` prints 0
+- [x] `grep -n 'five spans' CLAUDE.md` and `grep -n 'Five same-commit spans' .claude/rules/tce/step-loop.md` print nothing
+- [x] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md plugins/tce/agents/plan-compliance-checker.md` prints nothing
+- [x] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
+- [x] `wc -m .claude/rules/tce/step-loop.md` shows it below 40000
 
 #### Manual Verification:
 
 - [ ] Scratch run C: the dossier written by the new session lists the hand-seeded research concern in its Concerns section, although that session's `tce:verifier` dossier dispatch carried `concerns: none`
 - [ ] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md`: every file of the new Concerns span changed in that one commit
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: feat(TP-0049c): write every agent's concerns to disk
+- **Did**: `agent-returns.md` says where each agent writes a concern; a Concerns section in the research and plan templates, written by researcher and planner; implementer marks `concern:` in the Issues line; verifier's dossier mode collects from disk; dossier template, Step 4 and Step 9, the verifier's payload line; the sixth span in the rules file, root `CLAUDE.md`'s table row. No tests added (prompt files).
+- **Issues**: none
+- **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ `stage.sh` fixture (records byte-identical with and without Concerns), ✅ 4 grep criteria, ✅ scripts, `list.md` and the compliance checker unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`, ✅ rules file 29558 chars
+- **Fix rounds**: 0/3
 
 ---
 

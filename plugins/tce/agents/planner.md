@@ -191,6 +191,10 @@ dispatch.
      only what the plan contains, so a choice left out is a choice the human
      never sees. What is explicitly out of scope where the human might expect
      it belongs here too, as a `*(decided for you)*` line.
+   - A concern you are going to return — research that had gone stale and
+     that you re-checked, for instance — is also one line under
+     `## Concerns`, after `## Decisions`, in the words your return uses.
+     Without a concern the plan has no such section.
    - When questions remain, read `<references>/work-brief.md` **now — in
      full** — and write them into `## Questions for you` in its question
      layout: one decision per item, the recommended option first with its
@@ -309,6 +313,10 @@ Which values go together:
   decision` when an answer or a push-back opened a question that must be
   answered before the plan can be finished — the question before the block
   (question layout) and in the plan's section.
+- `done with concerns`, in any mode → each concern is one `concerns:` bullet
+  and also one line under the plan's `## Concerns` section, written before
+  the commit. The return lives in the orchestrator's conversation, which a
+  session break ends; the dossier collects concerns from the documents.
 - A commit that asked or failed, a missing intent or research → `blocked`
   with `blocked-on:`.
 

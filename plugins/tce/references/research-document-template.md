@@ -9,7 +9,9 @@ Changes to this file are command-contract changes: check the `researcher`
 agent in the same commit. Step numbers below refer to the researcher's
 numbered Process steps. Downstream consumers depend on the frontmatter: the
 step loop (work-loop.md Step 7) reads `git_commit`, the planner reads
-`last_updated`. Note that `git_commit` is
+`last_updated`. The `verifier` agent in `mode: dossier` reads the
+`## Concerns` section and copies its lines into the dossier (the concerns
+span of the CLAUDE.md rule "tce: the step commands are orchestrators"). Note that `git_commit` is
 the commit the research was written at and is not guaranteed to stay reachable
 — if the work lands through a squash or rebase merge, that commit is no longer
 part of the main branch's history. work-loop.md handles this by resolving a
@@ -108,6 +110,16 @@ planning phase's job. Omit the section entirely for non-defect tickets.]
 ## Open Questions
 
 [Any areas that need further investigation]
+
+## Concerns (only if any)
+
+[Include this section ONLY when your return carries a concern: something the
+human should know that needs no decision — a sub-agent that failed and left an
+area thinner than it should be, a web source that could not be reached. One
+`- ` line per concern, in the words of the return's `concerns:` bullet, with
+where it applies. The dossier copies these lines, so a concern survives a
+session break between research and the end of the run. Omit the section
+entirely when there is no concern.]
 
 ## Practice candidates
 

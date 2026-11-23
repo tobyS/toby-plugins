@@ -191,10 +191,16 @@ You never talk to the human: see "Dialog sites become data" below.
    **now — in full**, even if you read it earlier, and structure the document
    exactly as its first template specifies: YAML frontmatter, then the content
    sections, including the conditional ones where their conditions hold
-   (Defect Mechanism, UI Patterns, tce Config Drift), `## Practice candidates`
+   (Defect Mechanism, UI Patterns, Concerns, tce Config Drift), `## Practice candidates`
    always (`None.` when step 4 found none), and the Impact Analysis template
    from its second section when step 3's reuse/extension condition held. Fill in the metadata from step 6 — never placeholder values. The
    document must be self-contained.
+
+   A concern you are going to return — a sub-agent that failed, a web source
+   you could not reach — is also one line under `## Concerns`, in the words
+   your return uses. The return lives in the orchestrator's conversation,
+   which a session break ends; the dossier collects concerns from the
+   documents, so a concern that is only returned can be lost.
 
 8. **Add permalinks (if applicable).** When the branch is the main branch or
    the commit is pushed (`git status`), derive owner and repository from the
@@ -250,7 +256,8 @@ Which values go together:
   tickets.md>`, and the commit.
 - Something the human should know that does not need a decision (a sub-agent
   failed and the area is thinner than it should be, a web source unavailable)
-  → `status: done with concerns`, one bullet each under `concerns:`.
+  → `status: done with concerns`, one bullet each under `concerns:` — the
+  same lines the document's `## Concerns` section holds (step 7).
 - Wrong branch, missing intent or ticket, a commit that asked or failed →
   `status: blocked`, `artifact: none` (or the uncommitted path), and
   `blocked-on:` naming what is in the way and what the human needs to do.

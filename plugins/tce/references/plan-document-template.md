@@ -10,7 +10,9 @@ Changes to this file are command-contract changes: the fix-loop counter lines
 are part of the fix-loop span, and the `## Questions for you` heading and its
 item layout are part of the brief/question-layout span (CLAUDE.md, "tce: the
 step commands are orchestrators") — the step loop greps a plan for that
-heading to tell a draft with open questions from a settled plan. Downstream
+heading to tell a draft with open questions from a settled plan. The optional
+`## Concerns` section is part of the concerns span of the same rule: the
+`verifier` agent in `mode: dossier` copies its lines into the dossier. Downstream
 consumers depend on the template's structure: the `presenter` agent reads
 `## Overview`, `## Implementation Approach`, `## Decisions` and the questions
 section for the brief; the `implementer` agent executes the phases and their
@@ -27,11 +29,12 @@ Contents:
 1. The plan document template (all sections; phases with success criteria)
 2. What a phase names (changes, refactoring, precedent — no mandatory code)
 3. The questions section (only while questions are open)
-4. Success criteria guidelines (the two kinds + format example)
-5. Decisions guidelines (the `## Decisions` line shape and its two markers)
-6. Note on implementation-time additions (log blocks — not authored in plans)
-7. Structuring patterns (one phase by default; when another is warranted)
-8. UI/UX Approach section template (conditional, for plans involving UI work)
+4. The concerns section (only when there is a concern)
+5. Success criteria guidelines (the two kinds + format example)
+6. Decisions guidelines (the `## Decisions` line shape and its two markers)
+7. Note on implementation-time additions (log blocks — not authored in plans)
+8. Structuring patterns (one phase by default; when another is warranted)
+9. UI/UX Approach section template (conditional, for plans involving UI work)
 -->
 
 # Plan document template
@@ -51,6 +54,10 @@ Contents:
 
 - **[decision]** — over [rejected alternative]: [why] *(yours)*
 - **[decision]** — over [rejected alternative]: [why] *(decided for you)*
+
+## Concerns
+
+- [Something the human should know that needs no decision from them, one line, with where it applies]
 
 ## Questions for you
 
@@ -132,6 +139,19 @@ section, heading included, and records each answer in `## Decisions` as
 The step loop finds the section with a plain `grep` for the heading at the
 start of a line, and plain `grep` does not skip code fences. So a plan that
 has to quote this heading — a plan about plans — indents the quoted line.
+
+# The concerns section
+
+`## Concerns` exists **only when there is a concern**: something the human
+should know that needs no decision from them — research that had gone stale
+and was re-checked for the plan, an assumption the plan rests on that could
+not be confirmed. It sits after `## Decisions` and holds one `- ` line per
+concern, in the words of the `concerns:` bullet the planner returns, with
+where it applies. The planner's return lives in the orchestrator's
+conversation, which a session break ends; the verifier copies these lines
+into the dossier, so the concern still reaches the human. A plan without the
+section has no concern. The step loop does not read the section, and it
+changes nothing about a plan's progress.
 
 # Success criteria guidelines
 

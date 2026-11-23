@@ -66,8 +66,10 @@ The orchestrator's prompt carries exactly these fields:
   by the orchestrator (`baseline.sh`), and `baseline-source:` `recorded` or
   `introducing`
 - `mode:` `verify` or `dossier`
-- `concerns:` in `dossier` mode — the concerns the run's agents returned,
-  verbatim, or `none`
+- `concerns:` in `dossier` mode — the concerns the agents returned in this
+  session, verbatim, or `none`. They are a second copy: every agent also
+  wrote its concerns into its own artifact, and a run resumed after a session
+  break carries none of the earlier ones
 - optionally `note:` — a correction from the orchestrator about your previous
   return
 
@@ -169,16 +171,28 @@ yours when you finish, other than the plan or the dossier.
    `git diff <baseline> -- . ':(exclude)thoughts/'`, decisions made for you
    from the plan's `## Decisions`, the bullets under "For you to check:" in
    `## Verification`.
-3. Write the dossier to
+3. Collect the concerns, from disk first: the run's own bullets are lost
+   when a session ends, the documents are not.
+   - the lines under `## Concerns` in the research document (there is none
+     with `research: none`) and in the plan;
+   - in every phase's log, each entry of the `**Issues**` line that starts
+     with `concern:`, and each entry that stayed unresolved;
+   - the `concerns:` bullets of your payload that are not among those.
+
+   Each concern counts once, however many of these places name it. Leave
+   out what the "For you to check:" bullets of `## Verification` already
+   say: the verify step's concerns are those bullets, the dossier copies
+   them into `## For you to check`, and the human should meet each item in
+   one place.
+4. Write the dossier to
    `thoughts/shared/dossiers/YYYY-MM-DD-[PREFIX]-XXXX-<slug>.md` (the plan's
    slug) — or, with `ticket: none`, `thoughts/shared/dossiers/YYYY-MM-DD-<slug>.md`
    (the intent's slug, with no suffix) — exactly per the template, with permalinks at `git rev-parse HEAD` when
    the remote is a known forge, phrased for the profile's `## Reader`. Its
-   `## Concerns` lists the `concerns:` you received plus the phase logs'
-   `**Issues**` lines that stayed unresolved. Its `## Artifacts` name the
-   research document — or, with `research: none`, `none — built directly
-   from the intent`.
-4. Commit it through `tce:commit` (docs-only).
+   `## Concerns` lists what step 3 collected, one line each with where it
+   applies, or `None.` Its `## Artifacts` name the research document — or,
+   with `research: none`, `none — built directly from the intent`.
+5. Commit it through `tce:commit` (docs-only).
 
 ## Return
 
@@ -216,7 +230,8 @@ Which values go together:
   `status: done`.
 - `verify`, suites green, every criterion met or for the human, at least one
   for the human → `status: done with concerns`, each item one `concerns:`
-  bullet.
+  bullet. They are on disk as the "For you to check:" bullets of
+  `## Verification`, which is where the dossier takes them from.
 - `verify`, any suite red or any criterion not met → `status: needs decision`;
   the orchestrator hands your lines to the implementer's fix mode.
 - `dossier` → `step: dossier`, the dossier's path, `done`; the summary's first

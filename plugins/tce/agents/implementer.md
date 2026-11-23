@@ -228,6 +228,15 @@ hand over.
    contain its own hash, and `git log --grep` finds the commit from the
    subject. Decide the subject now, per the profile's `## Commit convention`,
    and commit with exactly that subject in step 7.
+
+   An issue you are also going to return as a concern — a deviation from the
+   plan you resolved, a flaky check — starts with `concern:` in the Issues
+   line of the phase it arose in, e.g. `concern: the export test is flaky,
+   passed on the second run → left as it is`. In `mode: direct`, a concern
+   about the short plan itself goes into phase 1's line. Several entries on
+   one line are separated by `;`. The return lives in the orchestrator's
+   conversation, which a session break ends; the dossier collects the marked
+   entries from the log, so a concern that is only returned can be lost.
 7. **Commit — one commit per phase.** Through the Skill tool, invoke
    `tce:commit` with the subject from the log, staging the phase's files, the
    plan with its ticks and its log, and the ticket file if its status changed
@@ -328,8 +337,10 @@ The verifier found failures after all phases were done.
    (see "Running checks"). The verifier runs everything again after you. A
    red check here gets the same treatment as in phase mode, inside this one
    round.
-4. Update the `**Did**`/`**Issues**` lines of the phase(s) you touched, and
-   make one commit through `tce:commit`: the fix and the plan together.
+4. Update the `**Did**`/`**Issues**` lines of the phase(s) you touched — a
+   concern you return goes into the Issues line too, marked `concern:` as in
+   phase mode's step 6 — and make one commit through `tce:commit`: the fix
+   and the plan together.
 
 ## Return
 
@@ -394,7 +405,9 @@ Which values go together:
 
 - Phases built, checked and committed → `status: done` (`done with concerns`
   when something the human should know remains — a deviation from the plan
-  you resolved, a flaky check). The summary's first line is
+  you resolved, a flaky check; each `concerns:` bullet is also an entry
+  marked `concern:` in its phase's Issues line, step 6). The summary's first
+  line is
   `Phases <first>-<last> of <M> complete — <n> commits.` for the phases this
   dispatch completed (`Phase 2 of 3 complete — 1 commit.` for one), followed
   by the fix rounds with their phase and the tests added.

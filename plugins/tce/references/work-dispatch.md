@@ -12,7 +12,10 @@ the six agents, work-loop.md, this file), and the bounds are the fix-loop span
 (plan-document-template.md, implementer.md, verifier.md, this file). The
 signal for a plan's open questions is the `## Questions for you` heading the
 planner writes (brief/question-layout span: plan-document-template.md,
-planner.md, work-brief.md, work-loop.md Step 6, this file). Change one
+planner.md, work-brief.md, work-loop.md Step 6, this file). The verifier's
+`concerns:` line and the rendering note on `done with concerns` are part of
+the concerns span (agent-returns.md, the agents that write a concern and
+their templates, dossier-template.md, work-loop.md, this file). Change one
 side and you change the other in the same commit. The profile's
 **Plan stop** line, one of the signals, belongs to the profile section's
 lifecycle (CLAUDE.md, "Agreed profile sections"); the intent's `size:` line,
@@ -176,7 +179,9 @@ Then, per agent and mode:
 - **verifier** — `research: <path or none>`, `plan:`, `baseline: <sha>`,
   `baseline-source: recorded | introducing`, `mode: verify | dossier`; in
   `dossier` mode also `concerns:` followed by every `concerns:` bullet the
-  run's agents returned, verbatim (`concerns: none` when there were none).
+  agents returned in this session, verbatim (`concerns: none` when there
+  were none — also in a run resumed after a session break, whose earlier
+  concerns the verifier finds in the documents).
 
 `research: none` marks a plan that was built directly from a Small intent:
 `stage.sh` names no research document. It goes to the implementer, the
@@ -237,4 +242,7 @@ Then:   <command> <argument>
 - Phrase it for the profile's `## Reader`: name and explain in half a sentence
   any tool, library, pattern or abbreviation outside the reader's fluency.
 - `done with concerns` never stops the run: keep its `concerns:` bullets for
-  the verifier's dossier dispatch, and repeat none of them before then.
+  the verifier's dossier dispatch, and repeat none of them before then. They
+  are not the only copy: each agent that writes an artifact has written its
+  concerns into it (`agent-returns.md`), and the dossier is collected from
+  there.

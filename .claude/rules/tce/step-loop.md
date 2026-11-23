@@ -310,7 +310,7 @@ The mechanism rests on platform facts that are not visible in any one file:
   (TP-0045k). Never add a `model:` to any step command (TP-0024) — TP-0045c
   deleted the one model-pinned wrapper command for that reason.
 
-Five same-commit spans:
+Six same-commit spans:
 
 - **Loop** — the step sequence, the position table, the stop rendering and the
   lane format: `references/work-loop.md`, `references/work-dispatch.md`,
@@ -354,6 +354,25 @@ Five same-commit spans:
   delimited match would confuse with another document; under Branch per
   ticket it also covers branch names, since `branch.sh create` would resume
   an existing same-named branch).
+- **Concerns** (TP-0045i, absorbed by TP-0049c) — an agent that returns a
+  concern also writes it into its own artifact, and the dossier is collected
+  from disk, so a run resumed in a new session loses none; the orchestrator's
+  bullets still travel to the dossier dispatch, as a second copy:
+  `references/agent-returns.md` (who writes where),
+  `agents/researcher.md` and `references/research-document-template.md` (a
+  `## Concerns` section after Open Questions, present only with a concern),
+  `agents/planner.md` and `references/plan-document-template.md` (the same
+  after `## Decisions`; `stage.sh` does not read it), `agents/implementer.md`
+  (an entry of the phase log's `**Issues**` line that starts `concern:` —
+  the log's fields are unchanged), `agents/verifier.md` (its own concerns
+  are the "For you to check:" bullets; `mode: dossier` collects all of them,
+  each once), `references/dossier-template.md` (the `## Concerns`
+  description; the counted-facts line has no concerns count),
+  `references/work-loop.md` (Step 4's `done with concerns` bullet, Step 9)
+  and `references/work-dispatch.md` (the verifier's `concerns:` line, the
+  rendering note). The plan-challenger's human items and a presenter's
+  concern stay in the run only: both agents are read-only by design, and
+  the challenger's notes are printed with the brief.
 
 **RULE: change any of these and you update every file of its span in the same
 commit.** The dossier's counted-facts line and filename add
