@@ -178,8 +178,12 @@ dispatch.
      exact shape is the decision.
    - Each phase's success criteria are separated into Automated and Manual
      verification per the template's guidelines. Derive the Automated checks
-     from the test, typecheck and lint commands the profile records — the
-     exact commands, as the profile states them. A Manual item is something
+     from the commands the profile records. For tests, name the ones that
+     are meaningful to the phase — the tests it adds or changes and the ones
+     covering the code it touches — with the profile's test command narrowed
+     to them where it can be: the whole suite runs once, in the verifier.
+     Typecheck and lint or format are the profile's commands, exactly as it
+     states them. A Manual item is something
      the verifier observes by running something; a check only a human can
      make appears only when the intent carries it.
    - `## Decisions` lists the intent's decisions as `*(yours)*` and every

@@ -1,5 +1,5 @@
 ---
-description: Commit the current session's changes with pre-commit checks (tests/typecheck/lint from the project profile) and a commit message in the project's configured convention.
+description: Commit the current session's changes after a short review of what is staged, with a commit message in the project's configured convention. Runs no tests, typecheck or lint.
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/branch.sh:*)
 ---
 
@@ -10,54 +10,43 @@ Commit all changes from the current chat session to Git.
 ## Project context
 
 This command ships in the **tce** workflow plugin and is stack-agnostic. The
-project's actual test, typecheck, and lint commands live in
+project's commit convention and branch convention live in
 `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md`.
 
-**Before running the checks below, read `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md`**
-and use the exact commands it lists (including the directories to run them in).
-If that file is missing, tell the user to run `/tce:init`, and meanwhile fall
-back to test/lint tooling you can detect in the repo (`package.json` scripts,
-`composer.json`, `Makefile`, etc.).
+**Read `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md` before you commit** and
+follow its `## Commit convention` and `## Branch convention` sections. If
+that file is missing, tell the user to run `/tce:init`, and meanwhile use the
+default message format below.
+
+**This command runs no tests, typecheck or lint.** In a tce run the
+`implementer` agent runs the checks that inform each phase before it commits,
+and the `verifier` agent runs every suite once, after the last phase; outside
+a run, whoever commits decides what to run first. A commit of documents and a
+commit of code therefore take the same path here: a caller that asks for a
+"docs-only commit" names the commit's type, nothing more. If the project's
+`CLAUDE.md` asks for checks before a commit, that instruction applies: run
+what it names, and commit only when it passes.
 
 ## Pre-Commit Checklist
 
 Before committing, verify each item:
 
-### a) Determine commit type
-Check if the commit contains only documentation changes (`.md` files):
-- **Docs-only commit**: Skip steps b), c) and d) - no tests, typechecks or linting needed
-- **Code commit**: Run steps b), c) and d) before committing
-
-### b) All tests pass (code commits only)
-Run the project's test command(s) from `profile.md` (there may be more than one,
-e.g. separate backend and frontend suites). All must pass.
-
-### c) Typecheck passes (code commits only)
-Run the project's typecheck command(s) from `profile.md`, if it defines any.
-
-**Note:** Typecheck should be run frequently during development, not just at commit time. Type errors are easier to fix when caught early.
-
-### d) Code style passes (code commits only)
-Run the project's lint/format command(s) from `profile.md`.
-
-**Note:** Linters often auto-fix style issues. Review the changes they make before staging.
-
-### e) Review staged files
+### a) Review staged files
 Check `git status` and `git diff --staged` to ensure:
 - No unintended files (temp files, `.env` changes, debug code)
 - All intended changes are staged
 
-### f) TODO items added
+### b) TODO items added
 If any "add to TODO" or similar was mentioned in the chat, ensure the items are added to `TODO.md`.
 
-### g) Ticket state updated
+### c) Ticket state updated
 If a ticket was finished, handle its status per the "Status / completion" section
 of `${CLAUDE_PROJECT_DIR}/.claude/tce/tickets.md`: update it via the documented
 mechanism if the policy allows tce to transition tickets (for tmt, edit the
 `**Status:**` line in the ticket file), otherwise remind the user that the
 transition is due.
 
-### h) Branch check (branch-per-ticket projects only)
+### d) Branch check (branch-per-ticket projects only)
 If the chat is about a ticket or a ticketless intent and the `## Branch
 convention` section of `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md` says
 **Branch per ticket**, resolve the ticket's branch name from the recorded

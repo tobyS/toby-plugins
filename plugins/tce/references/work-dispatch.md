@@ -81,6 +81,11 @@ the implementer back to it; the implementer reads its log and continues. On
 sidecar's progress into the plan's logs, after which `stage.sh` reports
 `source: log`.
 
+Row 7 is one dispatch, not one phase: the implementer builds from the phase
+it is given onward and may complete several before it returns. `stage.sh`'s
+`k` after the return says how far it got, and the row matches again while
+`k < N` (work-loop.md Step 7).
+
 # Payloads
 
 Dispatch with "Use the tce:<agent> agent" and a prompt of exactly these
@@ -134,6 +139,7 @@ Then, per agent and mode:
   `phase: <k+1>` (or `first-incomplete` on `source: sidecar`), `phases: <N>`,
   and — only while the plan has no `**Base commit**` — `base-commit: <sha>`,
   the output of `git rev-parse HEAD` taken right before this dispatch.
+  `phase:` is the phase to start with: the dispatch builds from it onward.
 - **implementer, `mode: fix`** — `research:`, `plan:`, `research-baseline:`,
   `mode: fix`,
   `findings:` followed by the verifier's lines before its block, verbatim.

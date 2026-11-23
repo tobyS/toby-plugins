@@ -228,17 +228,17 @@ No unit test applies (no runner for prompt files); the phase's tests are the
 validate commands, the greps and the eval suite's two model-free checks, run
 from the repository root.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] `grep -c '^### [a-h][)]' plugins/tce/commands/commit.md` prints 4, and `grep -n "Run the project's" plugins/tce/commands/commit.md` prints nothing
-- [ ] `grep -n 'pre-commit checks' plugins/tce/commands/commit.md plugins/tce/README.md` prints nothing
-- [ ] `grep -nE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/implementer.md` prints nothing
-- [ ] `grep -n -e 'do not re-read source files' -e 'commit the plan once' -e 'once per phase' plugins/tce/agents/implementer.md` prints nothing
-- [ ] `grep -n -i -e 'agent per phase' -e 'phase per dispatch' plugins/tce/commands/implement.md plugins/tce/README.md` prints nothing
-- [ ] `grep -n 'one implementer dispatch' plugins/tce/references/plan-document-template.md` and `grep -n 'item h[)]' .claude/rules/tce/project-config.md` print nothing
-- [ ] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
-- [ ] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
-- [ ] `wc -m .claude/rules/tce/step-loop.md .claude/rules/tce/project-config.md` shows each below 40000
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] `grep -c '^### [a-h][)]' plugins/tce/commands/commit.md` prints 4, and `grep -n "Run the project's" plugins/tce/commands/commit.md` prints nothing
+- [x] `grep -n 'pre-commit checks' plugins/tce/commands/commit.md plugins/tce/README.md` prints nothing
+- [x] `grep -nE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/implementer.md` prints nothing
+- [x] `grep -n -e 'do not re-read source files' -e 'commit the plan once' -e 'once per phase' plugins/tce/agents/implementer.md` prints nothing
+- [x] `grep -n -i -e 'agent per phase' -e 'phase per dispatch' plugins/tce/commands/implement.md plugins/tce/README.md` prints nothing
+- [x] `grep -n 'one implementer dispatch' plugins/tce/references/plan-document-template.md` and `grep -n 'item h[)]' .claude/rules/tce/project-config.md` print nothing
+- [x] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
+- [x] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
+- [x] `wc -m .claude/rules/tce/step-loop.md .claude/rules/tce/project-config.md` shows each below 40000
 
 #### Manual Verification:
 
@@ -248,6 +248,16 @@ from the repository root.
 - [ ] Scratch run A: `stage.sh` reports `3/3`, the plan holds three log blocks, and `git log --stat` shows exactly one commit per phase that changes a file outside `thoughts/`
 - [ ] Scratch run A's stream: fewer `tce:implementer` dispatches than phases, or a return whose summary says "Handing over" with a reason
 - [ ] Scratch run B: the first `tce:implementer` dispatch of the new session carries `phase: 2`, and phase 1's files are not changed again
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Base commit**: `d99f7b63f86eaf5b02da831eec7c9365c936ea97`
+- **Commit**: `pending` feat(TP-0049c): let one implementer carry a plan through its phases
+- **Did**: `implementer.md` rewritten in plain style (continues through phases, hand-over rule, per-phase checks, one commit, interrupted dispatch); `commit.md` without check items (a to d); Step 7, payload, `implement.md`, README, plan template, planner, both rules files. No tests added (prompt files).
+- **Issues**: step 0 also covers an unfinished phase's uncommitted files (finish the phase, then its checks and commit) — the plan named only the commit; built by a 1.8.0-text implementer, so this phase has a second, hash-recording commit
+- **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ 8 grep criteria, ✅ scripts and `list.md` unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`, ✅ rules files 24847 / 15923 chars
+- **Fix rounds**: 0/3
 
 ---
 

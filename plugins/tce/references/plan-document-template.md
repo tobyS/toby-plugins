@@ -73,7 +73,7 @@ Contents:
 
 #### Automated Verification:
 
-- [ ] [The project's test command passes, with the test this phase adds]
+- [ ] [The tests meaningful to this phase pass: the ones it adds or changes and the ones covering the code it touches]
 - [ ] [Type checking / linting passes, as the profile states the commands]
 
 #### Manual Verification:
@@ -137,12 +137,19 @@ that the implementer and the verifier read by name:
 1. **Automated Verification** — a command the implementer runs when the phase
    is built, and that would fail if the phase were not done:
 
-   - the profile's test, typecheck and lint commands, exactly as the profile
-     states them
+   - the tests that are meaningful to the phase — the ones it adds or changes
+     and the ones covering the code it touches — named so that the
+     implementer can run just those, with the profile's test command narrowed
+     to them where it can be
+   - the profile's typecheck and lint or format commands, exactly as the
+     profile states them
    - a migration that applies, a build that compiles
    - a specific file that should exist, a grep that should or should not match
 
    Every phase has a test among these, or one line saying why none applies.
+   No phase asks for the project's whole test suite: the verifier runs it
+   once, after the last phase, and a phase that demands it makes every phase
+   pay for a run that says nothing new about it.
 
 2. **Manual Verification** — what the **verifier observes by running
    something**: starting the application and looking at the result, a request
@@ -164,7 +171,7 @@ that the implementer and the verifier read by name:
 
 #### Automated Verification:
 
-- [ ] Backend: all unit tests pass, including the new export test
+- [ ] Backend: the export tests pass, including the new one for the header row
 - [ ] Frontend: type checking passes
 - [ ] `grep -n 'text/csv' src/export/routes.ts` prints one line
 
@@ -188,7 +195,8 @@ look settled. "None." when the plan involved no such choice.
 
 During implementation, the `implementer` agent appends a terse
 `### Implementation log` block as the last subsection of each phase (status,
-base/phase commit hashes, what was done, issues, verification results), and
+the base commit's hash in the first phase's log, the phase commit's subject,
+what was done, issues, verification results), and
 the orchestrating step command appends an `## Implementation Closeout` section
 at the very end of the document (gate result, manual-verification state, a
 durable reference for how the change reached the main branch, ticket
@@ -210,9 +218,10 @@ These lines are part of the `implementer` agent's log format.
 
 # Structuring patterns
 
-**One phase is the default.** A phase is one implementer dispatch, one
-verification and one commit, so every further phase costs a fresh context
-that re-reads everything. Add a phase only at a real dependency boundary:
+**One phase is the default.** A phase is one verification, one log block and
+one commit, and the implementer works through the phases in order, so every
+further phase costs another round of checks and another commit. Add a phase
+only at a real dependency boundary:
 
 - a set of files that has to change in one commit ends where the next such
   set begins;

@@ -315,10 +315,18 @@ written (row 8), start at point 4.
    Pass its `baseline:` to every implementer dispatch as `research-baseline:`
    (or `none` on `source: none`); the implementer spot-checks what changed
    since.
-2. For each phase `k + 1` to `N`, dispatch `tce:implementer` with
-   `mode: phase`. When the plan has no `**Base commit**` yet (grep), first run
-   `git rev-parse HEAD` and pass it as `base-commit:`. After each return,
-   re-run `stage.sh`; continue only when `progress:` moved.
+2. Dispatch `tce:implementer` with `mode: phase` and `phase: k + 1`. When the
+   plan has no `**Base commit**` yet (grep), first run `git rev-parse HEAD`
+   and pass it as `base-commit:`. One dispatch may complete several phases:
+   the implementer goes on with the next phase after each phase's commit and
+   hands over at a phase boundary when its context has grown heavy. After
+   each return, re-run `stage.sh` and compare its `k` with the `k` before the
+   dispatch:
+   - `k = N` → every phase is logged: continue with Step 8.
+   - `k` moved and `k < N` → dispatch again, fresh, with the new `k + 1`.
+   - `k` unchanged on a `done` or `done with concerns` return → stop as
+     `blocked`: "the implementer returned done without logging a phase".
+     Nothing else keeps the loop from spinning.
 
 ## Step 8 — Verify
 

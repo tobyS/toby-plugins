@@ -68,7 +68,8 @@ the convention applies, resolve the branch name, call the script, and act on its
   never branch; the researcher checks it is on the branch it was given.
 - `plugins/tce/commands/review.md` — `switch`, before `ticket.sh` (the
   ticket's documents live on the ticket branch); never creates.
-- `plugins/tce/commands/commit.md` — `check` as pre-commit item h); warns and
+- `plugins/tce/commands/commit.md` — `check` as pre-commit item d) (the last of four since TP-0049c removed the
+  items that ran tests, typecheck and lint); warns and
   asks in prose (no AskUserQuestion block in commit.md), never refuses.
 - `plugins/tce/commands/init.md` (gather item 10, the two verbatim dialogs, refine
   list, Phase 4 fill, the 1.1.0 Idempotency bullet) and `refresh.md` (hand-authored,

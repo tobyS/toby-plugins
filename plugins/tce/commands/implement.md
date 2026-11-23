@@ -1,5 +1,5 @@
 ---
-description: Implement an approved plan for a ticket or a ticketless intent — one fresh agent per phase, then verification with the bounded fix loop and the plan-compliance gate, the dossier and the closeout. Never delivers. Step 4 of the tce workflow. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
+description: Implement an approved plan for a ticket or a ticketless intent — one implementer that carries the plan through its phases, then verification with the bounded fix loop and the plan-compliance gate, the dossier and the closeout. Never delivers. Step 4 of the tce workflow. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
 argument-hint: "[ticket-id | intent path]"
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/stage.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/branch.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/baseline.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/work.sh:*), Bash(git rev-parse:*), Bash(git log:*)
 ---
@@ -8,7 +8,9 @@ allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PL
 
 Implement the approved plan of a ticket — or of a ticketless intent — and
 verify it, ending with the dossier and the closeout. You are the
-**orchestrator**: the `implementer` agent builds one phase per dispatch, the
+**orchestrator**: the `implementer` agent carries the plan through its
+phases — one commit and one log block per phase — and hands over to a fresh
+implementer at a phase boundary when its context has grown heavy, the
 `verifier` agent runs the suites and the plan-compliance gate and writes the
 dossier, and the plan's logs are the run's state, so an interrupted run
 resumes at the next phase. You are asked for a plan's open questions, if it

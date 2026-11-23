@@ -247,7 +247,7 @@ named with the slug in place of the ticket ID).
 | `/tce:discuss`        | Technical discussion / sparring partner                            |
 | `/tce:list`           | List tickets with their tce stage (research / plan / implementation) |
 | `/tce:review`         | Review an implementation (ticket-based or custom scope)            |
-| `/tce:commit`         | Commit with pre-commit checks and the profile's commit convention  |
+| `/tce:commit`         | Commit in the profile's commit convention after a review of what is staged; runs no tests |
 | `/tce:design_explore` | _(Optional)_ Explore and select a visual design for non-trivial UX; takes a ticket ID or intent path, names its mockup folder with it and commits the folder. `/tce:intent` decides whether a ticket needs it |
 
 **Maintenance** — project setup & keeping config in sync:
@@ -322,9 +322,12 @@ command. Every one of them takes a ticket ID or an intent path.
    answers is folded into the plan and the build starts. A plan names
    what changes (by symbol and file), what is refactored on the way and the
    precedent to follow — one phase unless a real dependency calls for more.
-4. **Implementation** runs one `implementer` agent per phase, each committing
-   its phase and logging it in the plan. Failing checks get at most three fix
-   rounds per phase.
+4. **Implementation** runs in the `implementer` agent, which carries the plan
+   through its phases. For each phase it runs the tests that are meaningful
+   for that phase plus typecheck and lint, commits it in one commit and logs
+   it in the plan; a long plan is handed over to a fresh implementer at a
+   phase boundary. Failing checks get at most three fix rounds per phase.
+   The full suites run once, in verification.
 5. **Verification** runs in the `verifier` agent: every test suite, the
    plan-compliance gate, then an attempt — with the shell and, if you have one,
    the browser — at every criterion the gate could not judge from the diff.
@@ -427,7 +430,7 @@ internal, not for direct use):
 | `planner`                 | The planning step: a draft plan that decides what it can and carries the questions left for you |
 | `plan-challenger`         | Check a fresh plan, then the presenter's brief of it, against fixed checklists before the build |
 | `presenter`               | Write the human-facing summary of a plan, intent or dossier from a fresh, read-only context |
-| `implementer`             | The implementation step: one plan phase per dispatch      |
+| `implementer`             | The implementation step: carries a plan through its phases, one commit each |
 | `verifier`                | Run the suites and the gate, attempt what the gate can't judge, write the dossier |
 
 ## How project parameterization works
@@ -444,9 +447,12 @@ The plugin is identical across projects; only `.claude/tce/` differs.
   command docs, `[PREFIX]-XXXX` is just a placeholder for a canonical ID.
 - **Stack, commands, conventions, commit convention** — live in
   `.claude/tce/profile.md`. Each command reads
-  `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md` at runtime, so e.g. `/tce:commit`
-  runs _your_ test/lint/typecheck commands and writes messages in _your_ commit
-  convention without the command being edited.
+  `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md` at runtime, so e.g. the
+  `implementer` and the `verifier` run _your_ test/lint/typecheck commands and
+  `/tce:commit` writes messages in _your_ commit convention without anything
+  being edited. `/tce:commit` itself runs no checks: in a run the implementer
+  checks each phase and the verifier runs everything once. If you want checks
+  before every commit, say so in your project's `CLAUDE.md`.
 - **Branch convention** — also in `profile.md`. **Current branch** (the
   default, and what a profile without the section means) leaves tce
   branch-unaware, exactly as before. **Branch per ticket** makes `/tce:intent`

@@ -180,6 +180,30 @@ it. `/tce:quickfix` stops at the plan for questions only. The practice
 candidates left the planner with the round: the presenter lists them at the
 end of the run (`project-config.md`, "Standing rules").
 
+Since TP-0049c **one implementer carries a plan through its phases** (Step 7).
+A dispatch names the phase to start with (`phase:`); the implementer builds
+from it onward — one log block and **one commit per phase** — and hands over
+at a phase boundary when its context has grown heavy. The hand-over rule
+lives in `agents/implementer.md` only (its step 8: counts the agent can make
+itself, because no context figure reaches a sub-agent), and a hand-over is an
+ordinary `done` return. The loop re-runs `stage.sh` after each return,
+dispatches again while phases remain, and stops as `blocked` when a `done`
+return logged no phase. The checks run **where they inform, and once in
+full**: per phase the implementer runs the phase's Automated criteria, the
+tests meaningful to that phase, and typecheck and lint or format; the
+verifier runs every suite once; `/tce:commit` runs none (a project that wants
+checks before every commit says so in its own `CLAUDE.md`). The log's
+`**Commit**` line holds the phase commit's subject, not its hash, so no
+second commit follows a phase; `stage.sh` never read that line. What an
+interrupted dispatch left uncommitted is committed as that phase's commit
+after its checks ran again (the implementer's step 0). This contract is
+written down in `agents/implementer.md`, `references/work-loop.md` (Step 7),
+`references/work-dispatch.md` (the payload and the note under the table),
+`commands/commit.md`, `references/plan-document-template.md`,
+`agents/planner.md` (which tests a phase names) and `plugins/tce/README.md`;
+a change to the dispatch granularity, the hand-over rule or who runs which
+checks touches all of them.
+
 The mechanism rests on platform facts that are not visible in any one file:
 
 - **Foreground is required, and checked — for every step command.** In an
@@ -308,11 +332,11 @@ TP-0045c the step commands (`research`, `plan`, `implement`, `quickfix`, `work`)
 are orchestrators: they pass paths and read only the ticket (ticketless: the
 intent), never the research's or the plan's body, by `work-loop.md`'s invariant —
 so the re-read is implemented once, in the agents. A ticketless payload
-(`ticket: none`) skips the ticket and starts the chain at the intent. This is distinct from — and must
-**not** weaken — the separate "do **not** re-read **source files** the research already
-covers" guidance in `implementer.md` (the planner lost it in TP-0049b: the research is its
-starting context and it reads code where the plan needs it): that concerns the underlying code, this
-concerns the workflow documents. The motivation mirrors the "Core design rule" in the root `CLAUDE.md` —
+(`ticket: none`) skips the ticket and starts the chain at the intent. This rule concerns the
+workflow documents, not the underlying code: the separate "do **not** re-read **source files**
+the research already covers" guidance is gone from both agents that carried it — the planner
+lost it in TP-0049b, the implementer in TP-0049c. For both, the documents are the starting
+context, and they read code wherever the work needs it. The motivation mirrors the "Core design rule" in the root `CLAUDE.md` —
 commands load the context that matters from files at runtime, never from fading
 conversation state.
 `/tce:intent` is a consumer too: it re-reads the ticket and any existing intent
