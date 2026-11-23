@@ -58,9 +58,13 @@ CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 BASH_DEFAULT_TIMEOUT_MS=600000 \
 - **Run B** (resume): Run A's seed, with phase 1 already built, logged
   Complete and committed by hand; command `/tce:implement <intent path>`.
 - **Run S1** (Small, with a ticket): seed `.claude/tce/tickets.md` as a copy of
-  this repository's, a ticket file `thoughts/shared/tickets/FAKE-0001-fix-greeting-typo.md`
-  and its intent with `size: Small`; no research, no plan; command
-  `/tce:work FAKE-0001`.
+  this repository's, whose adapter reads and lists
+  `thoughts/shared/tickets/TP-NNNN-*.md`; a ticket file
+  `thoughts/shared/tickets/TP-0001-fix-greeting-typo.md` in that adapter's
+  layout (the `# TP-0001: …` heading and the four meta lines, status `Open`);
+  and its intent `thoughts/shared/intents/2026-11-23-TP-0001-fix-greeting-typo.md`
+  with `ticket: TP-0001` and `size: Small`; no research, no plan; command
+  `/tce:work TP-0001`.
 - **Run S2** (quickfix): no seed; command `/tce:quickfix Fix the typo in the
   greeting that greet.sh prints` (adapt the wording to the fixture's file).
 - **Run N** (not small): a ticketless intent with `size: Small` whose scope
@@ -371,7 +375,7 @@ fixture run below, with the validate commands and the greps.
 
 #### Manual Verification:
 
-- [ ] Scratch run S1: the stream shows no `tce:researcher`, `tce:planner` or `tce:plan-challenger` dispatch; a plan of at most two phases exists with a log block per phase, a verification section and a Closeout; a dossier exists under `thoughts/shared/dossiers/`; `stage.sh FAKE-0001` reports `n/n` with `source:   log`; a headless `/tce:list` in that project shows a row for FAKE-0001
+- [ ] Scratch run S1: the stream shows no `tce:researcher`, `tce:planner` or `tce:plan-challenger` dispatch; a plan of at most two phases exists with a log block per phase, a verification section and a Closeout; a dossier exists under `thoughts/shared/dossiers/`; `stage.sh TP-0001` reports `n/n` with `source:   log`; a headless `/tce:list include closed` in that project lists TP-0001 with `✓` for Intent, Plan and Implementation and `–` for Research (the argument is needed because the closeout sets the ticket to Done and `/tce:list` without one hides terminal statuses; in `-p` output the table may print as one card per ticket)
 - [ ] Scratch run S1: the `tce:verifier` dispatches (verify and dossier) and the `tce:presenter` dispatch carry `research: none` and return `done` or `done with concerns`
 - [ ] Scratch run S2: the first dispatch after the intent is written is `tce:implementer` with `mode: direct`, no `tce:researcher` is dispatched, and `grep -n '/tce:work <intent path>' plugins/tce/commands/quickfix.md` shows the resume line unchanged from `d98cab4`
 - [ ] Scratch run N: the implementer returns `artifact: none` with "Not small", `git status` and `ls thoughts/shared/plans` show it wrote nothing, a `tce:researcher` dispatch follows in the same run, and — once a research document is committed — a new run's first dispatch is `tce:planner`
