@@ -45,7 +45,10 @@ and run it as `<command>` = `/tce:plan`, in this lane:
   when the plan stop asks nothing (the profile's **Plan stop** line says
   `questions only`), print the plan's path and
   "Next: `/tce:implement <argument>`", and stop.
-- **Otherwise:** row 10 → "No research for <ID> — run
-  `/tce:research <argument>` first."; rows 7 to 3 → the loop's *otherwise*
-  line with `/tce:implement <argument>`; row 2 → "<ID> is done."; row 1 →
-  the *otherwise* line with `/tce:work <argument>` (delivery).
+- **Otherwise:** row 11 → "No research for <ID> — run
+  `/tce:research <argument>` first."; row 10 → "<ID> is Small —
+  `/tce:implement <argument>` builds it directly from the intent; run
+  `/tce:research <argument>` first for the full path."; rows 7 to 3 → the
+  loop's *otherwise* line with `/tce:implement <argument>`; row 2 →
+  "<ID> is done."; row 1 → the *otherwise* line with `/tce:work <argument>`
+  (delivery).

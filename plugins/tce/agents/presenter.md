@@ -58,7 +58,9 @@ The orchestrator's prompt carries exactly these fields:
 - `artifact:` the path of the document to present
 - `kind:` one of `brief | delta | intent | dossier` — a plan brief, a plan's
   push-back delta, an intent, a dossier
-- `research:` on `brief`, `delta` and `dossier` — the research document's path
+- `research:` on `brief`, `delta` and `dossier` — the research document's
+  path; on `dossier` it is `research: none` when the plan was built directly
+  from a Small intent and there is no research document
 - `changes:` on `delta` — the planner's change lines, verbatim, one per line
 - `findings:` on a re-run after the brief check — the challenger's `fail`
   lines, verbatim
@@ -72,7 +74,8 @@ On `kind: intent` the artifact is the intent itself; read it once.
 1. **Read your inputs fully, in chain order, every dispatch** — never assume
    you know them, even when a document appears earlier in your context:
    `profile:` and `tickets:`, then the **ticket** (unless `ticket: none`) →
-   the **intent** → the **research** (when given) → the **artifact**, without
+   the **intent** → the **research** (when given, and not `none`) → the
+   **artifact**, without
    limit/offset. You may open a source file the artifact names, to tell
    whether something it does follows or deviates from what the code already
    does. These documents and files are your whole reading; other documents in
@@ -115,7 +118,8 @@ On `kind: intent` the artifact is the intent itself; read it once.
      research's `## Practice candidates` lists candidates that the project's
      CLAUDE.md, the profile's `## Conventions` and its `## Declined standing
      rules` do not state yet — each exactly as the research states it, with
-     its count. With none left there is no block.
+     its count. With none left there is no block, and with `research: none`
+     there is no research to take candidates from, so there is none either.
    - On a re-run with `findings:`, fix exactly the failing lines and keep the
      rest.
 5. **Check before returning.** Every decision the artifact marks as made on

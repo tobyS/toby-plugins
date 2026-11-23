@@ -24,6 +24,12 @@ Contents:
 Every return carries exactly one of four statuses:
 
 - **`done`** — the step finished and its artifact is on disk and committed.
+  A step that finishes without writing anything is `done` too, with
+  `artifact: none`: the challenger's checks, and the implementer's
+  "not small" — in `mode: direct` it found that the work is larger than
+  Small, wrote nothing, and says so in a summary that starts `Not small:`.
+  The orchestrator then goes on with research; nothing is wrong, so it is
+  neither `blocked` nor a decision for the human.
 - **`done with concerns`** — the step finished, but something the human should
   know about remains. The concerns travel to the dossier; they do **not**
   interrupt the run.
@@ -63,7 +69,8 @@ concerns: none
   implement | fix | verify | dossier`.
 - **`artifact:`** — the path of the document the step wrote or changed,
   relative to the project root, or `none` (`challenge` and `brief-check`
-  write nothing). On `present` it is the presented document, which the
+  write nothing, and neither does an `implement` return whose summary starts
+  `Not small:`). On `present` it is the presented document, which the
   presenter reads and never changes.
 - **`summary:`** — at most 3 lines; continuation lines are indented two spaces.
   Counted facts, never confidence numbers.

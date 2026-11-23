@@ -9,10 +9,13 @@ ID as a delimited segment — a ticketless intent by its slug), the step agents
 (researcher, planner, plan-challenger, implementer, verifier) and /tce:review
 read it right after the ticket, and the step commands take a ticketless
 intent by path (work-loop.md's Entry reads its `ticket:` line). The frontmatter
-fields `ticket`, `design` and `last_updated` are read downstream: work-loop.md
-Step 3 greps the `design:` line and stops on `pending`, the planner follows
-it, and /tce:design_explore names its mockup folder so that /tce:intent can
-fill it in. The verifier copies the acceptance criteria as written, each with
+fields `ticket`, `design`, `size` and `last_updated` are read downstream:
+work-loop.md Step 3 greps the `design:` line and stops on `pending`, the
+planner follows it, and /tce:design_explore names its mockup folder so that
+/tce:intent can fill it in. The loop also greps the `size:` line
+(work-dispatch.md, position row 10): an intent that says `Small` and has
+neither research nor a plan is built directly from the intent by the
+implementer, without research and planning. The verifier copies the acceptance criteria as written, each with
 its `check:`. When you change the sections, the frontmatter or the naming, the
 CLAUDE.md intent rule applies (update commands/intent.md, scripts/stage.sh and
 commands/list.md in the same commit).
@@ -106,7 +109,10 @@ Then sources and anything agreed that fits nowhere above.]
   `check: human — <what to look at>`; the intent summary lists every such
   criterion as an exception, so the human sees what will come back to them.
 - **`size:` is decided by the agent**, never asked, and `## Notes` opens with
-  its reason; the intent summary shows both.
+  its reason; the intent summary shows both. The value is written exactly as
+  one of the four in the frontmatter above, because the step loop greps the
+  line: `Small` is built directly from the intent, every other size is
+  researched and planned first.
 - **`design:` records the design-exploration decision** in one of three
   values, on one line, so the step loop can grep it: the path of the
   `DECISION.md` the plan follows; `plan directly — <reason>` (`not a UX

@@ -112,8 +112,11 @@ judge, which the presenter lists as an exception), and **decides the size**
 from stated signals without asking — the presenter shows it as a fixed
 `Size:` line of the intent summary (`work-brief.md`). For scope and size it
 may read code around the anchors and dispatch one `tce:codebase-locator`;
-`--autonomous` keeps Grep and Glob only and writes `size: Small`. Nothing
-reads `size:` yet; TP-0049c acts on it.
+`--autonomous` keeps Grep and Glob only and writes `size: Small`. Since
+TP-0049c the step loop reads `size:`: `Small`, with neither research nor a
+plan on disk, is position row 10, the direct path (the orchestrator rule
+below) — so the size is load-bearing, and `intent.md`'s "Size" section tells
+the agent what Small triggers.
 
 The **design-exploration decision** (TP-0045h, absorbed by TP-0049b) is a step
 of `/tce:intent` after the sufficiency test — not a fourth criterion, so the
@@ -138,7 +141,9 @@ name, update `intent.md`, the template, `references/work-loop.md` (Step 3),
 `references/work-dispatch.md` (signals), `agents/planner.md` and
 `commands/design_explore.md` together; when you change the criteria line's
 `check:` form or the size line, update `references/work-brief.md` and
-`agents/presenter.md` with them.**
+`agents/presenter.md` with them — and for the size line's name or values
+also `references/work-dispatch.md` (the signal and row 10) and
+`references/work-loop.md` (Step 7), which act on `Small`.**
 
 ## tce: the step commands are orchestrators (TP-0045b, TP-0045c)
 
@@ -203,6 +208,46 @@ written down in `agents/implementer.md`, `references/work-loop.md` (Step 7),
 `agents/planner.md` (which tests a phase names) and `plugins/tce/README.md`;
 a change to the dispatch granularity, the hand-over rule or who runs which
 checks touches all of them.
+
+Since TP-0049c **a Small intent takes the direct path**. Position row 10 —
+no research, no plan, the intent's `size:` line says `Small` — sits before
+"no research" (now row 11), because a first-match table needs the narrower
+condition first. Step 7 dispatches the implementer in `mode: direct` with
+`research: none` and a `base-commit:` the orchestrator read. It reads the
+code around the anchors and writes a short plan — at most two phases, the
+planner's template and naming, no questions section — with phase 1's log
+block holding the base commit, commits it alone, and continues as in
+`mode: phase`. No researcher, planner, challenger or brief runs and there is
+no plan stop; verifier, gate and dossier are unchanged. The gate's
+independent criteria on this path are the intent's: nobody challenges the
+builder's own phase criteria, and the verifier judges the intent's criteria
+whatever the short plan says. When the work needs more than two phases, a
+design question or a question only the human can settle, the implementer
+writes nothing and returns `done` with `artifact: none` and a summary that
+starts `Not small:`; the loop then runs Step 5 in the same run without
+re-deriving the position, and the committed research document is what puts
+the intent on the full path (row 9) from then on. Two crash cases follow
+from what is on disk. After "not small" and before the research commit the
+state is row 10 again, and the direct dispatch repeats — no agent may edit
+the intent, so there is no marker. After the short plan's commit `stage.sh`
+reports `0/N` with `source: log`, so the run resumes on row 7 and never on
+row 8, which would brief and stop on a plan nobody is meant to approve.
+`research: none` goes to the implementer, the verifier and the presenter's
+dossier dispatch, and such a payload has no `research-baseline:` line. The
+lanes: `/tce:work` and `/tce:quickfix` take row 10 and go on with research
+after "not small" (quickfix's own not-small stop still applies to a
+planner's draft); `/tce:implement` builds directly and prints its not-small
+line; `/tce:research` researches a Small intent when asked, which is how the
+human overrules the size; `/tce:plan` names both commands. The contract is
+written down in `references/work-dispatch.md` (signal, row, notes,
+payloads), `references/work-loop.md` (Step 7, and `research: none` in Steps
+8, 9 and 11), `references/agent-returns.md`, `agents/implementer.md`,
+`agents/verifier.md`, `agents/presenter.md`,
+`references/dossier-template.md` (the Research line),
+`references/plan-document-template.md` (its readers), the five lanes,
+`commands/intent.md` ("Size"), `references/intent-document-template.md` and
+`plugins/tce/README.md`; a change to the row, the mode, the "not small"
+return or `research: none` touches all of them.
 
 The mechanism rests on platform facts that are not visible in any one file:
 
@@ -275,7 +320,8 @@ Five same-commit spans:
   answers) and the lanes in `commands/work.md`,
   `research.md`, `plan.md`, `implement.md` and `quickfix.md` (a renumbered
   position row changes every lane's start rows; `implement.md`'s row 8 and
-  `quickfix.md`'s Step 6 name the questions grep).
+  `quickfix.md`'s Step 6 name the questions grep; every lane says what it
+  does on row 10, and `implement.md` carries the lane's not-small line).
 - **Return shape** — the `tce-return` block, its status vocabulary, fields and
   retry note, and the planner's modes (`write`, `answer`, `revise`,
   `challenge-fix`) with their fields: `references/agent-returns.md`, the six
@@ -300,7 +346,9 @@ Five same-commit spans:
   research, plan and dossier are named `YYYY-MM-DD-<slug>.md`, found by passing
   the bare slug to the unchanged `stage.sh` / `ticket.sh`:
   `references/work-loop.md` (Entry), `references/work-dispatch.md` (common
-  block), `agents/researcher.md`, `agents/planner.md`, `agents/verifier.md`,
+  block), `agents/researcher.md`, `agents/planner.md`,
+  `agents/implementer.md` (`mode: direct` writes the short plan under the
+  planner's names), `agents/verifier.md`,
   `references/dossier-template.md` and `commands/intent.md` (the Autonomous
   mode's slug-uniqueness rule — the only guard against a slug that the
   delimited match would confuse with another document; under Branch per

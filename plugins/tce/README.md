@@ -11,7 +11,8 @@ In a hurry? `/tce:work` takes a ticket with an intent all the way to a verified,
 delivered change — each step in a fresh agent, asking you only while it plans — and
 `/tce:quickfix` runs a small fix from your description to a verified change — no
 ticket. Both keep the benefits of context engineering without you watching every
-step.
+step. Small work takes a direct path in both: one agent builds it straight from
+the intent, without research and planning, and it is verified like everything else.
 
 tce is **ticket-system-agnostic**: tickets are the entry point, but where they live is
 up to the project — the [tmt](../tmt/README.md) plugin (markdown tickets in your repo,
@@ -238,7 +239,7 @@ named with the slug in place of the ticket ID).
 | Command          | Purpose                                                                            |
 | ---------------- | --------------------------------------------------------------------------------- |
 | `/tce:work`      | Take a ticket (or intent path) with an intent to a delivered change: each step in a fresh agent, at most one stop at the plan ([details](#running-the-step-commands)) |
-| `/tce:quickfix`  | Small fix from a description: writes a ticketless intent itself, then runs the same agents without plan approval — it stops at the plan only for open questions — to a verified change and a dossier; no ticket; branches and delivers as the profile says. Refuses a description that is a non-trivial UX change (design exploration is decided in an intent you agree with `/tce:intent`), and stops and says so when the fix turns out larger than two phases |
+| `/tce:quickfix`  | Small fix from a description: writes a ticketless intent itself, then builds it directly from that intent — one implementer with a short plan of its own, no research and no planning — to a verified change and a dossier; no ticket; branches and delivers as the profile says. Refuses a description that is a non-trivial UX change (design exploration is decided in an intent you agree with `/tce:intent`). When the implementer finds the fix is not small it writes nothing and the run goes on with research and a plan, without plan approval; it then stops at the plan for open questions, and stops and says so when the plan is larger than two phases |
 
 **Helpers** — supporting commands you reach for as needed:
 
@@ -274,20 +275,38 @@ the single-step commands run their part of it and stop, printing the next
 command. Every one of them takes a ticket ID or an intent path.
 
 - `/tce:research` runs step 2 and stops. It refuses without an intent, and a
-  free-form question is pointed to `/tce:intent` or `/tce:discuss`.
+  free-form question is pointed to `/tce:intent` or `/tce:discuss`. Run on
+  a Small intent, it researches it — which puts that intent on the full
+  path.
 - `/tce:plan` runs step 3, including the brief and your answers or approval
   (under the Compact preset a plan without questions is not stopped for:
-  the brief is printed with the next command).
+  the brief is printed with the next command). For a Small intent without
+  research it names `/tce:implement` instead.
 - `/tce:implement` runs steps 4 to 7 on an approved plan — implementation,
   verification, the dossier and the closeout. Running it on a written plan
   is its approval; a plan that still has open questions gets its brief and
-  your answers first. It **never delivers**: under
+  your answers first. A Small intent needs no plan: it is built directly.
+  It **never delivers**: under
   **Pull request** delivery it records the work as undelivered, and
   `/tce:work <ID>` then pushes and opens the pull request.
-- `/tce:quickfix` runs all of it from a description, without the approval —
-  it stops at the plan only when the plan has open questions;
+- `/tce:quickfix` writes the intent from your description and builds it
+  directly; research and a plan follow only when the fix is not small, and
+  then without the approval — it stops at the plan only when the plan has
+  open questions;
   branching and delivery follow the profile as for a ticket, so under
   **Pull request** delivery it pushes and opens the pull request itself.
+
+**Small work skips research and planning.** `/tce:intent` decides a size for
+every intent. When it is Small — at most two phases, no design question —
+and the intent has neither research nor a plan, steps 2 and 3 below do not
+run: the `implementer` reads the code around the intent's anchors, writes a
+short plan of its own (the log, the verification record and the closeout
+live there, so `/tce:list` shows the ticket like any other) and builds it.
+Verification, the gate and the dossier are the same. If the implementer
+finds the work needs more than two phases or raises a question only you can
+answer, it writes nothing and the run falls back to research and planning.
+To take a Small intent through the full path on purpose, run
+`/tce:research` on it first.
 
 1. **It needs an intent.** Agree one with `/tce:intent <ID>` first; without it,
    `/tce:work` refuses and says so. Design exploration is decided there too:

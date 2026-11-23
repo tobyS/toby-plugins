@@ -384,6 +384,14 @@ stays in one area and follows an existing pattern across several files.
 **Large** reaches several areas or a contract. **Extra Large** is several
 pieces that could each ship alone.
 
+The size is acted on. A Small intent is built directly: the step commands
+skip research and planning, and the implementer writes a short plan from
+this intent alone and builds it. So call work Small only when a builder
+could start from the intent and the code around its anchors. If it turns out
+larger, the builder says so before it writes anything and the run falls
+back to research and planning, which costs one dispatch; a Medium that was
+really Small costs a research and a planning step nobody needed.
+
 Write the size to `size:`, and its reason — one line naming the signals that
 decided it — as the first line of `## Notes`.
 

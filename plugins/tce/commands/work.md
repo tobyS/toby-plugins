@@ -1,5 +1,5 @@
 ---
-description: Orchestrate a ticket with an intent, or a ticketless intent, from research to a verified, delivered change — one fresh agent per step, at most one stop at the plan. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
+description: Orchestrate a ticket with an intent, or a ticketless intent, from research to a verified, delivered change — one fresh agent per step, at most one stop at the plan; an intent sized Small is built directly from the intent, without research and planning. Needs CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 and BASH_DEFAULT_TIMEOUT_MS=600000.
 argument-hint: "[ticket-id | intent path]"
 disable-model-invocation: true
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ticket.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/stage.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/branch.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/baseline.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/work.sh:*), Bash(git rev-parse:*), Bash(git log:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*)
@@ -12,7 +12,10 @@ verified, delivered change. You are the **orchestrator**: each step runs in a
 fresh agent, the documents they write are the run's state, and the human is
 asked at most once at the plan — for its open questions, or for approval
 unless the profile's **Plan stop** line says `questions only` — and, at
-the end, to confirm what the run could not check itself.
+the end, to confirm what the run could not check itself. An intent whose
+size is Small takes the direct path: the implementer builds it straight from
+the intent, with a short plan of its own, and research and planning run only
+when it finds the work is not small after all.
 
 ## Project context
 
@@ -38,5 +41,8 @@ and run it as `<command>` = `/tce:work`, in this lane:
 
 - **Start rows:** all.
 - **Steps:** 5–12 — research, planning with its one stop, implement, verify,
-  dossier, delivery, closeout, items for you to check.
+  dossier, delivery, closeout, items for you to check. From row 10 (a Small
+  intent without research and plan) the run starts at Step 7 with the direct
+  build; when the implementer returns "not small", it goes on with Step 5
+  and takes every step from there.
 - **Otherwise:** none.

@@ -369,19 +369,19 @@ research. The verifier and the presenter work without a research document.
 No unit test applies to the prompt files; the phase's test is the `stage.sh`
 fixture run below, with the validate commands and the greps.
 
-- [ ] `claude plugin validate .` passes
-- [ ] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
-- [ ] Test: in a throwaway directory holding `thoughts/shared/plans/2026-11-23-FAKE-0001-direct.md` — a plan with two phase headings whose first phase has a log block with only the base-commit line — `CLAUDE_PROJECT_DIR=<that directory> plugins/tce/scripts/stage.sh FAKE-0001` prints `progress: 0/2` and `source:   log`
-- [ ] `grep -c '^[|] 1[01] [|]' plugins/tce/references/work-dispatch.md` prints 2
-- [ ] `grep -n 'mode: direct' plugins/tce/agents/implementer.md plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md` prints a line for each file
-- [ ] `grep -n 'research: none' plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md plugins/tce/agents/presenter.md plugins/tce/references/work-dispatch.md` prints a line for each file
-- [ ] `grep -n 'Not small' plugins/tce/agents/implementer.md plugins/tce/references/work-loop.md plugins/tce/references/agent-returns.md` prints a line for each file
-- [ ] `grep -c '/tce:work <intent path>' plugins/tce/commands/quickfix.md` prints 2 or more
-- [ ] `grep -n 'TP-0049c acts on it' .claude/rules/tce/step-loop.md` prints nothing
-- [ ] `grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/verifier.md plugins/tce/agents/implementer.md plugins/tce/agents/presenter.md plugins/tce/commands/quickfix.md plugins/tce/commands/intent.md` prints nothing
-- [ ] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
-- [ ] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
-- [ ] `wc -m .claude/rules/tce/step-loop.md` shows it below 40000
+- [x] `claude plugin validate .` passes
+- [x] `claude plugin validate ./plugins/tce`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf` pass
+- [x] Test: in a throwaway directory holding `thoughts/shared/plans/2026-11-23-FAKE-0001-direct.md` — a plan with two phase headings whose first phase has a log block with only the base-commit line — `CLAUDE_PROJECT_DIR=<that directory> plugins/tce/scripts/stage.sh FAKE-0001` prints `progress: 0/2` and `source:   log`
+- [x] `grep -c '^[|] 1[01] [|]' plugins/tce/references/work-dispatch.md` prints 2
+- [x] `grep -n 'mode: direct' plugins/tce/agents/implementer.md plugins/tce/references/work-loop.md plugins/tce/references/work-dispatch.md` prints a line for each file
+- [x] `grep -n 'research: none' plugins/tce/agents/implementer.md plugins/tce/agents/verifier.md plugins/tce/agents/presenter.md plugins/tce/references/work-dispatch.md` prints a line for each file
+- [x] `grep -n 'Not small' plugins/tce/agents/implementer.md plugins/tce/references/work-loop.md plugins/tce/references/agent-returns.md` prints a line for each file
+- [x] `grep -c '/tce:work <intent path>' plugins/tce/commands/quickfix.md` prints 2 or more
+- [x] `grep -n 'TP-0049c acts on it' .claude/rules/tce/step-loop.md` prints nothing
+- [x] `grep -lE '^## (CRITICAL|What NOT to Do|REMEMBER)' plugins/tce/agents/verifier.md plugins/tce/agents/implementer.md plugins/tce/agents/presenter.md plugins/tce/commands/quickfix.md plugins/tce/commands/intent.md` prints nothing
+- [x] `git diff --stat d98cab4 -- plugins/tce/scripts plugins/tce/commands/list.md` prints nothing
+- [x] `bash evals/selftest.sh` and `evals/run.sh check` exit 0
+- [x] `wc -m .claude/rules/tce/step-loop.md` shows it below 40000
 
 #### Manual Verification:
 
@@ -391,6 +391,15 @@ fixture run below, with the validate commands and the greps.
 - [ ] Scratch run N: the implementer returns `artifact: none` with "Not small", `git status` and `ls thoughts/shared/plans` show it wrote nothing, a `tce:researcher` dispatch follows in the same run, and — once a research document is committed — a new run's first dispatch is `tce:planner`
 - [ ] Reading the five lane commands against the table in `work-dispatch.md`: every row number a lane names matches the row it means
 - [ ] Reading the phase commit (`git show --stat`) against `.claude/rules/tce/step-loop.md`: the rules file changed in the same commit as the loop, the lanes, `agent-returns.md` and the agents
+
+### Implementation log
+
+- **Status**: ✅ Complete
+- **Commit**: feat(TP-0049c): build a Small intent directly from the intent
+- **Did**: position row 10 and the `size:` signal, Step 7's direct build, implementer `mode: direct` with the "not small" return, `research: none` in the payloads, `verifier.md` rewritten in plain style, presenter, dossier and plan templates, the five lanes, `intent.md` and its template, README, the rules file. No tests added (prompt files).
+- **Issues**: two texts the plan did not name were touched because they would contradict the new mode — `work-brief.md` (the practices block names `research: none`) and one body sentence of the plan template (the direct mode's log block) → kept; built by a 1.8.0-text implementer, so a second, hash-recording commit follows
+- **Verification**: ✅ validate (marketplace, tce, tmt, tle, tsf), ✅ `stage.sh` fixture (`0/2`, `source: log`), ✅ 8 grep criteria, ✅ scripts and `list.md` unchanged, ✅ `evals/selftest.sh`, ✅ `evals/run.sh check`, ✅ rules file 28209 chars
+- **Fix rounds**: 0/3
 
 ---
 

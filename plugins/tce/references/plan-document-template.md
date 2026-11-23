@@ -1,8 +1,10 @@
 <!--
 Runtime reference for the tce planning step. Read at the moment of use by the
 `planner` agent (before shaping the phases, and again when writing the plan
-document) — always in full, even if already read earlier in the session.
-Never copied into consuming projects.
+document) and by the `implementer` agent in `mode: direct` (before it writes
+the short plan of at most two phases it builds a Small intent from) — always
+in full, even if already read earlier in the session. Never copied into
+consuming projects.
 
 Changes to this file are command-contract changes: the fix-loop counter lines
 are part of the fix-loop span, and the `## Questions for you` heading and its
@@ -17,7 +19,9 @@ a terse `### Implementation log` block to each phase (format owned by the
 `implementer` agent); the orchestrating step command appends an
 `## Implementation Closeout` section at the end; the `implementer` and
 `verifier` agents also add the fix-round lines and a `## Verification`
-section. Plans are authored WITHOUT those blocks.
+section. Plans are authored WITHOUT those blocks — with one exception: the
+`implementer` in `mode: direct` is author and builder at once, and commits
+its short plan together with phase 1's log block holding the base commit.
 
 Contents:
 1. The plan document template (all sections; phases with success criteria)
@@ -203,7 +207,9 @@ durable reference for how the change reached the main branch, ticket
 transition). The log format is owned by the `implementer` agent. **A plan is
 always authored without them** — never include log
 blocks, a closeout section, or pre-ticked success-criteria checkboxes when
-writing a plan.
+writing a plan. (The `implementer` that writes a short plan in `mode: direct`
+adds phase 1's log block with the base commit as its own agent file says —
+there it acts as the implementer, not as the plan's author.)
 
 The step agents add three more, also never authored:
 

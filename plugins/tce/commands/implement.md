@@ -32,17 +32,19 @@ ticket-system-agnostic.
 - The agents receive `${CLAUDE_PLUGIN_ROOT}/references` as `references:`.
 
 **Usage:** `/tce:implement [PREFIX]-XXXX | <intent path>` (the plan must exist
-— run `/tce:plan` first; a ticketless intent is a path into
-`thoughts/shared/intents/`). Asking for implementation of a written plan is
-its approval — unless the plan still has open questions, which are asked
-first.
+— run `/tce:plan` first — unless the intent's size is Small: then it is built
+directly from the intent, with a short plan the implementer writes itself; a
+ticketless intent is a path into `thoughts/shared/intents/`). Asking for
+implementation of a written plan is its approval — unless the plan still has
+open questions, which are asked first.
 
 ## The loop
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/work-loop.md` **now — in full** —
 and run it as `<command>` = `/tce:implement`, in this lane:
 
-- **Start rows:** 8 (plan written, not started), 7, 6, 5, 4 (dossier exists:
+- **Start rows:** 10 (a Small intent without research and plan: Step 7's
+  direct build), 8 (plan written, not started), 7, 6, 5, 4 (dossier exists:
   closeout without delivery) and 3 (Step 12). On row 8, run
   `grep -n '^## Questions for you' <the plan's path>`: without that section
   the plan is treated as approved — go straight to Step 7, no brief and no
@@ -53,6 +55,9 @@ and run it as `<command>` = `/tce:implement`, in this lane:
   implement; 8 — verify, with the bounded fix loop and the
   gate; 9 — dossier; 10 in its *no delivery* variant; 11 — closeout and
   summary; 12 — items for you to check.
-- **Otherwise:** rows 9 and 10 → "No plan for <ID> — run
+- **Not small:** "<ID> is not small (<the implementer's reason>) — run
+  `/tce:research <argument>`, then `/tce:plan <argument>`." This lane has no
+  research step, so it stops there; nothing was written.
+- **Otherwise:** rows 9 and 11 → "No plan for <ID> — run
   `/tce:plan <argument>` first."; row 2 → "<ID> is done."; row 1 →
   "Implemented; run `/tce:work <argument>` to deliver."

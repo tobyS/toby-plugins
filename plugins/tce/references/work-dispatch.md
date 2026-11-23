@@ -15,7 +15,9 @@ planner writes (brief/question-layout span: plan-document-template.md,
 planner.md, work-brief.md, work-loop.md Step 6, this file). Change one
 side and you change the other in the same commit. The profile's
 **Plan stop** line, one of the signals, belongs to the profile section's
-lifecycle (CLAUDE.md, "Agreed profile sections").
+lifecycle (CLAUDE.md, "Agreed profile sections"); the intent's `size:` line,
+the signal of row 10, belongs to the intent rule (CLAUDE.md, "The intent
+spans a template, a command and the discovery").
 
 Contents:
 1. The position table
@@ -49,6 +51,9 @@ slug (work-loop.md, Entry).
 - In the research document, `grep -n` for its `git_commit:` line.
 - In the intent, `grep -n` for its `design:` frontmatter line — `pending`
   stops the run at work-loop.md Step 3, before any dispatch.
+- In the intent, `grep -n '^size:'` and take the first match, its `size:`
+  frontmatter line. `Small` is the one value the table acts on, and only
+  while there is neither research nor a plan (row 10).
 - In `profile.md`, the **Plan stop** line of its `## Presentation` section:
   `questions only` or `always`, and `always` when the section or the line is
   missing. It does not change the row either: it decides whether row 8's
@@ -69,7 +74,8 @@ body.
 | 7 | `k/N` with `k < N`, or `source: sidecar` | implement (sidecar: `phase: first-incomplete`) |
 | 8 | plan exists, `source: unknown` | presentation, then the plan stop |
 | 9 | research exists, no plan | plan |
-| 10 | no research | research |
+| 10 | no research, no plan, the intent's `size:` is `Small` | build directly (Step 7: implementer `mode: direct`) |
+| 11 | no research | research |
 
 Row 1 comes first: a closeout written by a lane without delivery carries both
 `undelivered:` and a final Manual verification value, and below the "done"
@@ -85,6 +91,25 @@ Row 7 is one dispatch, not one phase: the implementer builds from the phase
 it is given onward and may complete several before it returns. `stage.sh`'s
 `k` after the return says how far it got, and the row matches again while
 `k < N` (work-loop.md Step 7).
+
+Row 10 is the direct path: a Small intent is built straight from the intent,
+without research, planning or a plan stop. It comes before row 11 because its
+condition is the narrower one — in a first-match table "no research" would
+otherwise always win. An intent without a `size:` line, or with any other
+size, falls to row 11.
+
+A plan the implementer wrote in `mode: direct` is on row 7 from its first
+commit: that commit carries phase 1's log block with the base commit, so
+`stage.sh` reports `0/N` with `source: log`. It is never on row 8, which
+would brief and stop on a plan nobody is meant to approve. From there on the
+rows above apply as to any plan, with `research: none` in the payloads.
+
+When the implementer returns "not small" it has written nothing, so the disk
+still shows row 10. The run goes on with research without re-deriving the
+position (work-loop.md Step 7), and the committed research document is what
+moves the intent to row 9, in this run and in every later one. A run
+interrupted before that commit matches row 10 again and repeats the direct
+dispatch.
 
 # Payloads
 
@@ -130,23 +155,35 @@ Then, per agent and mode:
   `profile:` and `references:` from the common block and ignores the rest.)
 - **presenter** — `artifact: <path>`, `kind: brief | delta | intent |
   dossier`; on `brief`, `delta` and `dossier` also `research: <path>` (a
-  dossier summary lists the research's practice candidates); on `delta` also
+  dossier summary lists the research's practice candidates) — on `dossier`
+  `research: none` for a plan built directly; on `delta` also
   `changes:` followed by the planner's change lines, verbatim; on a re-run
   after the brief check also `findings:` followed by the challenger's `fail`
   lines, verbatim.
-- **implementer, `mode: phase`** — `research:`, `plan:`,
+- **implementer, `mode: direct`** (row 10) — `research: none`,
+  `mode: direct` and `base-commit: <sha>`, the output of `git rev-parse HEAD`
+  taken right before this dispatch. No `plan:`, `phase:` or `phases:` — the
+  implementer writes the plan — and no `research-baseline:`.
+- **implementer, `mode: phase`** — `research: <path or none>`, `plan:`,
   `research-baseline: <sha or none>` (Step 7 point 1), `mode: phase`,
   `phase: <k+1>` (or `first-incomplete` on `source: sidecar`), `phases: <N>`,
   and — only while the plan has no `**Base commit**` — `base-commit: <sha>`,
   the output of `git rev-parse HEAD` taken right before this dispatch.
   `phase:` is the phase to start with: the dispatch builds from it onward.
-- **implementer, `mode: fix`** — `research:`, `plan:`, `research-baseline:`,
-  `mode: fix`,
+- **implementer, `mode: fix`** — `research: <path or none>`, `plan:`,
+  `research-baseline:`, `mode: fix`,
   `findings:` followed by the verifier's lines before its block, verbatim.
-- **verifier** — `research:`, `plan:`, `baseline: <sha>`,
+- **verifier** — `research: <path or none>`, `plan:`, `baseline: <sha>`,
   `baseline-source: recorded | introducing`, `mode: verify | dossier`; in
   `dossier` mode also `concerns:` followed by every `concerns:` bullet the
   run's agents returned, verbatim (`concerns: none` when there were none).
+
+`research: none` marks a plan that was built directly from a Small intent:
+`stage.sh` names no research document. It goes to the implementer, the
+verifier and the presenter's `dossier` dispatch — the planner and the
+plan-challenger do not run on the direct path — and a payload that carries it
+has no `research-baseline:` line: that field's own `none` means "the research
+may be stale", which is something else.
 
 A retry after an unreadable return adds `note:` with the retry note from
 `agent-returns.md`, verbatim.

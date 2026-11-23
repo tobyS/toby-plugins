@@ -35,7 +35,11 @@ use `/tce:discuss` to explore, or `/tce:intent` to agree what to build.
 Read `${CLAUDE_PLUGIN_ROOT}/references/work-loop.md` **now — in full** —
 and run it as `<command>` = `/tce:research`, in this lane:
 
-- **Start rows:** 10 (no research).
+- **Start rows:** 11 (no research) and 10 (a Small intent without research,
+  which `/tce:work` and `/tce:implement` would build directly). On row 10
+  this lane runs Step 5 in place of the direct build: asking for research is
+  how you put a Small intent on the full path — once the research document
+  is committed, every later run plans it.
 - **Steps:** 5 — research. Then print the research document's path, the
   config-drift line if Step 5 kept one, and "Next: `/tce:plan <argument>`",
   and stop.

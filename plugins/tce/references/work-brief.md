@@ -168,7 +168,9 @@ Then one block per item:
   not proposed again; **none** declines all. No reply records nothing."
   Leave out every candidate the project's CLAUDE.md, the profile's
   `## Conventions` or its `## Declined standing rules` already states; with
-  none left, or with `None.` in the research, there is no block. Shown
+  none left, with `None.` in the research, or with `research: none` (a plan
+  built directly from a Small intent has no research document), there is no
+  block. Shown
   whatever `Dossier shows` lists, and never cut. The orchestrator writes the
   reply (`work-loop.md`, "Standing rules") — the accepted ones into the
   project's CLAUDE.md, the others into the profile.

@@ -14,7 +14,11 @@ the five commands' lanes). Every question it asks is a prose question (see
 plan's open questions travel in the presenter's brief, a plan without
 questions stops for approval unless the profile's `## Presentation` section
 says `Plan stop: questions only`, and the practice candidates are listed at
-the end of the run ("Standing rules").
+the end of the run ("Standing rules"). A `size: Small` intent without
+research and plan takes the direct path and does not reach Step 6 at all:
+Step 7 dispatches the implementer in `mode: direct`, which writes a short
+plan from the intent and builds it — or says the work is not small, and the
+run goes on with research (Step 5).
 
 Contents:
 1. Asking in prose
@@ -309,12 +313,35 @@ written (row 8), start at point 4.
 
 ## Step 7 — Implement
 
-1. **Repository state check.** Grep the research document's `git_commit:`
+**The direct build** — reached from position row 10: a `size: Small` intent
+with no research and no plan. Run `git rev-parse HEAD` and dispatch
+`tce:implementer` with `mode: direct`, `research: none` and that SHA as
+`base-commit:`. It reads the code around the intent's anchors, writes a
+short plan of at most two phases, commits it and builds it as in
+`mode: phase` — or finds that the work is not small and writes nothing. Read
+its return:
+
+- **`artifact: none` and a summary that starts `Not small:`** → nothing was
+  written, and the disk still shows row 10. Do not re-derive the position.
+  When your lane has Step 5, continue with it now, in the same run, and go
+  on from there as your lane says: the research document, once committed, is
+  what makes this run and every later one take the full path. When your lane
+  has no Step 5, print its *not small* line and stop.
+- **Anything else** → re-run `stage.sh` and go on as for any plan: point 1
+  below does not apply (there is no research document), and point 2's
+  comparison starts from `k` = 0. A `done` or `done with concerns` return
+  that left no plan on disk is `blocked` like one that logged no phase.
+
+For a plan that exists (rows 7 and 8):
+
+1. **Repository state check** — only when `stage.sh` names a research
+   document. Grep the research document's `git_commit:`
    frontmatter line and run
    `"${CLAUDE_PLUGIN_ROOT}/scripts/baseline.sh" <git_commit> <research-path>`.
    Pass its `baseline:` to every implementer dispatch as `research-baseline:`
    (or `none` on `source: none`); the implementer spot-checks what changed
-   since.
+   since. A plan built directly has no research: its dispatches carry
+   `research: none` and no `research-baseline:`.
 2. Dispatch `tce:implementer` with `mode: phase` and `phase: k + 1`. When the
    plan has no `**Base commit**` yet (grep), first run `git rev-parse HEAD`
    and pass it as `base-commit:`. One dispatch may complete several phases:
@@ -339,15 +366,18 @@ written (row 8), start at point 4.
    no base at all, or on `source: none`, stop as `blocked`: the gate cannot
    run against a real diff — never guess a baseline.
 2. Dispatch `tce:verifier` with `mode: verify`, the `baseline:` and its
-   `source`.
+   `source` — and `research: none` when `stage.sh` names no research
+   document (a plan built directly).
 3. On `needs decision`: read the last phase's `Final fix rounds` (grep). Below
-   3/3 → dispatch `tce:implementer` with `mode: fix` and the verifier's lines,
+   3/3 → dispatch `tce:implementer` with `mode: fix` and the verifier's lines
+   (`research: none` and no `research-baseline:` for a plan built directly),
    then verify again. At 3/3 → stop with `needs decision` and the evidence.
 
 ## Step 9 — Dossier
 
-Dispatch `tce:verifier` with `mode: dossier` and the run's concerns. Its
-artifact check covers the dossier.
+Dispatch `tce:verifier` with `mode: dossier` and the run's concerns —
+`research: none` for a plan built directly. Its artifact check covers the
+dossier.
 
 ## Step 10 — Delivery
 
@@ -396,7 +426,8 @@ Pull request delivery, `git push` again), and re-derive the position.
 3. Commit the plan and the ticket (ticketless: the plan) with the
    `/tce:commit` command; under Pull request delivery, `git push` again.
 4. Print the summary: dispatch `tce:presenter` with `kind: dossier`, the
-   dossier as `artifact:` and the research document as `research:`, and print
+   dossier as `artifact:` and the research document as `research:`
+   (`research: none` for a plan built directly), and print
    its return before the block exactly as returned — a practices list closes
    it when the research has candidates that are not yet recorded ("Standing
    rules" below); under Pull request, add the pull request's URL. Add the
@@ -470,5 +501,8 @@ as:
 - **Otherwise** — what it prints when the matched row is not a start row,
   by default "<ID> is at <step>; next: `<next command> <argument>`", and then
   it stops.
+- **Not small** — only in a lane that starts at row 10 and has no Step 5:
+  what it prints, before it stops, when the direct build returns "not small"
+  (Step 7).
 
 Steps 0–4 run in every lane.

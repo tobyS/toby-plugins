@@ -80,7 +80,7 @@ worked around. Three to six sentences. No step list, no transcript.]
 ## Artifacts
 
 - Intent: `[path]`
-- Research: `[path]`
+- Research: `[path]`   (or, with `research: none`: none — built directly from the intent)
 - Plan: `[path]` (its `## Verification` section holds the evidence per criterion)
 ````
 
