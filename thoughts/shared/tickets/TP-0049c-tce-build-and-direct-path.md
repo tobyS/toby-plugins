@@ -1,9 +1,9 @@
 # TP-0049c: tce — one implementer, tests once in full, a direct path for Small
 
-**Status:** In Progress
+**Status:** Done
 **Estimated Complexity:** Large
 **Created:** 2026-11-13
-**Updated:** 2026-11-23
+**Updated:** 2026-11-29
 
 Sub-ticket of TP-0049 (the epic). Third in order, after TP-0049b. Absorbs
 TP-0045i (concerns survive a session break) and TP-0045k (model pins for the

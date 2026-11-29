@@ -618,8 +618,8 @@ eval suite's two model-free checks, whose fixture reads the new version.
 
 - [x] With the bump committed, `claude plugin tag --dry-run ./plugins/tce` exits 0 and names `tce--v1.9.0` — verified by agent, see ## Verification
 - [x] Reading `plugins/tce/commands/init.md`'s Idempotency list against `git diff tce--v1.8.0 -- plugins/tce/templates`: every project-config change since 1.8.0 (the Plan-stop sub-field) has its entry, and `git show --stat` of the phase commit shows `.claude/rules/tce/project-config.md` with `init.md` — verified by agent, see ## Verification
-- [ ] For the human (the intent's release criterion; the tag is created outside the sandbox): run `git tag -s tce--v1.9.0 <the last commit that changes plugins/tce or .claude-plugin> -m "tce 1.9.0"` — or `claude plugin tag ./plugins/tce` if that commit is HEAD. Pass: `git tag --list 'tce--v*'` shows `tce--v1.9.0` and `git tag -v tce--v1.9.0` verifies the signature
-- [ ] For the human (the intent's eval criterion; the scored run is refused inside the sandbox): run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049c`. Pass: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` holds a table between the `run:after-TP-0049c` markers beside `baseline` and `after-TP-0049b`, and a case that scores lower than before has a line explaining it. The score gates nothing
+- [x] For the human (the intent's release criterion; the tag is created outside the sandbox): run `git tag -s tce--v1.9.0 <the last commit that changes plugins/tce or .claude-plugin> -m "tce 1.9.0"` — or `claude plugin tag ./plugins/tce` if that commit is HEAD. Pass: `git tag --list 'tce--v*'` shows `tce--v1.9.0` and `git tag -v tce--v1.9.0` verifies the signature — confirmed by user 2026-11-29
+- [x] For the human (the intent's eval criterion; the scored run is refused inside the sandbox): run `cd /Users/toby/code/work/toby-plugins && evals/run.sh run after-TP-0049c`. Pass: `thoughts/shared/evals/2026-11-13-TP-0049-tce-eval-results.md` holds a table between the `run:after-TP-0049c` markers beside `baseline` and `after-TP-0049b`, and a case that scores lower than before has a line explaining it. The score gates nothing — confirmed by user 2026-11-29
 
 ### Implementation log
 
@@ -745,6 +745,6 @@ For you to check:
 ## Implementation Closeout
 
 - **Plan-compliance gate**: Suites green. Gate: 29 met, 2 not met, 34 cannot verify, 23 manual; 53 of those 59 settled by runs, 4 left for the human. Criteria met 84/88.
-- **Manual verification**: pending: 87 — create and verify the signed tag `tce--v1.9.0` on `31808dc`; 15, 88 — run the scored eval run `after-TP-0049c` outside the sandbox; 10 — confirm that the log's `**Commit**` line may hold the subject without the hash
+- **Manual verification**: confirmed by user 2026-11-29 (the tag `tce--v1.9.0` on `31808dc`, the scored eval run `after-TP-0049c`, and the log's `**Commit**` line holding the subject without the hash)
 - **Merge reference**: direct: main @ c9c2051
-- **Ticket**: TP-0049c → Done once the items above are checked
+- **Ticket**: TP-0049c → Done

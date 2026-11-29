@@ -121,3 +121,19 @@ against `baseline`, never against this section.
 | rename-command | 1.00 | 1.00 | 3.79 | 0.15 | 678 | 26 | 28 | 5 | – | – |
 | prompt-edit | 1.00 | 0.67 | 3.20 | 0.12 | 401 | 19 | 28 | 6 | – | – |
 <!-- /run:after-TP-0049b -->
+
+<!-- run:after-TP-0049c -->
+## after-TP-0049c — 2026-11-28
+
+- Claude Code 2.1.332 · model opus · judge haiku (harness default) · 1 run per case
+- tce 1.9.0 at 6a69fdf (plugins/tce clean) · grants Bash, Write, Edit · no-human line in both arms
+- Total $9.69 (list-price estimate, sum of the result files' `costUsd`) · 1412 s
+
+| Case | tce score | plain score | tce $ | plain $ | tce s | plain s | tce turns | plain turns | tce error | plain error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| typo-fix | 1.00 | 1.00 | 1.73 | 0.18 | 218 | 17 | 19 | 8 | – | – |
+| fenced-headings | 1.00 | 1.00 | 1.90 | 0.13 | 295 | 32 | 24 | 4 | – | – |
+| reachable-baseline | 1.00 | 1.00 | 1.82 | 0.12 | 270 | 19 | 20 | 4 | – | – |
+| rename-command | 1.00 | 1.00 | 1.77 | 0.12 | 250 | 15 | 21 | 4 | – | – |
+| prompt-edit | 1.00 | 1.00 | 1.78 | 0.14 | 268 | 26 | 19 | 7 | – | – |
+<!-- /run:after-TP-0049c -->
