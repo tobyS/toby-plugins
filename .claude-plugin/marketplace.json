@@ -1,7 +1,7 @@
 {
   "name": "toby-plugins",
   "metadata": {
-    "description": "Tobias Schlitt's Claude Code plugins: the tce context-engineering workflow, the tmt markdown ticket tracker, the tle loop-engineering convergence loop, and the tsf software factory over GitHub issues."
+    "description": "Tobias Schlitt's Claude Code plugins: the tce context-engineering workflow, the tos one-shot implementation command, the tmt markdown ticket tracker, the tle loop-engineering convergence loop, and the tsf software factory over GitHub issues."
   },
   "owner": {
     "name": "Tobias Schlitt",
@@ -31,6 +31,12 @@
       "source": "./plugins/tsf",
       "description": "Toby Software Factory: an agentic software factory over a GitHub-issue backlog — one work step per cycle in a fresh context, async human gates on the issue, artifacts in the repo, and approved work landed unattended.",
       "version": "1.3.0"
+    },
+    {
+      "name": "tos",
+      "source": "./plugins/tos",
+      "description": "Toby One Shot: hand the agent a task, a ticket or an intent and let it work its own way — only the project's rules, a plan on disk and a mandatory independent review are fixed. Shares config and document locations with tce.",
+      "version": "1.0.0"
     }
   ]
 }

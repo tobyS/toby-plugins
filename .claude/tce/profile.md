@@ -16,7 +16,7 @@ manifests (plugin/marketplace manifests, hook configs).
 Always run from the listed directory (use absolute paths from the repo root).
 
 - **Test:** `claude plugin validate .` plus `claude plugin validate ./plugins/tce`,
-  `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf`  (in repo root). For script changes,
+  `./plugins/tos`, `./plugins/tmt`, `./plugins/tle` and `./plugins/tsf`  (in repo root). For script changes,
   smoke-test against a throwaway project, e.g.
   `CLAUDE_PROJECT_DIR=/tmp/fakeproj plugins/tmt/scripts/next-ticket.sh` (hook
   scripts take their JSON on stdin). See "Testing changes" in `CLAUDE.md`.
@@ -42,8 +42,8 @@ read this to know where to look.
 |--------------|-------------|
 | Marketplace manifest | `.claude-plugin/marketplace.json` |
 | Plugin manifests | `plugins/*/.claude-plugin/plugin.json` |
-| Slash commands (long markdown prompts) | `plugins/tce/commands/`, `plugins/tmt/commands/`, `plugins/tle/commands/`, `plugins/tsf/commands/` |
-| Subagents (research, verification, step agents) | `plugins/tce/agents/`, `plugins/tle/agents/`, `plugins/tsf/agents/` |
+| Slash commands (long markdown prompts) | `plugins/tce/commands/`, `plugins/tos/commands/`, `plugins/tmt/commands/`, `plugins/tle/commands/`, `plugins/tsf/commands/` |
+| Subagents (research, verification, step agents) | `plugins/tce/agents/`, `plugins/tos/agents/`, `plugins/tle/agents/`, `plugins/tsf/agents/` |
 | Hook configs | `plugins/*/hooks/hooks.json` |
 | Shell scripts (helpers, hook scripts, GitHub REST) | `plugins/tce/scripts/`, `plugins/tmt/scripts/`, `plugins/tsf/scripts/` |
 | Runtime reference files (command templates) | `plugins/tce/references/`, `plugins/tle/references/`, `plugins/tsf/references/` |
@@ -53,7 +53,8 @@ read this to know where to look.
 | Repository instructions | `CLAUDE.md` (cross-plugin rules), `.claude/rules/` (each plugin's rules, loaded when one of its files is touched) |
 | Eval suite for tce (cases, fixtures, runner) | `evals/` |
 
-Monorepo with four plugins: `tce` (context-engineering workflow), `tmt`
+Monorepo with five plugins: `tce` (context-engineering workflow), `tos`
+(Toby One Shot — tce's free-form counterpart, sharing its config), `tmt`
 (Toby Markdown Tickets), `tle` (Toby Loop Engineering — an autonomous
 convergence loop) and `tsf` (Toby Software Factory — an agentic factory over a
 GitHub-issue backlog, released in slices). This repo dogfoods tce and tmt; tle

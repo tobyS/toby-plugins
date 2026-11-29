@@ -1,0 +1,15 @@
+{
+  "name": "tos",
+  "version": "1.0.0",
+  "description": "Toby One Shot — hand the agent a task, a ticket or an intent (/tos:do) and let it work its own way. Only three things are fixed: the project's rules from .claude/tce/, a plan and research trail under thoughts/shared/, and an independent review by fresh-context agents before the result is handed over. Shares its project config and document locations with tce, so both can be used on the same repository.",
+  "author": {
+    "name": "Tobias Schlitt",
+    "email": "tobias@schlitt.info"
+  },
+  "keywords": [
+    "workflow",
+    "one-shot",
+    "implementation",
+    "review"
+  ]
+}

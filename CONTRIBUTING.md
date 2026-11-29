@@ -1,10 +1,12 @@
 # Contributing to toby-plugins
 
 Thanks for your interest in improving these plugins! This repository is the
-**`toby-plugins` marketplace** — a monorepo containing four Claude Code plugins under
+**`toby-plugins` marketplace** — a monorepo containing five Claude Code plugins under
 `plugins/`:
 
 - **`tce`** — the context-engineering development workflow.
+- **`tos`** — Toby One Shot, tce's free-form counterpart: one command, a mandatory
+  independent review.
 - **`tmt`** — Toby Markdown Tickets, a Git-tracked markdown ticket tracker.
 - **`tle`** — Toby Loop Engineering, an autonomous convergence loop for greenfield
   projects.
@@ -13,7 +15,7 @@ Thanks for your interest in improving these plugins! This repository is the
 
 This guide covers how to work on the plugins themselves. If you just want to *use*
 them, see the [marketplace README](README.md) and each plugin's README
-([`tce`](plugins/tce/README.md), [`tmt`](plugins/tmt/README.md),
+([`tce`](plugins/tce/README.md), [`tos`](plugins/tos/README.md), [`tmt`](plugins/tmt/README.md),
 [`tle`](plugins/tle/README.md), [`tsf`](plugins/tsf/README.md)).
 
 ## Two names, kept distinct
@@ -43,6 +45,11 @@ plugins/
 │   ├── scripts/                    # lib.sh, ticket.sh (thoughts lookup), baseline.sh, branch.sh, check-init.sh
 │   ├── references/                 # document templates commands Read at point of use
 │   └── templates/tce/              # skeletons /tce:init copies into a project
+├── tos/                          # the tos plugin (Toby One Shot)
+│   ├── .claude-plugin/plugin.json  # plugin manifest (name: tos, version)
+│   ├── README.md                   # the tos plugin docs
+│   ├── commands/                   # /tos:do, /tos:init
+│   └── agents/                     # the four reviewers /tos:do runs before handing over
 ├── tmt/                          # the tmt plugin (Toby Markdown Tickets)
 │   ├── .claude-plugin/plugin.json  # plugin manifest (name: tmt, version)
 │   ├── README.md                   # the tmt plugin docs
@@ -97,7 +104,8 @@ bash scripts, and JSON manifests. To validate:
 ```bash
 claude plugin validate .                 # validate the marketplace (+ the plugins it lists)
 claude plugin validate ./plugins/tce     # validate a single plugin
-claude plugin validate ./plugins/tmt     # (same for each of the others)
+claude plugin validate ./plugins/tos     # (same for each of the others)
+claude plugin validate ./plugins/tmt
 claude plugin validate ./plugins/tle
 claude plugin validate ./plugins/tsf
 ```

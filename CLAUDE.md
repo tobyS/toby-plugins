@@ -1,14 +1,16 @@
 # toby-plugins marketplace — repository instructions
 
 This repository is the **`toby-plugins` marketplace**, a monorepo whose plugins live
-under `plugins/`. There are four plugins: **`tce`** — the context-engineering workflow
-you install into other projects — **`tmt`** (Toby Markdown Tickets) — a
+under `plugins/`. There are five plugins: **`tce`** — the context-engineering workflow
+you install into other projects — **`tos`** (Toby One Shot) — tce's free-form
+counterpart: one command that hands the agent a task and fixes only the project's
+rules, a plan on disk and a mandatory independent review — **`tmt`** (Toby Markdown Tickets) — a
 lightweight markdown ticket tracker that works standalone and is tce's native ticket
 backend — **`tle`** (Toby Loop Engineering) — an autonomous convergence loop that
 drives a greenfield project toward a machine-checkable goal — and **`tsf`** (Toby
 Software Factory) — an agentic factory that works a GitHub-issue backlog one step per
 cycle, with async human gates on the issue (released in slices: `0.x`, see
-`plugins/tsf/DESIGN.md`). (Marketplace = `toby-plugins`; plugins = `tce`, `tmt`, `tle`,
+`plugins/tsf/DESIGN.md`). (Marketplace = `toby-plugins`; plugins = `tce`, `tos`, `tmt`, `tle`,
 `tsf`; keep the names distinct.) When you work
 here, you are developing the marketplace and its plugins — and the repo **dogfoods tce
 and tmt**: tickets are tmt tickets (prefix `TP`) in `thoughts/shared/tickets/`, and the
@@ -20,6 +22,10 @@ is the opposite trade-off from tce (autonomous convergence versus human-gated co
 engineering). Never wire tle into this repo's own workflow; develop it here, use it
 elsewhere.
 
+**tos shares tce's project config and document folders**, so `/tos:do` works in this
+repo as it stands (no `/tos:init` needed). A ticket is worked by tce or by tos, not
+by both in turn — except that tos may pick up what tce started.
+
 **tsf is not dogfooded here either.** It targets projects whose backlog is GitHub
 issues, with a dedicated factory clone, a second GitHub account as the factory
 identity and a project-provided environment contract; this repo's tickets are tmt
@@ -27,8 +33,8 @@ tickets. A project is on tce or on tsf for its ticket work, never both.
 
 The root `README.md` documents the **marketplace** (how to add it, the plugin
 catalog, repo layout, release flow). For what each plugin is and how it's consumed,
-see `plugins/tce/README.md`, `plugins/tmt/README.md`, `plugins/tle/README.md` and
-`plugins/tsf/README.md`.
+see `plugins/tce/README.md`, `plugins/tos/README.md`, `plugins/tmt/README.md`,
+`plugins/tle/README.md` and `plugins/tsf/README.md`.
 
 ## Where the rules live
 
@@ -45,6 +51,7 @@ before you plan the change — its rules arrive with it.
 | `.claude/rules/tce/project-config.md` | `plugins/tce/` | the `/tce:init` nudge, the branch convention, the agreed profile sections and standing rules, refresh-tracks-init, `/tce:list` |
 | `.claude/rules/tce-tmt.md` | `plugins/tce/`, `plugins/tmt/` | what the two share: per-project config versus `userConfig`, migrations and version markers |
 | `.claude/rules/tmt.md` | `plugins/tmt/` | tmt's layout |
+| `.claude/rules/tos.md` | `plugins/tos/` | tos's layout, the minimal-text rule, its use of tce's config, its invocation classification |
 | `.claude/rules/tle.md` | `plugins/tle/` | tle's layout, the engine model, the verdict vector, the model pins, its invocation classification |
 | `.claude/rules/tsf/dispatcher.md` | `plugins/tsf/` | tsf's layout, the dispatcher's GitHub writes, the environment contract, fix mode, the gates, the pins, the landing, its invocation classification, testing |
 | `.claude/rules/tsf/contracts.md` | `plugins/tsf/` | tsf's machine contracts: result block, journal, gate report, scan record, plan parser, batching, pull-request text |
@@ -66,6 +73,7 @@ before you plan the change — its rules arrive with it.
 .claude-plugin/marketplace.json # the marketplace (name: toby-plugins) — lists plugins by relative source
 .claude/rules/                  # each plugin's repository rules, path-scoped — "Where the rules live"
 plugins/tce/                    # the tce plugin (CLAUDE_PLUGIN_ROOT points here once installed)
+plugins/tos/                    # the tos plugin (Toby One Shot)
 plugins/tmt/                    # the tmt plugin
 plugins/tle/                    # the tle plugin (Toby Loop Engineering)
 plugins/tsf/                    # the tsf plugin (Toby Software Factory)
@@ -129,7 +137,7 @@ shell scripts/hooks). When editing:
 spontaneous model triggering) and removes the command's description from Claude's
 context. Every plugin's commands are therefore classified, and each plugin's rules
 file carries its own classification: `.claude/rules/tce/overview.md` (tmt's
-`/tmt:list` is covered there), `.claude/rules/tle.md` and
+`/tmt:list` is covered there), `.claude/rules/tos.md`, `.claude/rules/tle.md` and
 `.claude/rules/tsf/dispatcher.md`.
 
 Side effects of the flag to keep in mind: a flagged command also cannot be preloaded
@@ -165,8 +173,8 @@ runtime (TP-0001).
 ## Testing changes
 
 - **Manifests:** `claude plugin validate .` (marketplace) and
-  `claude plugin validate ./plugins/tce` / `./plugins/tmt` / `./plugins/tle` /
-  `./plugins/tsf` (each plugin).
+  `claude plugin validate ./plugins/tce` / `./plugins/tos` / `./plugins/tmt` /
+  `./plugins/tle` / `./plugins/tsf` (each plugin).
 - **Scripts:** create a throwaway project dir with `.claude/tmt/config`
   (`TICKET_PREFIX=FAKE`) and `thoughts/shared/tickets/`, then run e.g.
   `CLAUDE_PROJECT_DIR=/tmp/fakeproj plugins/tmt/scripts/next-ticket.sh`. The hook
