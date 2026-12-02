@@ -13,8 +13,9 @@ tos is the counterpart to [`tce`](../tce/README.md). tce leads the agent
 through a guided, human-gated process; tos fixes only what has to be fixed and
 leaves the rest to the model:
 
-- **The project's rules.** The agent reads how the project runs its checks,
-  commits, branches, delivers and handles tickets from `.claude/tce/`.
+- **The project's rules.** The agent reads how the project commits, branches,
+  delivers and handles tickets from `.claude/tce/` — and nothing else from
+  there: stack, commands and conventions it learns from the repository itself.
 - **A paper trail.** The plan goes to `thoughts/shared/plans/`, research
   findings to `thoughts/shared/research/`, named like tce's documents
   (`YYYY-MM-DD-<ticket-id>-<slug>.md`). Their shape is the agent's choice.

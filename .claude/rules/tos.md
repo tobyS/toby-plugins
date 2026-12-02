@@ -37,16 +37,21 @@ runs are seen skipping it.
 
 ## tos reads tce's config and never owns it
 
-- `/tos:do` reads `.claude/tce/profile.md` and `.claude/tce/tickets.md` — the
-  one sanctioned exception to "no ticket-system literals outside tce": tos
+- `/tos:do` reads three sections of `.claude/tce/profile.md` — `## Commit
+  convention`, `## Branch convention`, `## Delivery` — and
+  `.claude/tce/tickets.md`. It is told not to read the rest of the profile:
+  those sections describe the project for tce and can be stale, and tos wants
+  the model to learn the project its own way (decided 2026-12-02). Do not add
+  a section to that list without the same test: is it a decision of the
+  human's, or a description the model can find itself? Reading `tickets.md` is
+  the one sanctioned exception to "no ticket-system literals outside tce": tos
   names no ticket system either, it reads the same project file.
 - `/tos:init` writes those files **only when both are absent**, with a subset
   of tce's section headings, spelled exactly as in
   `plugins/tce/templates/tce/`. It writes no `tce-config-version` marker, so a
   later `/tce:init` treats the profile as one to complete. **When tce renames
   one of those headings, update `plugins/tos/commands/init.md` in the same
-  commit**: `## Tech stack`, `## Commands`, `## Conventions`,
-  `## Commit convention`, `## Branch convention`, `## Delivery`; and in
+  commit**: `## Commit convention`, `## Branch convention`, `## Delivery`; and in
   `tickets.md` `## System`, `## Canonical ticket ID`, `## Reading a ticket`,
   `## Status / completion`.
 - Compatibility is one-way and by location: tos documents use tce's folders

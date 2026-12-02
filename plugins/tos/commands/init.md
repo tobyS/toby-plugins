@@ -1,5 +1,5 @@
 ---
-description: Set up a project for /tos:do — agree how it runs checks, commits, branches, delivers and handles tickets, and write that to .claude/tce/ (the config tce uses too).
+description: Set up a project for /tos:do — agree how it commits, branches, delivers and handles tickets, and write that to .claude/tce/ (the config tce uses too).
 disable-model-invocation: true
 ---
 
@@ -15,8 +15,8 @@ maintain them when tce is installed) and stop.
 
 Otherwise:
 
-1. Look at the repository — manifests, scripts, CI configuration, the git
-   history, contributor docs — and work out what the sections below need.
+1. Look at the repository — the git history, its branches and remotes, CI
+   configuration, contributor docs — and work out what the sections below need.
 2. Show the user what you found as a short draft and ask, in prose, for what
    you could not determine and for corrections. The branch model, the delivery
    and the ticket system are the user's decisions: propose what the history
@@ -33,15 +33,6 @@ later complete, should the project adopt tce.
 
 ```markdown
 # Project Profile
-
-## Tech stack
-[languages, frameworks, package manager, datastore]
-
-## Commands
-[test, typecheck and lint/format commands, each with the directory to run it in; "none" where there is none]
-
-## Conventions
-[the project's own do/don't rules an implementer must honor]
 
 ## Commit convention
 [the message format, with where a ticket ID goes]

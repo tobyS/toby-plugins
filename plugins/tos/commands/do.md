@@ -16,14 +16,15 @@ following is fixed.
 
 ## The project's rules
 
-Read `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md` and
-`${CLAUDE_PROJECT_DIR}/.claude/tce/tickets.md`. They say how this project
-formats commits, uses branches, delivers finished work and handles tickets
-(reading one, its status transitions). Follow them; where they say "tce", read
-"you". If they are missing, go by what the repository shows and mention
-`/tos:init` in your final report. Any additional info in profile.md and
-tickets.md is mainly for another plugin, feel free to ignore and apply your usual
-way to find such information.
+From `${CLAUDE_PROJECT_DIR}/.claude/tce/profile.md` read only the sections
+`## Commit convention`, `## Branch convention` and `## Delivery` — find the
+headings and read just those; a missing one means there is no rule for it. The
+rest of that file is written for another plugin and may be out of date: do not
+read it, and learn everything else about the project your usual way. Also read
+`${CLAUDE_PROJECT_DIR}/.claude/tce/tickets.md`, which says how tickets are
+handled (reading one, its status transitions). Follow what you read; where it
+says "tce", read "you". If the files are missing, go by what the repository
+shows and mention `/tos:init` in your final report.
 
 ## The task
 
